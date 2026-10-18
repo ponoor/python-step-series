@@ -102,7 +102,7 @@ class OscSpec:
         """English text of ``{en, ja}`` (or a plain string) as one-line reStructuredText."""
         if isinstance(item, dict):
             item = item.get("en", "")
-        return self.rst(" ".join(str(item or "").split()))
+        return self.rst(" ".join(str("" if item is None else item).split()))
 
     def rst(self, text: str) -> str:
         def link(m: "re.Match[str]") -> str:
@@ -182,6 +182,21 @@ def argument_lines(spec: OscSpec, item: Dict[str, Any], is_message: bool) -> Lis
     return lines
 
 
+def table_lines(spec: OscSpec, item: Dict[str, Any]) -> List[str]:
+    """The ``tables`` of the entry (one table per board when the rows differ between the boards)."""
+    lines: List[str] = []
+    for t in item.get("tables", []):
+        header = [spec.text(c) for c in t["columns"]]
+        title = spec.text(t.get("title", ""))
+        rows = t["rows"]
+        groups = rows.items() if spec.is_board_map(rows) else [(None, rows)]
+        for board, board_rows in groups:
+            name = f"{title} - {board}" if board else title
+            body = [[spec.text(c) for c in row] for row in board_rows]
+            lines += list_table(name or "Table", header, body)
+    return lines
+
+
 def reply_lines(spec: OscSpec, item: Dict[str, Any]) -> List[str]:
     lines: List[str] = []
     for key, title in (("response", "Replies"), ("notifies", "Reports")):
@@ -218,6 +233,7 @@ def change_lines(spec: OscSpec, item: Dict[str, Any]) -> List[str]:
 
 def lines_for(spec: OscSpec, item: Dict[str, Any], is_message: bool) -> List[str]:
     lines = argument_lines(spec, item, is_message)
+    lines += table_lines(spec, item)
     if not is_message:
         lines += reply_lines(spec, item)
     lines += change_lines(spec, item)

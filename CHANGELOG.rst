@@ -42,7 +42,8 @@ Existing class names, field names, the order of the fields and their defaults ar
 - The API reference gets the argument tables, replies, errors and the changes of firmware 2.2.0 from the spec
   when the documentation is built (``docs/_ext/osc_spec.py``, set ``STEPSERIES_OSC_SPEC`` or ``osc_spec_path``)
 - Update ``.readthedocs.yml`` to the current format (``build.os``, ``build.tools.python``)
-- Remove the ``sphinx-apidoc`` run from ``docs/conf.py`` (it duplicated ``python-step-series/api/stepseries.rst``)
+- Remove the ``sphinx-apidoc`` run from ``docs/conf.py`` (it duplicated ``python-step-series/api/stepseries.rst``) and the
+  intersphinx entries of projects the library does not use, so that ``sphinx-build -W`` passes
 
 Current versions
 ================
