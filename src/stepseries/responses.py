@@ -344,7 +344,14 @@ class AdcVal(OSCResponse):
     motorID: int
     """Motor ID"""
     ADC_OUT: int
-    """5bit reading of ADC_OUT register"""
+    """5bit reading of ADC_OUT register
+
+    ===== ======================================
+    Range Description
+    ===== ======================================
+    0-31  5-bit read out of the ADC_OUT register
+    ===== ======================================
+    """
 
 
 @dataclass
@@ -357,13 +364,36 @@ class Status(OSCResponse):
     registers, they are immediately reset. It is possible to setup event
     to be reported depending on the data read, so please use those
     commands.
+
+    ================ ======================== =========================================================
+    STEP400 Bits     STEP800 Bits             Configuration Command
+    ================ ======================== =========================================================
+    UVLO             UVLO                     :py:class:`stepseries.commands.EnableUvloReport`
+    UVLO_ADC         N/A                      Not implemented
+    OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`
+    STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`
+    CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.EnableCommandErrorReport`
+    TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`
+    SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableHomeSwReport`
+    MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`
+    SW_F             SW_F                     :py:class:`stepseries.commands.EnableHomeSwReport`
+    BUSY             BUSY                     :py:class:`stepseries.commands.EnableBusyReport`
+    HIZ              HIZ                      :py:class:`stepseries.commands.EnableHiZReport`
+    ================ ======================== =========================================================
     """
 
     address: str = field(default="/status", init=False)
     motorID: int
     """Motor ID"""
     status: int
-    """16-bit STATUS register"""
+    """16-bit STATUS register
+
+    ======= =====================
+    Range   Description
+    ======= =====================
+    0-65535 STATUS register value
+    ======= =====================
+    """
 
 
 @dataclass
@@ -542,7 +572,14 @@ class Tval(OSCResponse):
     holdTVAL: int
     """TVAL when stopped"""
     runTVAL: int
-    """TVAL in constant speed operation"""
+    """TVAL in constant speed operation
+
+    ===== ===========================
+    Range Description
+    ===== ===========================
+    0-127 TVAL in constant speed mode
+    ===== ===========================
+    """
     accTVAL: int
     """TVAL during acceleration"""
     decTVAL: int
@@ -559,7 +596,14 @@ class Tval_mA(OSCResponse):
     holdTVAL_mA: float
     """TVAL when stopped"""
     runTVAL_mA: float
-    """TVAL in constant speed operation"""
+    """TVAL in constant speed operation
+
+    =============== ===========================
+    Range           Description
+    =============== ===========================
+    78.125 - 5000.0 TVAL in constant speed mode
+    =============== ===========================
+    """
     accTVAL_mA: float
     """TVAL during acceleration"""
     decTVAL_mA: float
@@ -772,6 +816,12 @@ class HomeSwMode(OSCResponse):
     motorID: int
     """Motor ID"""
     swMode: int
+    """===== ================================================
+    Range Description
+    ===== ================================================
+    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    ===== ================================================
+    """
 
 
 @dataclass
@@ -784,6 +834,12 @@ class LimitSwMode(OSCResponse):
     motorID: int
     """Motor ID"""
     swMode: int
+    """===== ================================================
+    Range Description
+    ===== ================================================
+    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    ===== ================================================
+    """
 
 
 @dataclass
@@ -853,7 +909,14 @@ class ServoParam(OSCResponse):
     kI: float
     """Integral control gain"""
     kD: float
-    """Differential control gain"""
+    """Differential control gain
+
+    ===== ===============
+    Range Description
+    ===== ===============
+    0.0-  Derivative gain
+    ===== ===============
+    """
 
 
 @dataclass

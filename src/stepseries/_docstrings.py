@@ -569,6 +569,13 @@ DOCSTRINGS = {
         "fields": {
             "ACT": [
                 "The action to take when the HOME switch activates.",
+                (
+                    "+-------+----------------------------------------------+\n"
+                    "|0      |Set the origin (home) position here           |\n"
+                    "+-------+----------------------------------------------+\n"
+                    "|1      |Copy the current position to the MARK register|\n"
+                    "+-------+----------------------------------------------+"
+                ),
             ],
             "speed": [
                 "The direction and speed to run.",
@@ -670,6 +677,13 @@ DOCSTRINGS = {
         "fields": {
             "ACT": [
                 "The action to take when the HOME switch releases.",
+                (
+                    "+-------+----------------------------------------------+\n"
+                    "|0      |Set the origin (home) position here           |\n"
+                    "+-------+----------------------------------------------+\n"
+                    "|1      |Copy the current position to the MARK register|\n"
+                    "+-------+----------------------------------------------+"
+                ),
             ],
             "DIR": [
                 "True or False, depending on your environment.",
@@ -824,6 +838,15 @@ DOCSTRINGS = {
         "fields": {
             "SW_MODE": [
                 "If True, do not stop.",
+                (
+                    "+-------+-------------------+\n"
+                    "|False  |Hard stop the motor|\n"
+                    "+-------+-------------------+\n"
+                    "|True   |Do not stop        |\n"
+                    "+-------+-------------------+\n"
+                    "|Default|True               |\n"
+                    "+-------+-------------------+"
+                ),
             ],
         },
     },
@@ -882,6 +905,15 @@ DOCSTRINGS = {
         "fields": {
             "SW_MODE": [
                 "If True, do not stop.",
+                (
+                    "+-------+-------------------+\n"
+                    "|False  |Hard stop the motor|\n"
+                    "+-------+-------------------+\n"
+                    "|True   |Do not stop        |\n"
+                    "+-------+-------------------+\n"
+                    "|Default|True               |\n"
+                    "+-------+-------------------+"
+                ),
             ],
         },
     },
@@ -1161,6 +1193,17 @@ DOCSTRINGS = {
         "class": [
             "The ADC_OUT register value from the motor driver chip.",
         ],
+        "fields": {
+            "ADC_OUT": [
+                (
+                    "===== ======================================\n"
+                    "Range Description\n"
+                    "===== ======================================\n"
+                    "0-31  5-bit read out of the ADC_OUT register\n"
+                    "===== ======================================"
+                ),
+            ],
+        },
     },
     "responses.BemfParam": {
         "class": [
@@ -1306,6 +1349,17 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.commands.SetHomeSwMode.`"
             ),
         ],
+        "fields": {
+            "swMode": [
+                (
+                    "===== ================================================\n"
+                    "Range Description\n"
+                    "===== ================================================\n"
+                    "0-1   1: HardStop interrupt, 0: Notification (no stop)\n"
+                    "===== ================================================"
+                ),
+            ],
+        },
     },
     "responses.HomingDirection": {
         "class": [
@@ -1344,6 +1398,17 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.commands.SetHomeSwMode.`"
             ),
         ],
+        "fields": {
+            "swMode": [
+                (
+                    "===== ================================================\n"
+                    "Range Description\n"
+                    "===== ================================================\n"
+                    "0-1   1: HardStop interrupt, 0: Notification (no stop)\n"
+                    "===== ================================================"
+                ),
+            ],
+        },
     },
     "responses.LowSpeedOptimizeThreshold": {
         "class": [
@@ -1472,6 +1537,17 @@ DOCSTRINGS = {
         "class": [
             "The PID control gain.",
         ],
+        "fields": {
+            "kD": [
+                (
+                    "===== ===============\n"
+                    "Range Description\n"
+                    "===== ===============\n"
+                    "0.0-  Derivative gain\n"
+                    "===== ==============="
+                ),
+            ],
+        },
     },
     "responses.Speed": {
         "class": [
@@ -1520,7 +1596,35 @@ DOCSTRINGS = {
                 "to be reported depending on the data read, so please use those\n"
                 "commands."
             ),
+            (
+                "================ ======================== =========================================================\n"
+                "STEP400 Bits     STEP800 Bits             Configuration Command\n"
+                "================ ======================== =========================================================\n"
+                "UVLO             UVLO                     :py:class:`stepseries.commands.EnableUvloReport`\n"
+                "UVLO_ADC         N/A                      Not implemented\n"
+                "OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`\n"
+                "STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`\n"
+                "CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.EnableCommandErrorReport`\n"
+                "TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`\n"
+                "SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableHomeSwReport`\n"
+                "MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`\n"
+                "SW_F             SW_F                     :py:class:`stepseries.commands.EnableHomeSwReport`\n"
+                "BUSY             BUSY                     :py:class:`stepseries.commands.EnableBusyReport`\n"
+                "HIZ              HIZ                      :py:class:`stepseries.commands.EnableHiZReport`\n"
+                "================ ======================== ========================================================="
+            ),
         ],
+        "fields": {
+            "status": [
+                (
+                    "======= =====================\n"
+                    "Range   Description\n"
+                    "======= =====================\n"
+                    "0-65535 STATUS register value\n"
+                    "======= ====================="
+                ),
+            ],
+        },
     },
     "responses.SwEvent": {
         "class": [
@@ -1543,11 +1647,33 @@ DOCSTRINGS = {
         "class": [
             "All four TVALs together.",
         ],
+        "fields": {
+            "runTVAL": [
+                (
+                    "===== ===========================\n"
+                    "Range Description\n"
+                    "===== ===========================\n"
+                    "0-127 TVAL in constant speed mode\n"
+                    "===== ==========================="
+                ),
+            ],
+        },
     },
     "responses.Tval_mA": {
         "class": [
             "All four TVALs together but in mA, not register values.",
         ],
+        "fields": {
+            "runTVAL_mA": [
+                (
+                    "=============== ===========================\n"
+                    "Range           Description\n"
+                    "=============== ===========================\n"
+                    "78.125 - 5000.0 TVAL in constant speed mode\n"
+                    "=============== ==========================="
+                ),
+            ],
+        },
     },
     "responses.Uvlo": {
         "class": [

@@ -2227,7 +2227,14 @@ class GoUntil(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
-    """The action to take when the HOME switch activates."""
+    """The action to take when the HOME switch activates.
+
+    +-------+----------------------------------------------+
+    |0      |Set the origin (home) position here           |
+    +-------+----------------------------------------------+
+    |1      |Copy the current position to the MARK register|
+    +-------+----------------------------------------------+
+    """
     speed: float
     """The direction and speed to run.
 
@@ -2321,7 +2328,14 @@ class ReleaseSw(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
-    """The action to take when the HOME switch releases."""
+    """The action to take when the HOME switch releases.
+
+    +-------+----------------------------------------------+
+    |0      |Set the origin (home) position here           |
+    +-------+----------------------------------------------+
+    |1      |Copy the current position to the MARK register|
+    +-------+----------------------------------------------+
+    """
     DIR: bool
     """True or False, depending on your environment."""
 
@@ -2524,6 +2538,14 @@ class SetHomeSwMode(OSCSetCommand):
     """Switch mode
 
     If True, do not stop.
+
+    +-------+-------------------+
+    |False  |Hard stop the motor|
+    +-------+-------------------+
+    |True   |Do not stop        |
+    +-------+-------------------+
+    |Default|True               |
+    +-------+-------------------+
     """
 
 
@@ -2565,6 +2587,14 @@ class SetLimitSwMode(OSCSetCommand):
     """Switch mode
 
     If True, do not stop.
+
+    +-------+-------------------+
+    |False  |Hard stop the motor|
+    +-------+-------------------+
+    |True   |Do not stop        |
+    +-------+-------------------+
+    |Default|True               |
+    +-------+-------------------+
     """
 
 
