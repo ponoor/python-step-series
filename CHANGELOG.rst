@@ -3,9 +3,46 @@ Changelog
 =========
 
 
-Development version
-===================
+Unreleased
+==========
 
+Matches the firmware version 2.2.0. The version number of the library is not decided yet.
+
+Existing class names, field names, the order of the fields and their defaults are unchanged
+(``tests/test_api_compat.py`` checks this against the v1.0.0 classes).
+
+- ``stepseries.commands`` and ``stepseries.responses`` are now generated from ``spec/osc-commands.yaml`` of the
+  `step-series-support <https://github.com/ponoor/step-series-support>`_ repository
+  (``tools/gen_python.py``). Do not edit them by hand. The prose of the old docstrings that the
+  spec does not say is kept in ``stepseries/_docstrings.py``.
+- Add the Raw commands (``SetSpeedProfileRaw``, ``SetAccRaw``, ``SetDecRaw``, ``SetMaxSpeedRaw``,
+  ``SetMinSpeedRaw``, ``SetFullstepSpeedRaw``, ``RunRaw``, ``GoUntilRaw``, ``GetSpeedProfileRaw``) and the
+  ``/combine/...`` commands (``CombineRun``, ``CombineRunRaw``, ``CombineMove``, ``CombineGoTo``,
+  ``CombineGoToDir``, ``CombineSoftStop``, ``CombineHardStop``, ``CombineSoftHiZ``, ``CombineHardHiZ``)
+- Add the single-value commands ``SetHoldKval``, ``SetRunKval``, ``SetAccKval``, ``SetDecKval`` and
+  ``SetHoldTval``, ``SetRunTval``, ``SetAccTval``, ``SetDecTval`` (STEP400 only)
+- Add ``SaveConfig`` (``/saveConfig``, with the responses ``SaveConfig`` and ``ErrorSaveConfig``) and
+  ``SetConfigName`` (``/setConfigName``)
+- Add ``GetBrakeStatus`` (``/getBrakeStatus``) and the response ``BrakeStatus`` (``/brakeStatus``)
+- Add ``GetStatusList`` (``/getStatusList``) and the response ``StatusList`` (``/statusList``)
+- ``Booted`` has the new field ``resetCause`` (``None`` when the firmware sends only the device ID)
+- ``ConfigName`` has the new field ``configFilename`` (``None`` when the firmware does not send it)
+- Responses whose last field is a string accept a string with spaces
+  (``/saveConfig Saved to SD. Reboot to apply.``, ``/error/saveConfig SD open failed``)
+- Responses with an on/off value (``/uvlo``, ``/lowSpeedOptimizeThreshold`` and others) are parsed the same
+  whether the firmware sends it as an integer (2.2.0) or as ``T`` / ``F`` (2.1.0 and before)
+- The new error names (``MissingArgument``, ``BrakeReleaseFailed``, ``BrakeEngagedOnHiZ``,
+  ``ServoModeCancelledOnHiZ``, ``MotorNotHiZ``, ``MotorNotStopped`` and the others of the spec) are
+  listed in the documentation of ``ErrorCommand`` and ``ErrorOSC``
+- ``STEP800`` refuses all STEP400-only commands (``commands.STEP400_ONLY``); the new ``SetHoldTval`` and the
+  three other single Tval commands are in the list
+- Fix ``OSCCommand.build()`` adding ``None`` for omitted optional arguments (``SetTargetPositionList`` with four
+  positions built eight arguments)
+- Fix the parsing of responses on Python 3.14 (``__annotations__`` of an instance is not available there)
+- The API reference gets the argument tables, replies, errors and the changes of firmware 2.2.0 from the spec
+  when the documentation is built (``docs/_ext/osc_spec.py``, set ``STEPSERIES_OSC_SPEC`` or ``osc_spec_path``)
+- Update ``.readthedocs.yml`` to the current format (``build.os``, ``build.tools.python``)
+- Remove the ``sphinx-apidoc`` run from ``docs/conf.py`` (it duplicated ``python-step-series/api/stepseries.rst``)
 
 Current versions
 ================
