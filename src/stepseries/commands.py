@@ -894,7 +894,7 @@ class GetStallThreshold(OSCGetCommand):
 class SetProhibitMotionOnHomeSw(OSCSetCommand):
     """Prohibits any motion commands towards the origin point when the HOME
     switch is activated. The direction to the origin point can be configured
-    through the configuration tool or by the ``/setHomingDirection``
+    through the browser configuration tool or by the ``/setHomingDirection``
     command.
 
     +-----------------+------+
@@ -930,7 +930,7 @@ class GetProhibitMotionOnHomeSw(OSCGetCommand):
 class SetProhibitMotionOnLimitSw(OSCSetCommand):
     """Prohibits any motion commands towards the leaving direction from origin
     point, when the LIMIT switch is activated. The direction to the origin
-    point can be configured through the configuration tool or by the
+    point can be configured through the browser configuration tool or by the
     ``/setHomingDirection`` command.
 
     ``STEP400 Only``
@@ -1811,7 +1811,7 @@ class Homing(OSCSetCommand):
     The ``homingDirection`` and the ``homingSpeed`` can be set by
     :py:class:`~stepseries.commands.SetHomingDirection` and
     :py:class:`~stepseries.commands.SetHomingSpeed` commands, as well as
-    configuring from the configuration tool.
+    configuring from the browser configuration tool.
 
     Time-out can be set for each of the ``/goUntil`` and ``/releaseSw``
     commands. The controller halts the motor movement if the sensor state
@@ -1853,7 +1853,7 @@ class GetHomingStatus(OSCGetCommand):
 class SetHomingDirection(OSCSetCommand):
     """Sets the ``homingDirection`` for the
     :py:class:`~stepseries.commands.Homing` command. It can be also
-    configured from the configuration tool.
+    configured from the browser configuration tool.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1888,7 +1888,7 @@ class GetHomingDirection(OSCGetCommand):
 class SetHomingSpeed(OSCSetCommand):
     """Sets the ``homingSpeed`` when executing the command
     :py:class:`~stepseries.commands.Homing`. It can be configured from the
-    configuration tool.
+    browser configuration tool.
 
     A value outside the range is not rejected: it is limited to 0-15610.
 
@@ -1960,7 +1960,7 @@ class SetGoUntilTimeout(OSCSetCommand):
     :py:class:`~stepseries.commands.GoUntil` command. If the sensor did not
     detect during this time frame, the controller will regard time-out and
     halts the movement. Specify 0 to disable the timeout. It can also be
-    configured from the configuration tool.
+    configured from the browser configuration tool.
 
     A negative value replies ``CommandIgnored`` and nothing is applied. The
     maximum is 2147483647. The automatic hard stop at the timeout is not
@@ -2031,7 +2031,7 @@ class SetReleaseSwTimeout(OSCSetCommand):
     """Sets the time-out duration when executing
     :py:class:`~stepseries.commands.ReleaseSw` command. If the sensor cannot
     be released during this time frame, halt the movement as time-out.
-    Specify 0 to disable the timeout. It can be configured from the
+    Specify 0 to disable the timeout. It can be configured from the browser
     configuration tool.
 
     A negative value replies ``CommandIgnored`` and nothing is applied. The

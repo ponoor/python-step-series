@@ -832,7 +832,7 @@ class Booted(OSCResponse):
     and the ethernet link is established. The message will be sent to
     ``255.255.255.255``, means broadcasting to all nodes within the subnet.
 
-    This message can be disabled from the configuration tool.
+    This message can be disabled from the browser configuration tool.
 
     ``resetCause``: the numbers are part of the specification; new causes
     will only be added as 7, 8, .... A client should treat a number it does
