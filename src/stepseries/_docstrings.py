@@ -214,7 +214,6 @@ DOCSTRINGS = {
                 ".. note:: This command is only meant for debugging purposes. Most\n"
                 "    users should avoid this command."
             ),
-            "``Deprecated``",
         ],
     },
     "commands.Run": {

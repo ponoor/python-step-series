@@ -227,7 +227,7 @@ class SaveConfig(OSCGetCommand):
 @dataclass
 class ResetDevice(OSCSetCommand):
     """Resets the entire device. A programmatic version of physically pressing
-    the RESET button.
+    the RESET switch.
 
     After the restart, :py:class:`~stepseries.responses.Booted` is sent with
     ``resetCause`` 5 (software reset).
@@ -642,8 +642,6 @@ class ResetMotorDriver(OSCSetCommand):
 
     .. note:: This command is only meant for debugging purposes. Most
         users should avoid this command.
-
-    ``Deprecated``
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2637,9 +2635,9 @@ class SoftHiZ(OSCSetCommand):
     """Decelerate according to the speed profile, then stop the motor and
     release excitation. When the excitation is released, it goes into the
     High Z state. It remains in the BUSY state until the motor is stopped.
-    If it was in the servo mode, it will be released. if electromagnetic
-    brake mode is enabled, the controller puts the brake into hold state,
-    and then transits to High Z state.
+    If it was in the servo mode, it will be released. if the electromagnetic
+    brake is enabled, the controller puts the brake into hold state, and
+    then transits to High Z state.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2656,7 +2654,7 @@ class HardHiZ(OSCSetCommand):
     """Immediately stops the motor and releases the stepper excitation. When
     the motor excitation is released, it goes into the High Z state. Remains
     in the BUSY state until the motor is stopped. If it was in the servo
-    mode, it will be released. if electromagnetic brake mode is enabled, the
+    mode, it will be released. if the electromagnetic brake is enabled, the
     controller puts the brake into hold state, and then transits to High Z
     state.
 
@@ -2894,7 +2892,7 @@ class CombineRunRaw(OSCSetCommand):
 
 @dataclass
 class EnableElectromagnetBrake(OSCSetCommand):
-    """Enables / disables electromagnetic brake mode. While in the mode, the
+    """Enables / disables the electromagnetic brake. While in the mode, the
     controller replies the ``BrakeEngaged``
     (:py:class:`~stepseries.responses.ErrorCommand`) if motor movement
     command is sent without releasing the electromagnetic brake.
@@ -2923,7 +2921,7 @@ class EnableElectromagnetBrake(OSCSetCommand):
 
 @dataclass
 class Activate(OSCSetCommand):
-    """Switches motor excitation / release when electromagnetic brake mode is
+    """Switches motor excitation / release when the electromagnetic brake is
     enabled. The electromagnetic brake (EM) also works conjunction with the
     motor. You cannot send motor movement command when the motor is not
     excited by this command. If the EM mode is disabled, this command is
@@ -2959,7 +2957,7 @@ class Activate(OSCSetCommand):
 
 @dataclass
 class Free(OSCSetCommand):
-    """Releases motor axis when the electromagnetic brake mode is active. It
+    """Releases motor axis when the electromagnetic brake is enabled. It
     releases motor excitation and keep EM brake in release state. Be
     cautious when sending this command. If some load is hanged to the motor,
     it will loose the hold and the load may fall down. If the EM mode is

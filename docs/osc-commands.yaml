@@ -1,5 +1,5 @@
 # Copy of spec/osc-commands.yaml of the step-series-support repository
-# (https://github.com/ponoor/step-series-support), git blob 525d82d47654a381a5ce33d31220efc95558c084.
+# (https://github.com/ponoor/step-series-support), git blob 182dd6aa74bb0b4b9e2fdcf970a4c080319339d1.
 # Do not edit it here. Update it with tools/gen_python.py of step-series-support.
 # Read by docs/_ext/osc_spec.py (the argument tables of the API reference).
 # OSC command specification of the STEP series (STEP400 / STEP800)
@@ -205,7 +205,7 @@ settings:
       ja: |-
         初期状態では`/setDestIp`を受信するまではOSCメッセージの送信を行わないようになっていますが、このチェックボックスが入っていると、起動してすぐからOSCメッセージを送信するようにします。
 
-        v2.2.0の既知の問題: 動作中のボードは、「`/setDestIp`を受信したか」をこの設定と同じ値で持っています。`/setDestIp`を受信した後に設定を保存する（[[/saveConfig]]、またはブラウザ設定ツールでの保存）と、カードに`true`が書かれます。ブラウザ設定ツールで`false`を書き込むと、動作中の値も`false`に戻り、`/setDestIp`を送り直すまで、ボードは返信を送りません。回避策: 保存の後に`/setDestIp`を送り直し、保存したファイルの値を確かめてください。
+        v2.2.0の既知の問題: 動作中のボードは、「`/setDestIp`を受信したか」をこの設定と同じ値で持っています。`/setDestIp`を受信した後に設定を保存する（[[/saveConfig]]、またはブラウザ設定ツールでの保存）と、カードに`true`が書かれます。ブラウザ設定ツールで`false`を書き込むと、使用中の値も`false`に戻り、`/setDestIp`を送り直すまで、ボードは返信を送りません。回避策: 保存の後に`/setDestIp`を送り直し、保存したファイルの値を確かめてください。
 
   - key: network.reportError
     section: network
@@ -787,15 +787,15 @@ commands:
       ja: |-
         モータの状態に変化があったときに通知するメッセージや、問い合わせへ返信するメッセージなどの送り先IPアドレス（`destIp`）を指定します。このメッセージを送信したIPアドレスを`destIp`に設定します。
 
-        `/setDestIp`を受信するまで、ボードは宛先へ何も送信しません（ブロードキャストの[[/booted]]を除く）。最初にこのコマンドを送信してください。設定で[[network.canSendMsgBeforeDestIp]]が有効なときは、起動時から[[network.destIp]]へ送信します。
+        `/setDestIp`を受信するまで、ボードは送信先へ何も送信しません（ブロードキャストの[[/booted]]を除く）。最初にこのコマンドを送信してください。設定で[[network.canSendMsgBeforeDestIp]]が有効なときは、起動時から[[network.destIp]]へ送信します。
 
-        MACアドレスの解決のために、ブロードキャストアドレスと宛先のUDPポート9（discard）に、それぞれ1バイトを送信します。MacはICMPのport unreachableを返しますが、ボードには影響しません。ボードが動作しているかを確認するには、`/setDestIp`ではなく、[[/getVersion]]のように返信のあるコマンドを使ってください。
+        MACアドレスの解決のために、ブロードキャストアドレスと送信先のUDPポート9（discard）に、それぞれ1バイトを送信します。MacはICMPのport unreachableを返しますが、ボードには影響しません。ボードが動作しているかを確認するには、`/setDestIp`ではなく、[[/getVersion]]のように返信のあるコマンドを使ってください。
     response: [/destIp]
     changes:
-      - {version: "2.2.0", en: "When this `/setDestIp` starts the resolution of the MAC address of the destination, the reply `/destIp` is sent once it has been resolved, so it can come later than before (a few ms on a wired network, up to a few seconds on Wi-Fi). If it does not come, send `/setDestIp` again. A `/setDestIp` that starts no resolution (for example one sent every second as a heartbeat) is answered at once.", ja: "この`/setDestIp`が宛先のMACアドレスの解決を始めたときは、解決が終わってから返信の`/destIp`を送信します。そのため、以前より遅れて届くことがあります（有線では数ms、Wi-Fiでは最大数秒）。届かないときは、もう一度`/setDestIp`を送ってください。解決を始めない`/setDestIp`（たとえば死活監視として毎秒送るもの）には、すぐに返信します。"}
-      - {version: "2.2.0", en: "Messages to the destination (replies, reports, errors) are dropped while the MAC address is being resolved (up to a few seconds). The broadcast `/booted` is still sent.", ja: "MACアドレスの解決中（最大数秒）は、宛先へのメッセージ（返信、通知、エラー）は破棄されます。ブロードキャストの`/booted`は送信されます。"}
+      - {version: "2.2.0", en: "When this `/setDestIp` starts the resolution of the MAC address of the destination, the reply `/destIp` is sent once it has been resolved, so it can come later than before (a few ms on a wired network, up to a few seconds on Wi-Fi). If it does not come, send `/setDestIp` again. A `/setDestIp` that starts no resolution (for example one sent every second as a heartbeat) is answered at once.", ja: "この`/setDestIp`が送信先のMACアドレスの解決を始めたときは、解決が終わってから返信の`/destIp`を送信します。そのため、以前より遅れて届くことがあります（有線では数ms、Wi-Fiでは最大数秒）。届かないときは、もう一度`/setDestIp`を送ってください。解決を始めない`/setDestIp`（たとえば死活監視として毎秒送るもの）には、すぐに返信します。"}
+      - {version: "2.2.0", en: "Messages to the destination (replies, reports, errors) are dropped while the MAC address is being resolved (up to a few seconds). The broadcast `/booted` is still sent.", ja: "MACアドレスの解決中（最大数秒）は、送信先へのメッセージ（返信、通知、エラー）は破棄されます。ブロードキャストの`/booted`は送信されます。"}
       - {version: "2.2.0", en: "A `/setDestIp` from a different device with the same IP address (another PC or network adapter), sent 1.5 s or more after the last packet from the old one, now makes the board send to the new device. Before, the board kept sending to the old MAC address until it was restarted.", ja: "同じIPアドレスの別のデバイス（別のPCやネットワークアダプタ）から、元のデバイスからの最後のパケットの1.5秒以上後に`/setDestIp`を受け取ると、ボードは新しいデバイスへ送信するようになります。以前は、ボードが再起動するまで古いMACアドレスへ送信し続けていました。"}
-      - {version: "2.2.0", en: "A send to a destination that has never answered ARP (for example a wrong destination address) blocks the processing for about 41 ms (1.6 s or more before). It no longer happens for every message: the sends to that destination are paused for 1 s: the messages in that time are dropped, not sent later. A packet received from that destination resumes the sends at once. The broadcast `/booted` is not affected.", ja: "ARPの応答が一度もない宛先（たとえば誤った宛先アドレス）への送信は、処理を約41ms止めます（以前は1.6秒以上）。これがメッセージごとに起きることはなくなり、その宛先への送信を1秒間止めます。その間のメッセージは破棄され、後から送られることはありません。その宛先からパケットを受信すると、送信はすぐに再開します。ブロードキャストの`/booted`は影響を受けません。"}
+      - {version: "2.2.0", en: "A send to a destination that has never answered ARP (for example a wrong destination address) blocks the processing for about 41 ms (1.6 s or more before). It no longer happens for every message: the sends to that destination are paused for 1 s: the messages in that time are dropped, not sent later. A packet received from that destination resumes the sends at once. The broadcast `/booted` is not affected.", ja: "ARPの応答が一度もない送信先（たとえば誤った送信先アドレス）への送信は、処理を約41ms止めます（以前は1.6秒以上）。これがメッセージごとに起きることはなくなり、その送信先への送信を1秒間止めます。その間のメッセージは破棄され、後から送られることはありません。その送信先からパケットを受信すると、送信はすぐに再開します。ブロードキャストの`/booted`は影響を受けません。"}
 
   - address: /getVersion
     group: system
@@ -856,7 +856,7 @@ commands:
 
         The card is checked only at start-up. With no usable card at start-up (a card inserted afterwards, or an exFAT card) the reply is `No SD card`; with a card removed after start-up, a full card or a missing folder it is `SD open failed`. The saved configuration is applied at the next start-up.
       ja: |-
-        現在動作中の設定を、JSONファイルとしてmicroSDカードに保存します。保存先は、起動時に読み込んだファイルです。ファイルを読み込まなかったときは`/config.txt`です。USBシリアルの`F<path>`で、保存先のパスを変えられます。
+        使用中の設定を、JSONファイルとしてmicroSDカードに保存します。保存先は、起動時に読み込んだファイルです。ファイルを読み込まなかったときは`/config.txt`です。USBシリアルの`F<path>`で、保存先のパスを変えられます。
 
         設定は、まず同じフォルダの隠しファイル`.<名前>.tmp`に書き込み、書き込みが終わってから、保存先のファイルを置き換えます。一時ファイルへの書き込みに失敗したときは、保存先のファイルは元のままです。
 
@@ -876,7 +876,7 @@ commands:
     timing: always
     description:
       en: |-
-        Resets the entire device. A programmatic version of physically pressing the RESET button.
+        Resets the entire device. A programmatic version of physically pressing the RESET switch.
 
         After the restart, [[/booted]] is sent with `resetCause` 5 (software reset).
       ja: |-
@@ -2382,7 +2382,6 @@ commands:
     errors: [CommandIgnored, BrakeEngaged, GoUntilTimeout, ReleaseSwTimeout, InServoMode]
     changes:
       - {version: "2.2.0", en: "While the brake is engaged, releasing or engaging (not while stopping or after `/free`), replies `/error/command BrakeEngaged` and does nothing. Before, it set the homing state although it did not start.", ja: "ブレーキが保持されている間、解放中、保持への移行中（停止処理中と`/free`の後は除く）は、`/error/command BrakeEngaged`を返し、何もしません。以前は、原点復帰が始まらないのに原点復帰の状態になっていました。"}
-      - {version: "2.2.0", en: "The homing no longer often ends with `/homingStatus` 4 and `ReleaseSwTimeout` about 1 ms after the switch was found, instead of 3 (a timing error of the timeout check; it happened in almost every homing or almost never, depending on the start-up).", ja: "原点復帰が、センサを検出した約1ms後に、3（ReleaseSW完了）ではなく`/homingStatus` 4と`ReleaseSwTimeout`で終わることが多かった問題を修正しました（タイムアウト判定の時刻の誤差が原因で、起動のしかたによって、ほとんどの原点復帰で起きるか、ほとんど起きないかのどちらかでした）。"}
     see_also: [/getHomingStatus]
 
   - address: /getHomingStatus
@@ -3031,13 +3030,13 @@ commands:
       en: |
         Decelerate according to the speed profile, then stop the motor and release excitation. When the excitation is released, it goes into the High Z state. It remains in the BUSY state until the motor is stopped.
         If it was in the servo mode, it will be released.
-        if electromagnetic brake mode is enabled, the controller puts the brake into hold state, and then transits to High Z state.
+        if the electromagnetic brake is enabled, the controller puts the brake into hold state, and then transits to High Z state.
       ja: |
         スピードプロファイルに従って減速停止してから、モータを無励磁にします。モータが停止するまではBUSY状態になります。
 
         サーボモードだった場合は解除されます。
 
-        電磁ブレーキモードが有効になっている場合は、電磁ブレーキを保持状態にしてから無励磁状態に移行します。
+        電磁ブレーキが有効なときは、電磁ブレーキを保持状態にしてから無励磁状態に移行します。
     response:
       - message: /homingStatus
         when: {en: While homing is in progress, ja: 原点復帰動作中のとき}
@@ -3056,13 +3055,13 @@ commands:
       en: |
         Immediately stops the motor and releases the stepper excitation. When the motor excitation is released, it goes into the High Z state. Remains in the BUSY state until the motor is stopped.
         If it was in the servo mode, it will be released.
-        if electromagnetic brake mode is enabled, the controller puts the brake into hold state, and then transits to High Z state.
+        if the electromagnetic brake is enabled, the controller puts the brake into hold state, and then transits to High Z state.
       ja: |
         モータを即座に無励磁にします。モータが停止するまではBUSY状態になります。
 
         サーボモードだった場合は解除されます。
 
-        電磁ブレーキモードが有効になっている場合は、電磁ブレーキを保持状態にしてから無励磁状態に移行します。
+        電磁ブレーキが有効なときは、電磁ブレーキを保持状態にしてから無励磁状態に移行します。
     response:
       - message: /homingStatus
         when: {en: While homing is in progress, ja: 原点復帰動作中のとき}
@@ -3294,13 +3293,13 @@ commands:
     timing: always
     description:
       en: |
-        Enables / disables electromagnetic brake mode.
+        Enables / disables the electromagnetic brake.
         While in the mode, the controller replies the `BrakeEngaged` ([[/error/command]]) if motor movement command is sent without releasing the electromagnetic brake.
 
         The setting is changed only while the driver is HiZ, and the brake is disabled only while it is engaged or after [[/free]]; otherwise the command replies `CommandIgnored`. Sending the current value does nothing. After a change, the brake output is engaged and the brake state is engaged. The same rule applies to a configuration loaded over USB serial (a warning is printed for a motor that is not changed).
       ja: |
-        電磁ブレーキモードを有効・無効にします。
-        電磁ブレーキモードが有効になると、電磁ブレーキを解放しないままモータを回すコマンドを送っても`BrakeEngaged`（[[/error/command]]）エラーになります。
+        電磁ブレーキを有効・無効にします。
+        電磁ブレーキが有効になると、電磁ブレーキを解放しないままモータを回すコマンドを送っても`BrakeEngaged`（[[/error/command]]）エラーになります。
 
         設定を変更できるのは、ドライバが無励磁のときだけです。ブレーキを無効にできるのは、ブレーキが保持状態のときか[[/free]]の後だけで、それ以外では`CommandIgnored`を返します。現在の値を送っても何もしません。変更したあとは、ブレーキ出力は保持状態になり、ブレーキの状態もEngagedになります。USBシリアルで読み込む設定にも同じ決まりが適用されます（変更されないモータには警告が出力されます）。
     errors: [CommandIgnored]
@@ -3320,16 +3319,16 @@ commands:
     timing: always
     description:
       en: |
-        Switches motor excitation / release when electromagnetic brake mode is enabled. The electromagnetic brake (EM) also works conjunction with the motor. You cannot send motor movement command when the motor is not excited by this command.
+        Switches motor excitation / release when the electromagnetic brake is enabled. The electromagnetic brake (EM) also works conjunction with the motor. You cannot send motor movement command when the motor is not excited by this command.
         If the EM mode is disabled, this command is ignored: only `CommandIgnored` is sent, and pending motion is not cancelled.
 
         `/activate 1` while the brake is released does nothing. From the engaged state it energizes the driver and releases the brake after `brakeTransitionDuration`, but only if a status read after the command shows the driver energized (during the engaging it goes back to the release sequence (the transition time starts again), during the stopping it only cancels the engaging, after [[/free]] it releases at once). If the driver stays HiZ (for example without motor power), the brake stays engaged and `BrakeReleaseFailed` is sent.
 
         `/activate 0` on a turning motor decelerates it and engages the brake when it has stopped, like [[/softHiZ]]; on a stopped motor the brake is engaged at the next status read (up to 5 ms later). The driver goes HiZ after `brakeTransitionDuration`. The brake state can be read with [[/getBrakeStatus]].
       ja: |-
-        電磁ブレーキモードの場合に、モータの励磁、励磁解除を切り替えます。電磁ブレーキも連動して動作します。このコマンドでモータが励磁状態になっていないと、モータを回転させるコマンドを送ることはできません。
+        電磁ブレーキが有効なときに、モータの励磁、励磁解除を切り替えます。電磁ブレーキも連動して動作します。このコマンドでモータが励磁状態になっていないと、モータを回転させるコマンドを送ることはできません。
 
-        電磁ブレーキモードが無効の場合は拒否されます。`CommandIgnored`だけが送信され、保留中の動作は取り消されません。
+        電磁ブレーキが無効のときは拒否されます。`CommandIgnored`だけが送信され、保留中の動作は取り消されません。
 
         ブレーキが解放されているときの`/activate 1`は、何もしません。ブレーキが保持されている状態からは、ドライバを励磁し、`brakeTransitionDuration`の後にブレーキを解放しますが、コマンドの後のSTATUSレジスタの読み出しでドライバが励磁されていることを確認できたときだけです（保持への移行中は解放の手順に戻り（移行時間は最初からやり直しです）、停止処理中は保持の取り消しだけを行い、[[/free]]の後はすぐに解放します）。ドライバが無励磁のまま（たとえばモータ電源がない）のときは、ブレーキは保持されたままになり、`BrakeReleaseFailed`が送信されます。
 
@@ -3355,17 +3354,17 @@ commands:
     timing: always
     description:
       en: |
-        Releases motor axis when the electromagnetic brake mode is active. It releases motor excitation and keep EM brake in release state.
+        Releases motor axis when the electromagnetic brake is enabled. It releases motor excitation and keep EM brake in release state.
         Be cautious when sending this command. If some load is hanged to the motor, it will loose the hold and the load may fall down.
         If the EM mode is disabled, this command is ignored: only `CommandIgnored` is sent, and pending motion is not cancelled.
 
         After `/free`, a stop of the motor no longer engages the brake (when `/free` was sent during the deceleration of [[/softHiZ]]). A motion command (`/run`, `/move`, `/goTo`, ...) or `/activate 1` energizes the motor again and returns it to the released state. `/activate 0`, `/softHiZ` and `/hardHiZ` engage the brake at once.
       ja: |-
-        電磁ブレーキモードの場合に、モータ軸を自由に回せる状態にします。モータの励磁を解除し、電磁ブレーキも解放のままになります。
+        電磁ブレーキが有効なときに、モータ軸を自由に回せる状態にします。モータの励磁を解除し、電磁ブレーキも解放のままになります。
 
         負荷を吊り下げている場合は、支えがなくなって負荷が落下する原因になりますので、送信時には十分注意してください。
 
-        電磁ブレーキモードが無効の場合は拒否されます。`CommandIgnored`だけが送信され、保留中の動作は取り消されません。
+        電磁ブレーキが無効のときは拒否されます。`CommandIgnored`だけが送信され、保留中の動作は取り消されません。
 
         `/free`の後は、モータが停止してもブレーキを保持しなくなります（`/softHiZ`の減速中に`/free`を送った場合）。動作コマンド（`/run`、`/move`、`/goTo`など）か`/activate 1`を送ると、モータが再び励磁されて、解放の状態に戻ります。`/activate 0`、`/softHiZ`、`/hardHiZ`は、ブレーキをすぐに保持します。
     response:
@@ -3571,7 +3570,7 @@ messages:
           en: Indicates if destIp has been changed. 1 if it has been changed, or 0 if the same address has already been set.
           ja: destIpが変更されたかどうかを示します。変更されていると1, すでに同じアドレスが設定されていた場合は0
     changes:
-      - {version: "2.2.0", en: "When the [[/setDestIp]] starts the resolution of the MAC address (the first one, one from another address, or one 1.5 s or more after the last packet from the destination), the message is sent once it has been resolved, so it can come up to about 2 s later; otherwise it is sent at once. If it does not come, send `/setDestIp` again.", ja: "[[/setDestIp]]がMACアドレスの解決を始めるとき（最初の1回、別のアドレスからのとき、宛先からの最後のパケットから1.5秒以上後のとき）は、解決が終わってからこのメッセージを送信するため、最大約2秒遅れることがあります。それ以外のときはすぐに送信されます。届かないときは、もう一度`/setDestIp`を送ってください。"}
+      - {version: "2.2.0", en: "When the [[/setDestIp]] starts the resolution of the MAC address (the first one, one from another address, or one 1.5 s or more after the last packet from the destination), the message is sent once it has been resolved, so it can come a few seconds later (it depends on the route, such as Wi-Fi); otherwise it is sent at once. If it does not come, send `/setDestIp` again.", ja: "[[/setDestIp]]がMACアドレスの解決を始めるとき（最初の1回、別のアドレスからのとき、送信先からの最後のパケットから1.5秒以上後のとき）は、解決が終わってからこのメッセージを送信するため、数秒（Wi-Fiなど経路によって変わります）遅れることがあります。それ以外のときはすぐに送信されます。届かないときは、もう一度`/setDestIp`を送ってください。"}
 
   - address: /version
     args:
@@ -3602,7 +3601,7 @@ messages:
         range: [0, 1]
         description:
           en: 1 if a configuration file was read and its values were applied (a `config.txt` that could be parsed as JSON, or a valid `.json` file, which has `information.configVersion`). 0 if the defaults are used.
-          ja: "設定ファイルを読み込んで、その値を適用したかどうかです。JSONとして解析できた`config.txt`、または有効な`.json`ファイル（`information.configVersion`がある）のときは1です。0のときは既定値で動作しています。"
+          ja: "設定ファイルを読み込んで、その値を適用したかどうかです。JSONとして解析できた`config.txt`、または有効な`.json`ファイル（`information.configVersion`がある）のときは1です。0のときは初期値で動作しています。"
       - name: configFilename
         type: string
         since: "2.1.0"
@@ -3614,11 +3613,11 @@ messages:
         columns: [configFileOpenSucceeded, configFileParseSucceeded, {en: Meaning, ja: 意味}]
         rows:
           - [1, 1, {en: "A configuration file was read and its values were applied (`config.txt`, or else the first valid `.json` file).", ja: "設定ファイルを読み込んで、その値を適用しました（`config.txt`、なければ最初の有効な`.json`ファイル）。"}]
-          - [1, 0, {en: "`config.txt` could be opened but not parsed, and there was no valid `.json` file. The defaults are used.", ja: "`config.txt`を開けましたが解析できず、有効な`.json`ファイルもありませんでした。既定値で動作しています。"}]
-          - [0, 0, {en: "There was no `config.txt`, and there was no `.json` file or the first one is invalid (or the card could not be used). The defaults are used.", ja: "`config.txt`がなく、`.json`ファイルもないか、最初の`.json`ファイルが無効です（カードを使えなかったときも同じです）。既定値で動作しています。"}]
+          - [1, 0, {en: "`config.txt` could be opened but not parsed, and there was no valid `.json` file. The defaults are used.", ja: "`config.txt`を開けましたが解析できず、有効な`.json`ファイルもありませんでした。初期値で動作しています。"}]
+          - [0, 0, {en: "There was no `config.txt`, and there was no `.json` file or the first one is invalid (or the card could not be used). The defaults are used.", ja: "`config.txt`がなく、`.json`ファイルもないか、最初の`.json`ファイルが無効です（カードを使えなかったときも同じです）。初期値で動作しています。"}]
     changes:
       - {version: "2.2.0", en: "A file whose name starts with `.` (for example `._name.json`, which macOS writes next to each file it copies to the card) is no longer a candidate for the configuration file. Before, such a file could come first among the `.json` files and, being invalid, hid every valid `.json` file after it.", ja: "名前が`.`で始まるファイル（macOSがカードにコピーした各ファイルの隣に書く`._name.json`など）は、設定ファイルの候補になりません。以前は、そのようなファイルが`.json`ファイルの中で先に選ばれ、無効なため、後ろにある有効な`.json`ファイルがすべて使われませんでした。"}
-      - {version: "2.2.0", en: "The values of a configuration file that was not accepted are no longer applied: a first `.json` file that cannot be parsed or has no `information.configVersion` (it ends the search), and a `config.txt` that failed to parse in the middle. Now the defaults are used, as with no card. Before, the values of such a file were still used, even when it was reported as not loaded (`configName` showed its name).", ja: "受け付けなかった設定ファイルの値は、適用されなくなりました。対象は、解析できない、または`information.configVersion`がない最初の`.json`ファイル（そこで検索を終えます）と、途中で解析に失敗した`config.txt`です。今は、カードがないときと同じように既定値で動作します。以前は、受け付けなかったファイルの値も使われていました（`configName`にはそのファイルの設定名が表示されました）。"}
+      - {version: "2.2.0", en: "The values of a configuration file that was not accepted are no longer applied: a first `.json` file that cannot be parsed or has no `information.configVersion` (it ends the search), and a `config.txt` that failed to parse in the middle. Now the defaults are used, as with no card. Before, the values of such a file were still used, even when it was reported as not loaded (`configName` showed its name).", ja: "受け付けなかった設定ファイルの値は、適用されなくなりました。対象は、解析できない、または`information.configVersion`がない最初の`.json`ファイル（そこで検索を終えます）と、途中で解析に失敗した`config.txt`です。今は、カードがないときと同じように初期値で動作します。以前は、受け付けなかったファイルの値も使われていました（`configName`にはそのファイルの設定名が表示されました）。"}
 
   - address: /saveConfig
     since: "2.1.0"
