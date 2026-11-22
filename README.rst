@@ -45,7 +45,7 @@ There are multiple ways to install ``python-step-series``. The easiest way is fr
 Or you can install from source. See the `Contributing`_ guide for more information
 on how to do that.
 
-``python-step-series`` requires Python >=3.7.
+``python-step-series`` requires Python >=3.8.
 
 First-steps Example
 ===================
