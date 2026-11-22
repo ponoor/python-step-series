@@ -141,8 +141,6 @@ class SetDestIP(OSCGetCommand):
 class GetVersion(OSCGetCommand):
     """Returns the firmware version burnt on the chip.
 
-    Retrieve the current firmware version of the controller.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -157,8 +155,6 @@ class GetConfigName(OSCGetCommand):
     """Returns :py:class:`~stepseries.responses.ConfigName`: the configuration
     name, whether the microSD card could be used, whether a configuration
     file was opened and parsed, and the path of the file.
-
-    Retrieve the name of the microSD config file on the controller.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -300,8 +296,6 @@ class GetMicrostepMode(OSCGetCommand):
     """Gets the mode of microstepping. See
     :py:class:`~stepseries.commands.SetMicrostepMode` for STEP_SEL.
 
-    Retrieves the configured microstepping mode for a motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -323,15 +317,6 @@ class EnableLowSpeedOptimize(OSCSetCommand):
     speed``) is force to zero. Only work with voltage mode. See data sheets
     for details.
 
-    Enable or disable low speed optimization.
-
-    At very low speeds with minimal drive voltage, motors tend to have
-    difficulty maintaining smooth operation due to phase current
-    distortion. This optimizer attempts to compensate for that. When
-    enabled, the minimum speed of the speed profile is forced to zero.
-
-    See the datasheet for more details.
-
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
     +-----------------+-------------------------+
@@ -344,7 +329,6 @@ class EnableLowSpeedOptimize(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the optimizer."""
 
 
 @dataclass
@@ -383,8 +367,6 @@ class SetLowSpeedOptimizeThreshold(OSCSetCommand):
 class GetLowSpeedOptimizeThreshold(OSCGetCommand):
     """Gets the current value of the low speed optimization threshold.
 
-    Retrieve the low speed optimization threshold.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -404,8 +386,6 @@ class EnableBusyReport(OSCSetCommand):
     motor has changed. The notification message is same as the response from
     :py:class:`~stepseries.commands.GetBusy` command.
 
-    Enable or disable the automatic reporting of busy status changes.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -416,15 +396,12 @@ class EnableBusyReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetBusy(OSCGetCommand):
     """Returns the BUSY state of the specified motor.
-
-    Retrieve the busy status of a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -442,8 +419,6 @@ class EnableHiZReport(OSCSetCommand):
     """Following message is sent automatically when there is a change in the
     High Z (high impedance) state of the specified motor.
 
-    Enable or disable the automatic reporting of HiZ status changes.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -454,15 +429,12 @@ class EnableHiZReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetHiZ(OSCGetCommand):
     """Requests the High Z (high impedance) state of the specified motor.
-
-    Retrieve the HiZ status of a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -480,8 +452,6 @@ class EnableDirReport(OSCSetCommand):
     """Following message is sent automatically when there is a change in the
     direction of the specified motor.
 
-    Enable or disable the automatic reporting of direction changes.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -492,15 +462,12 @@ class EnableDirReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetDir(OSCGetCommand):
     """Requests the direction of the specified motor.
-
-    Retrieve the current direction of a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -520,8 +487,6 @@ class EnableMotorStatusReport(OSCSetCommand):
     response message is same as the reply from the
     :py:class:`~stepseries.commands.GetMotorStatus` command.
 
-    Enable or disable the automatic reporting of motor op changes.
-
     The reports are sent when the motor changes its current op like
     acceleration, constant speed, deceleration or stopping.
 
@@ -537,15 +502,12 @@ class EnableMotorStatusReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetMotorStatus(OSCGetCommand):
     """Gets the operating status (MOT_STATUS) of the specified motor.
-
-    Retrieve the current op status of a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -641,8 +603,6 @@ class GetAdcVal(OSCGetCommand):
     STEP400 only. The firmware also accepts the command on STEP800, but it
     is not meaningful there.
 
-    Retrieves ``ADC_OUT`` register values for a motor.
-
     ``ADC_OUT`` stores the 5-bit AD-converted voltage reading from the
     ADC pin on the motor driver chip. In the STEP400, this pin is pulled
     up with a 10kΩ resistor wired directly to the LIMITSW connector. In
@@ -677,11 +637,6 @@ class GetStatus(OSCGetCommand):
     This command does not clear the latched flags; only the status poll of
     the firmware (every 5 ms) does.
 
-    Retrieves the status of the motor driver chip on the device.
-
-    This status includes the op status of the motor, alarms and,
-    switches.
-
     .. note:: This command is only meant for debugging purposes. Most
         users should avoid this command.
 
@@ -704,11 +659,6 @@ class GetConfigRegister(OSCGetCommand):
 
     The CONFIG register stores various settings for the motor driver. Please
     refer the datasheet of the PowerSTEP01/L6470 for detail.
-
-    Retrieves the CONFIG register values for a motor.
-
-    This register stores information about motor, alaram, and switch
-    statuses.
 
     .. note:: This command is only meant for debugging purposes. Most
         users should avoid this command.
@@ -785,10 +735,6 @@ class EnableUvloReport(OSCSetCommand):
     STEP800(L6470). For details, please refer to the corresponding
     datasheets.
 
-    Enable or disable the automatic reporting of undervoltage events.
-
-    This report is enabled by default.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -799,15 +745,12 @@ class EnableUvloReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetUvlo(OSCGetCommand):
     """Gets the current state of UVLO
-
-    Retrieves the current state of UVLO.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -827,8 +770,6 @@ class EnableThermalStatusReport(OSCSetCommand):
     shutdown or device shutdown, the motor state will automatically enter
     High Z state with or without notification.
 
-    Enable or disable the automatic reporting of thermal statuses.
-
     Thermal status events are sent whenever the motor driver exceeds
     certain temperature thresholds. Note that these thresholds are
     different between the STEP400 and STEP800.
@@ -838,12 +779,6 @@ class EnableThermalStatusReport(OSCSetCommand):
     HiZ state with or without notification. It is HIGHLY recommended to
     put the included heatsinks on each motor driver chip to avoid
     hitting these thermal thresholds.
-
-    This report is enabled by default.
-
-    **STEP400:**
-
-    **STEP800:**
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -857,7 +792,6 @@ class EnableThermalStatusReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -869,11 +803,6 @@ class GetThermalStatus(OSCGetCommand):
 
     In the bridge shutdown and device shutdown states, the motor goes into
     the High Z state with or without notification.
-
-    Retrieves the thermal status of motor.
-
-    Note that these thresholds are different between the STEP400 and
-    STEP800.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -896,17 +825,6 @@ class EnableOverCurrentReport(OSCSetCommand):
     whether a notification being sent. The threshold can be set with
     :py:class:`~stepseries.commands.SetOverCurrentThreshold`.
 
-    Enable or disable the automatic reporting of overcurrent events.
-
-    Overcurrent events are sent whenever the motor driver exceeds the
-    configured threshold. This threshold can be set using
-    :py:class:`stepseries.commands.SetOverCurrentThreshold`.
-
-    When overcurrent draw is detected, the device automatically enters a
-    HiZ state with or without notification.
-
-    This report is enabled by default.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -919,7 +837,6 @@ class EnableOverCurrentReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -958,8 +875,6 @@ class SetOverCurrentThreshold(OSCSetCommand):
 class GetOverCurrentThreshold(OSCGetCommand):
     """Get the threshold of overcurrent.
 
-    Retrieve the overcurrent threshold for a motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -980,8 +895,6 @@ class EnableStallReport(OSCSetCommand):
     detected by the specified motor driver, the following message is sent
     automatically.
 
-    Enable or disable the automatic reporting of stall events.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -992,7 +905,6 @@ class EnableStallReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -1034,8 +946,6 @@ class SetStallThreshold(OSCSetCommand):
 @dataclass
 class GetStallThreshold(OSCGetCommand):
     """Gets the stall detection threshold.
-
-    Retrieve the stall threshold for a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1082,9 +992,6 @@ class SetProhibitMotionOnHomeSw(OSCSetCommand):
 class GetProhibitMotionOnHomeSw(OSCGetCommand):
     """Returns whether the motion command towards the origin point is
     prohibited when the HOME switch is activated.
-
-    Retrieve if motion towards the homing direction is disabled when the
-    home switch is activated.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1133,9 +1040,6 @@ class SetProhibitMotionOnLimitSw(OSCSetCommand):
 class GetProhibitMotionOnLimitSw(OSCGetCommand):
     """Returns whether the motion command towards reverse direction to the
     origin point is prohibited when the LIMIT switch is activated.
-
-    Retrieve if motion in the opposite of the homing direction is
-    disabled when the limit switch is activated.
 
     ``STEP400 Only``
 
@@ -1232,8 +1136,6 @@ class GetKval(OSCGetCommand):
     :py:class:`~stepseries.commands.Free`), and this command returns the
     raised value. In the current mode TVAL_HOLD is raised instead.
 
-    Retrieves the four KVAL parameters for a specified motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -1280,8 +1182,6 @@ class SetBemfParam(OSCSetCommand):
 @dataclass
 class GetBemfParam(OSCGetCommand):
     """Get register values for the BEMF parameter.
-
-    Retrieves the BEMF compensation register.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1464,8 +1364,6 @@ class GetTval(OSCGetCommand):
     :py:class:`~stepseries.commands.Free`), and this command returns the
     raised value. In the voltage mode KVAL_HOLD is raised instead.
 
-    Retrieves the configuration for all four TVAL parameters.
-
     ``STEP400 Only``
 
     +-----------------+------+
@@ -1483,11 +1381,6 @@ class GetTval(OSCGetCommand):
 class GetTval_mA(OSCGetCommand):
     """Get the four TVAL types together. Not in register values but in the
     actual current values in [mA].
-
-    Retrieves the configuration for all four TVAL parameters.
-
-    Unlike :py:class:`stepseries.commands.GetTval`, this returns the
-    actual current values (in mA), not the register values.
 
     ``STEP400 Only``
 
@@ -1693,8 +1586,6 @@ class SetSpeedProfile(OSCSetCommand):
 class GetSpeedProfile(OSCGetCommand):
     """Gets the acc, dec, and maxSpeed of the speed profile together.
 
-    Retrieves all three speed profile settings.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -1741,8 +1632,6 @@ class SetFullstepSpeed(OSCSetCommand):
 class GetFullstepSpeed(OSCGetCommand):
     """Gets the threshold at which the microstepping mode automatically
     switches to full-step mode.
-
-    Retrieves the switch threshold of microstepping to fullstepping.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1865,8 +1754,6 @@ class GetMinSpeed(OSCGetCommand):
     actual minimum speed is 0. For a motor with the optimization disabled,
     it returns the MIN_SPEED register value of the driver in step/s.
 
-    Retrieve the minimum speed of the speed profile.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -1881,8 +1768,6 @@ class GetMinSpeed(OSCGetCommand):
 @dataclass
 class GetSpeed(OSCGetCommand):
     """Returns the current motor speed.
-
-    Retrieve the current motor speed.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2111,8 +1996,6 @@ class Homing(OSCSetCommand):
 class GetHomingStatus(OSCGetCommand):
     """Returns current state of homing movement.
 
-    Retrieve the homing status of a motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2153,8 +2036,6 @@ class SetHomingDirection(OSCSetCommand):
 @dataclass
 class GetHomingDirection(OSCGetCommand):
     """Returns ``homingDirection`` parameter.
-
-    Retrieve the homing direction for a motor.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2202,8 +2083,6 @@ class SetHomingSpeed(OSCSetCommand):
 class GetHomingSpeed(OSCGetCommand):
     """Returns ``homingSpeed`` parameter.
 
-    Retrieve the homing speed for a motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2231,22 +2110,12 @@ class GoUntil(OSCSetCommand):
     above the range is limited to the largest register value (0xFFFFF, about
     15625 step/s) by the driver library.
 
-    Run a motor until the HOME switch activates or times out.
-
-    The motor will run at the speed and direction according to the
-    ``speed`` parameter.
-
-    By default, the motor will soft stop unless if
-    :py:class:`stepseries.commands.SetSwMode` is set to 0.
-
     The timeout for this command can be set using
     :py:class:`stepseries.commands.SetGoUntilTimeout`.
 
     This command is not influenced by
     :py:class:`stepseries.commands.SetHomingSpeed` or
     :py:class:`stepseries.commands.SetHomingDirection`.
-
-    The motor is kept in a BUSY state until this command finishes.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2257,19 +2126,7 @@ class GoUntil(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
-    """The action to take when the HOME switch activates.
-
-    +-------+----------------------------------------------+
-    |0      |Set the origin (home) position here           |
-    +-------+----------------------------------------------+
-    |1      |Copy the current position to the MARK register|
-    +-------+----------------------------------------------+
-    """
     speed: float
-    """The direction and speed to run.
-
-    Direction can be set by specifying a positive or negative value.
-    """
 
 
 @dataclass
@@ -2311,8 +2168,6 @@ class SetGoUntilTimeout(OSCSetCommand):
 class GetGoUntilTimeout(OSCGetCommand):
     """Returns the time-out duration when executing
     :py:class:`~stepseries.commands.GoUntil` command.
-
-    Retrieve the timeout for :py:class:`stepseries.commands.GoUntil`.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2410,8 +2265,6 @@ class GetReleaseSwTimeout(OSCGetCommand):
     """Returns the time-out duration when executing
     :py:class:`~stepseries.commands.ReleaseSw` command.
 
-    Retrieve the timeout for :py:class:`stepseries.commands.ReleaseSw`.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2435,8 +2288,6 @@ class EnableHomeSwReport(OSCSetCommand):
     response message is same as :py:class:`~stepseries.commands.GetHomeSw`
     command.
 
-    Enable or disable the automatic reporting of home switch changes.
-
     Also see :py:class:`stepseries.commands.EnableSwEventReport`.
 
     +-----------------+------+
@@ -2449,7 +2300,6 @@ class EnableHomeSwReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -2463,15 +2313,6 @@ class EnableSwEventReport(OSCSetCommand):
     detects the event by driver IC's hardware, able to pick up the sensor
     detection shorter than 1ms.
 
-    Enable or disable the automatic reporting of home switch changes.
-
-    While very similar to
-    :py:class:`stepseries.commands.EnableHomeSwReport` which polls the
-    motor driver for the status of the home switch, this report
-    essentially "listens" for a notification from the motor driver chip.
-    This report is able to detect the closure of the home switch in
-    under 1ms.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2482,15 +2323,12 @@ class EnableSwEventReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetHomeSw(OSCGetCommand):
     """Gets the status of the HOME switch, closed or opened.
-
-    Retrieve the status of the home switch.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2509,8 +2347,6 @@ class EnableLimitSwReport(OSCSetCommand):
     LIMIT switch terminal is detected. The sent message is as same as the
     response from :py:class:`~stepseries.commands.GetLimitSw` command.
 
-    Enable or disable automatic reporting of limit switch changes.
-
     ``STEP400 Only``
 
     +-----------------+------+
@@ -2523,15 +2359,12 @@ class EnableLimitSwReport(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
 @dataclass
 class GetLimitSw(OSCGetCommand):
     """Returns the status of LIMIT switch.
-
-    Retrieve the status of the limit switch.
 
     ``STEP400 Only``
 
@@ -2583,8 +2416,6 @@ class SetHomeSwMode(OSCSetCommand):
 class GetHomeSwMode(OSCGetCommand):
     """Get the Switch mode described above.
 
-    Retrieve the configured mode for the home switch.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2631,8 +2462,6 @@ class SetLimitSwMode(OSCSetCommand):
 @dataclass
 class GetLimitSwMode(OSCGetCommand):
     """Get the Switch mode described above.
-
-    Retrieve the configured mode for the limit switch.
 
     ``STEP400 Only``
 
@@ -2686,12 +2515,6 @@ class GetPosition(OSCGetCommand):
     :py:class:`~stepseries.commands.SetPositionReportInterval` can make the
     controller to send this message with a specified interval.
 
-    Retrieve the current position of the motor.
-
-    Alternatively,
-    :py:class:`stepseries.commands.SetPositionReportInterval` can be
-    configured to periodically send the current position.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2710,12 +2533,6 @@ class GetPositionList(OSCGetCommand):
     single message with a position list.
     :py:class:`~stepseries.commands.SetPositionListReportInterval` can make
     the controller to send this list with a specified interval.
-
-    Retrieve the current positions for ALL motors.
-
-    Alternatively,
-    :py:class:`stepseries.commands.SetPositionListReportInterval` can
-    be configured to periodically send the current position.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2781,8 +2598,6 @@ class SetElPos(OSCSetCommand):
 class GetElPos(OSCGetCommand):
     """Returns the current electrical position of the motor.
 
-    Retrieve the current electrical position of the motor.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2823,8 +2638,6 @@ class SetMark(OSCSetCommand):
 class GetMark(OSCGetCommand):
     """Get the MARK position.
 
-    Retrieve the MARK position.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2841,8 +2654,6 @@ class GoHome(OSCSetCommand):
     """Move the motor to the HOME position (zero position) according to the
     speed profile.
 
-    Send this motor to its origin (zero) point.
-
     +-----------------+-------------------------+
     |Executable Timing|In motion start condition|
     +-----------------+-------------------------+
@@ -2856,8 +2667,6 @@ class GoHome(OSCSetCommand):
 @dataclass
 class GoMark(OSCSetCommand):
     """Move the motor to the MARK position according to the speed profile.
-
-    Send this motor to its MARK positon.
 
     +-----------------+-------------------------+
     |Executable Timing|In motion start condition|
@@ -2947,8 +2756,6 @@ class GoTo(OSCSetCommand):
     -1. Any other position is cut to its lower 22 bits and read as a signed
     number: 2,097,152 becomes -2,097,152 and -2,097,153 becomes 2,097,151.
 
-    Moves to the specified position in the shortest route possible.
-
     -2097152 and 2097151 are next to each other in the driver chip, like
     how 0 and 360 are on a circle. This means if you specify 2097000 and
     the motor is currently at -2097000, then the motor will move to
@@ -2956,9 +2763,6 @@ class GoTo(OSCSetCommand):
 
     Alternatively, :py:class:`stepseries.commands.GoToDir` can be used
     to specific the direction in addition to the position.
-
-    Keeps the motor in the 'BUSY' state until the specified position has
-    been reached.
 
     +-----------------+-------------------------+
     |Executable Timing|In motion start condition|
@@ -2990,9 +2794,6 @@ class GoToDir(OSCSetCommand):
 
     Alternatively, :py:class:`stepseries.commands.GoTo` will
     automatically determine the shortest route (around that 'circle').
-
-    Keeps the motor in the 'BUSY' state until the specified position has
-    been reached.
 
     +-----------------+-------------------------+
     |Executable Timing|In motion start condition|
@@ -3354,14 +3155,8 @@ class EnableElectromagnetBrake(OSCSetCommand):
     same rule applies to a configuration loaded over USB serial (a warning
     is printed for a motor that is not changed).
 
-    Enable or disable electromagnetic brake operation.
-
     Not to be confused with :py:class:`stepseries.commands.Activate`
     which activates or deactivates the brake.
-
-    While enabled, the controller will reply with
-    ``ERROR_BRAKE_ENGAGED`` if a movement command is sent without
-    releasing the brake.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -3372,7 +3167,6 @@ class EnableElectromagnetBrake(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable the brake."""
 
 
 @dataclass
@@ -3400,11 +3194,6 @@ class Activate(OSCSetCommand):
     later). The driver goes HiZ after ``brakeTransitionDuration``. The brake
     state can be read with :py:class:`~stepseries.commands.GetBrakeStatus`.
 
-    Enables or disables the electromagnetic brake.
-
-    :py:class:`stepseries.commands.EnableElectromagnetBrake` must be
-    enabled for this command to have an effect.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -3431,14 +3220,6 @@ class Free(OSCSetCommand):
     ``/move``, ``/goTo``, ...) or ``/activate 1`` energizes the motor again
     and returns it to the released state. ``/activate 0``, ``/softHiZ`` and
     ``/hardHiZ`` engage the brake at once.
-
-    Releases both the motor and brake.
-
-    .. warning:: If **any** load is attached to the motor, it will no
-        longer be held when this command is sent.
-
-    :py:class:`stepseries.commands.EnableElectromagnetBrake` must be
-    enabled for this command to have an effect.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -3482,11 +3263,6 @@ class SetBrakeTransitionDuration(OSCSetCommand):
 class GetBrakeTransitionDuration(OSCGetCommand):
     """Returns the transitional duration to keep holding the motor axis when
     the electromagnetic brake is activated or released.
-
-    Retrieve the brake transition duration.
-
-    Due to the physical transition time of the brake, the motor needs to
-    be engaged to cover this period which this command retrieves.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -3553,12 +3329,6 @@ class EnableServoMode(OSCSetCommand):
     brake enabled). Enable the servo mode again with ``/enableServoMode 1``;
     the current position becomes the target.
 
-    Enable or disable servo mode (position tracking mode).
-
-    It is not possible to send other control commands such as
-    :py:class:`stepseries.commands.Run` or
-    :py:class:`stepseries.commands.GoTo` when in this mode.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -3568,7 +3338,6 @@ class EnableServoMode(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, enable servo mode."""
 
 
 @dataclass
@@ -3603,8 +3372,6 @@ class SetServoParam(OSCSetCommand):
 @dataclass
 class GetServoParam(OSCGetCommand):
     """Gets the PID gains (kP, kI, kD) of the servo mode.
-
-    Retrieve the servo PID control parameters.
 
     +-----------------+------+
     |Executable Timing|Always|

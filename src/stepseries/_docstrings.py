@@ -5,183 +5,34 @@ Edit this file by hand; commands.py and responses.py are generated.
 """
 
 DOCSTRINGS = {
-    "commands.Activate": {
-        "class": [
-            "Enables or disables the electromagnetic brake.",
-            (
-                ":py:class:`stepseries.commands.EnableElectromagnetBrake` must be\n"
-                "enabled for this command to have an effect."
-            ),
-        ],
-    },
-    "commands.EnableBusyReport": {
-        "class": [
-            "Enable or disable the automatic reporting of busy status changes.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableDirReport": {
-        "class": [
-            "Enable or disable the automatic reporting of direction changes.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
     "commands.EnableElectromagnetBrake": {
         "class": [
-            "Enable or disable electromagnetic brake operation.",
             (
                 "Not to be confused with :py:class:`stepseries.commands.Activate`\n"
                 "which activates or deactivates the brake."
             ),
-            (
-                "While enabled, the controller will reply with\n"
-                "``ERROR_BRAKE_ENGAGED`` if a movement command is sent without\n"
-                "releasing the brake."
-            ),
         ],
-        "fields": {
-            "enable": [
-                "If True, enable the brake.",
-            ],
-        },
-    },
-    "commands.EnableHiZReport": {
-        "class": [
-            "Enable or disable the automatic reporting of HiZ status changes.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
     },
     "commands.EnableHomeSwReport": {
         "class": [
-            "Enable or disable the automatic reporting of home switch changes.",
             "Also see :py:class:`stepseries.commands.EnableSwEventReport`.",
         ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
     },
     "commands.EnableLimitSwReport": {
         "class": [
-            "Enable or disable automatic reporting of limit switch changes.",
             "``STEP400 Only``",
         ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableLowSpeedOptimize": {
-        "class": [
-            "Enable or disable low speed optimization.",
-            (
-                "At very low speeds with minimal drive voltage, motors tend to have\n"
-                "difficulty maintaining smooth operation due to phase current\n"
-                "distortion. This optimizer attempts to compensate for that. When\n"
-                "enabled, the minimum speed of the speed profile is forced to zero."
-            ),
-            "See the datasheet for more details.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the optimizer.",
-            ],
-        },
     },
     "commands.EnableMotorStatusReport": {
         "class": [
-            "Enable or disable the automatic reporting of motor op changes.",
             (
                 "The reports are sent when the motor changes its current op like\n"
                 "acceleration, constant speed, deceleration or stopping."
             ),
         ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableOverCurrentReport": {
-        "class": [
-            "Enable or disable the automatic reporting of overcurrent events.",
-            (
-                "Overcurrent events are sent whenever the motor driver exceeds the\n"
-                "configured threshold. This threshold can be set using\n"
-                ":py:class:`stepseries.commands.SetOverCurrentThreshold`."
-            ),
-            (
-                "When overcurrent draw is detected, the device automatically enters a\n"
-                "HiZ state with or without notification."
-            ),
-            "This report is enabled by default.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableServoMode": {
-        "class": [
-            "Enable or disable servo mode (position tracking mode).",
-            (
-                "It is not possible to send other control commands such as\n"
-                ":py:class:`stepseries.commands.Run` or\n"
-                ":py:class:`stepseries.commands.GoTo` when in this mode."
-            ),
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable servo mode.",
-            ],
-        },
-    },
-    "commands.EnableStallReport": {
-        "class": [
-            "Enable or disable the automatic reporting of stall events.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableSwEventReport": {
-        "class": [
-            "Enable or disable the automatic reporting of home switch changes.",
-            (
-                "While very similar to\n"
-                ":py:class:`stepseries.commands.EnableHomeSwReport` which polls the\n"
-                "motor driver for the status of the home switch, this report\n"
-                "essentially \"listens\" for a notification from the motor driver chip.\n"
-                "This report is able to detect the closure of the home switch in\n"
-                "under 1ms."
-            ),
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
     },
     "commands.EnableThermalStatusReport": {
         "class": [
-            "Enable or disable the automatic reporting of thermal statuses.",
             (
                 "Thermal status events are sent whenever the motor driver exceeds\n"
                 "certain temperature thresholds. Note that these thresholds are\n"
@@ -194,43 +45,10 @@ DOCSTRINGS = {
                 "put the included heatsinks on each motor driver chip to avoid\n"
                 "hitting these thermal thresholds."
             ),
-            "This report is enabled by default.",
-            "**STEP400:**",
-            "**STEP800:**",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.EnableUvloReport": {
-        "class": [
-            "Enable or disable the automatic reporting of undervoltage events.",
-            "This report is enabled by default.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
-    "commands.Free": {
-        "class": [
-            "Releases both the motor and brake.",
-            (
-                ".. warning:: If **any** load is attached to the motor, it will no\n"
-                "    longer be held when this command is sent."
-            ),
-            (
-                ":py:class:`stepseries.commands.EnableElectromagnetBrake` must be\n"
-                "enabled for this command to have an effect."
-            ),
         ],
     },
     "commands.GetAdcVal": {
         "class": [
-            "Retrieves ``ADC_OUT`` register values for a motor.",
             (
                 "``ADC_OUT`` stores the 5-bit AD-converted voltage reading from the\n"
                 "ADC pin on the motor driver chip. In the STEP400, this pin is pulled\n"
@@ -243,37 +61,8 @@ DOCSTRINGS = {
             ),
         ],
     },
-    "commands.GetBemfParam": {
-        "class": [
-            "Retrieves the BEMF compensation register.",
-        ],
-    },
-    "commands.GetBrakeTransitionDuration": {
-        "class": [
-            "Retrieve the brake transition duration.",
-            (
-                "Due to the physical transition time of the brake, the motor needs to\n"
-                "be engaged to cover this period which this command retrieves."
-            ),
-        ],
-    },
-    "commands.GetBusy": {
-        "class": [
-            "Retrieve the busy status of a motor.",
-        ],
-    },
-    "commands.GetConfigName": {
-        "class": [
-            "Retrieve the name of the microSD config file on the controller.",
-        ],
-    },
     "commands.GetConfigRegister": {
         "class": [
-            "Retrieves the CONFIG register values for a motor.",
-            (
-                "This register stores information about motor, alaram, and switch\n"
-                "statuses."
-            ),
             (
                 ".. note:: This command is only meant for debugging purposes. Most\n"
                 "    users should avoid this command."
@@ -285,226 +74,41 @@ DOCSTRINGS = {
             "``STEP400 Only``",
         ],
     },
-    "commands.GetDir": {
-        "class": [
-            "Retrieve the current direction of a motor.",
-        ],
-    },
-    "commands.GetElPos": {
-        "class": [
-            "Retrieve the current electrical position of the motor.",
-        ],
-    },
-    "commands.GetFullstepSpeed": {
-        "class": [
-            "Retrieves the switch threshold of microstepping to fullstepping.",
-        ],
-    },
-    "commands.GetGoUntilTimeout": {
-        "class": [
-            "Retrieve the timeout for :py:class:`stepseries.commands.GoUntil`.",
-        ],
-    },
-    "commands.GetHiZ": {
-        "class": [
-            "Retrieve the HiZ status of a motor.",
-        ],
-    },
-    "commands.GetHomeSw": {
-        "class": [
-            "Retrieve the status of the home switch.",
-        ],
-    },
-    "commands.GetHomeSwMode": {
-        "class": [
-            "Retrieve the configured mode for the home switch.",
-        ],
-    },
-    "commands.GetHomingDirection": {
-        "class": [
-            "Retrieve the homing direction for a motor.",
-        ],
-    },
-    "commands.GetHomingSpeed": {
-        "class": [
-            "Retrieve the homing speed for a motor.",
-        ],
-    },
-    "commands.GetHomingStatus": {
-        "class": [
-            "Retrieve the homing status of a motor.",
-        ],
-    },
-    "commands.GetKval": {
-        "class": [
-            "Retrieves the four KVAL parameters for a specified motor.",
-        ],
-    },
     "commands.GetLimitSw": {
         "class": [
-            "Retrieve the status of the limit switch.",
             "``STEP400 Only``",
         ],
     },
     "commands.GetLimitSwMode": {
         "class": [
-            "Retrieve the configured mode for the limit switch.",
             "``STEP400 Only``",
-        ],
-    },
-    "commands.GetLowSpeedOptimizeThreshold": {
-        "class": [
-            "Retrieve the low speed optimization threshold.",
-        ],
-    },
-    "commands.GetMark": {
-        "class": [
-            "Retrieve the MARK position.",
-        ],
-    },
-    "commands.GetMicrostepMode": {
-        "class": [
-            "Retrieves the configured microstepping mode for a motor.",
-        ],
-    },
-    "commands.GetMinSpeed": {
-        "class": [
-            "Retrieve the minimum speed of the speed profile.",
-        ],
-    },
-    "commands.GetMotorStatus": {
-        "class": [
-            "Retrieve the current op status of a motor.",
-        ],
-    },
-    "commands.GetOverCurrentThreshold": {
-        "class": [
-            "Retrieve the overcurrent threshold for a motor.",
-        ],
-    },
-    "commands.GetPosition": {
-        "class": [
-            "Retrieve the current position of the motor.",
-            (
-                "Alternatively,\n"
-                ":py:class:`stepseries.commands.SetPositionReportInterval` can be\n"
-                "configured to periodically send the current position."
-            ),
-        ],
-    },
-    "commands.GetPositionList": {
-        "class": [
-            "Retrieve the current positions for ALL motors.",
-            (
-                "Alternatively,\n"
-                ":py:class:`stepseries.commands.SetPositionListReportInterval` can\n"
-                "be configured to periodically send the current position."
-            ),
-        ],
-    },
-    "commands.GetProhibitMotionOnHomeSw": {
-        "class": [
-            (
-                "Retrieve if motion towards the homing direction is disabled when the\n"
-                "home switch is activated."
-            ),
         ],
     },
     "commands.GetProhibitMotionOnLimitSw": {
         "class": [
-            (
-                "Retrieve if motion in the opposite of the homing direction is\n"
-                "disabled when the limit switch is activated."
-            ),
             "``STEP400 Only``",
-        ],
-    },
-    "commands.GetReleaseSwTimeout": {
-        "class": [
-            "Retrieve the timeout for :py:class:`stepseries.commands.ReleaseSw`.",
-        ],
-    },
-    "commands.GetServoParam": {
-        "class": [
-            "Retrieve the servo PID control parameters.",
-        ],
-    },
-    "commands.GetSpeed": {
-        "class": [
-            "Retrieve the current motor speed.",
-        ],
-    },
-    "commands.GetSpeedProfile": {
-        "class": [
-            "Retrieves all three speed profile settings.",
-        ],
-    },
-    "commands.GetStallThreshold": {
-        "class": [
-            "Retrieve the stall threshold for a motor.",
         ],
     },
     "commands.GetStatus": {
         "class": [
-            "Retrieves the status of the motor driver chip on the device.",
-            (
-                "This status includes the op status of the motor, alarms and,\n"
-                "switches."
-            ),
             (
                 ".. note:: This command is only meant for debugging purposes. Most\n"
                 "    users should avoid this command."
             ),
         ],
     },
-    "commands.GetThermalStatus": {
-        "class": [
-            "Retrieves the thermal status of motor.",
-            (
-                "Note that these thresholds are different between the STEP400 and\n"
-                "STEP800."
-            ),
-        ],
-    },
     "commands.GetTval": {
         "class": [
-            "Retrieves the configuration for all four TVAL parameters.",
             "``STEP400 Only``",
         ],
     },
     "commands.GetTval_mA": {
         "class": [
-            "Retrieves the configuration for all four TVAL parameters.",
-            (
-                "Unlike :py:class:`stepseries.commands.GetTval`, this returns the\n"
-                "actual current values (in mA), not the register values."
-            ),
             "``STEP400 Only``",
-        ],
-    },
-    "commands.GetUvlo": {
-        "class": [
-            "Retrieves the current state of UVLO.",
-        ],
-    },
-    "commands.GetVersion": {
-        "class": [
-            "Retrieve the current firmware version of the controller.",
-        ],
-    },
-    "commands.GoHome": {
-        "class": [
-            "Send this motor to its origin (zero) point.",
-        ],
-    },
-    "commands.GoMark": {
-        "class": [
-            "Send this motor to its MARK positon.",
         ],
     },
     "commands.GoTo": {
         "class": [
-            "Moves to the specified position in the shortest route possible.",
             (
                 "-2097152 and 2097151 are next to each other in the driver chip, like\n"
                 "how 0 and 360 are on a circle. This means if you specify 2097000 and\n"
@@ -514,10 +118,6 @@ DOCSTRINGS = {
             (
                 "Alternatively, :py:class:`stepseries.commands.GoToDir` can be used\n"
                 "to specific the direction in addition to the position."
-            ),
-            (
-                "Keeps the motor in the 'BUSY' state until the specified position has\n"
-                "been reached."
             ),
         ],
     },
@@ -533,10 +133,6 @@ DOCSTRINGS = {
                 "Alternatively, :py:class:`stepseries.commands.GoTo` will\n"
                 "automatically determine the shortest route (around that 'circle')."
             ),
-            (
-                "Keeps the motor in the 'BUSY' state until the specified position has\n"
-                "been reached."
-            ),
         ],
         "fields": {
             "DIR": [
@@ -546,15 +142,6 @@ DOCSTRINGS = {
     },
     "commands.GoUntil": {
         "class": [
-            "Run a motor until the HOME switch activates or times out.",
-            (
-                "The motor will run at the speed and direction according to the\n"
-                "``speed`` parameter."
-            ),
-            (
-                "By default, the motor will soft stop unless if\n"
-                ":py:class:`stepseries.commands.SetSwMode` is set to 0."
-            ),
             (
                 "The timeout for this command can be set using\n"
                 ":py:class:`stepseries.commands.SetGoUntilTimeout`."
@@ -564,24 +151,7 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.commands.SetHomingSpeed` or\n"
                 ":py:class:`stepseries.commands.SetHomingDirection`."
             ),
-            "The motor is kept in a BUSY state until this command finishes.",
         ],
-        "fields": {
-            "ACT": [
-                "The action to take when the HOME switch activates.",
-                (
-                    "+-------+----------------------------------------------+\n"
-                    "|0      |Set the origin (home) position here           |\n"
-                    "+-------+----------------------------------------------+\n"
-                    "|1      |Copy the current position to the MARK register|\n"
-                    "+-------+----------------------------------------------+"
-                ),
-            ],
-            "speed": [
-                "The direction and speed to run.",
-                "Direction can be set by specifying a positive or negative value.",
-            ],
-        },
     },
     "commands.HardHiZ": {
         "class": [
