@@ -258,7 +258,10 @@ DOCSTRINGS = {
         "class": [
             (
                 "Note: The library waits until\n"
-                ":py:class:`stepseries.responses.DestIP` is received."
+                ":py:class:`stepseries.responses.DestIP` is received. It waits up\n"
+                "to 2 s and raises ``TimeoutError`` (the built-in exception) if it\n"
+                "does not arrive; on Wi-Fi the reply can take longer, so send it\n"
+                "again."
             ),
         ],
     },
@@ -451,7 +454,7 @@ DOCSTRINGS = {
         "class": [
             (
                 "The switch mode as described in\n"
-                ":py:class:`stepseries.commands.SetHomeSwMode.`"
+                ":py:class:`stepseries.commands.SetHomeSwMode`."
             ),
         ],
         "fields": {
@@ -495,7 +498,7 @@ DOCSTRINGS = {
         "class": [
             (
                 "The switch mode as described in\n"
-                ":py:class:`stepseries.commands.SetLimitSwMode.`"
+                ":py:class:`stepseries.commands.SetLimitSwMode`."
             ),
         ],
         "fields": {
@@ -642,7 +645,7 @@ DOCSTRINGS = {
                 "UVLO_ADC         N/A                      Not implemented\n"
                 "OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`\n"
                 "STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`\n"
-                "CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.ReportError`\n"
+                "CMD_ERROR        WRONG_CMD, NOTPERF_CMD   :py:class:`stepseries.commands.ReportError`\n"
                 "TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`\n"
                 "SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableSwEventReport`\n"
                 "MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`\n"

@@ -331,7 +331,7 @@ class Status(OSCResponse):
     UVLO_ADC         N/A                      Not implemented
     OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`
     STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`
-    CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.ReportError`
+    CMD_ERROR        WRONG_CMD, NOTPERF_CMD   :py:class:`stepseries.commands.ReportError`
     TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`
     SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableSwEventReport`
     MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`
@@ -715,7 +715,7 @@ class LimitSw(OSCResponse):
 @dataclass
 class HomeSwMode(OSCResponse):
     """The switch mode as described in
-    :py:class:`stepseries.commands.SetHomeSwMode.`
+    :py:class:`stepseries.commands.SetHomeSwMode`.
     """
 
     address: str = field(default="/homeSwMode", init=False)
@@ -733,7 +733,7 @@ class HomeSwMode(OSCResponse):
 @dataclass
 class LimitSwMode(OSCResponse):
     """The switch mode as described in
-    :py:class:`stepseries.commands.SetLimitSwMode.`
+    :py:class:`stepseries.commands.SetLimitSwMode`.
     """
 
     address: str = field(default="/limitSwMode", init=False)

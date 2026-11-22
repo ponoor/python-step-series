@@ -111,7 +111,10 @@ class SetDestIP(OSCGetCommand):
     ``/setDestIp``.
 
     Note: The library waits until
-    :py:class:`stepseries.responses.DestIP` is received.
+    :py:class:`stepseries.responses.DestIP` is received. It waits up
+    to 2 s and raises ``TimeoutError`` (the built-in exception) if it
+    does not arrive; on Wi-Fi the reply can take longer, so send it
+    again.
 
     +-----------------+------+
     |Executable Timing|Always|
