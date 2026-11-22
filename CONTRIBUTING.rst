@@ -115,6 +115,24 @@ or Miniconda_::
     conda create -n python-step-series python=3 six virtualenv pytest pytest-cov
     conda activate python-step-series
 
+Generated files
+---------------
+
+``src/stepseries/commands.py``, ``src/stepseries/responses.py`` and
+``docs/osc-commands.yaml`` are generated from ``spec/osc-commands.yaml`` of the
+`step-series-support`_ repository by its ``tools/gen_python.py``. Do not edit them
+by hand.
+
+To change a description, change the YAML in `step-series-support`_. Prose that the
+YAML does not say is in ``src/stepseries/_docstrings.py``. You can edit that file;
+run ``gen_python.py`` again after that. In the ``step-series-support`` repository::
+
+    python tools/gen_python.py <path to python-step-series>
+
+Add ``--check`` to write nothing and to see if a file would change.
+
+.. _step-series-support: https://github.com/ponoor/step-series-support
+
 Clone the repository
 --------------------
 
