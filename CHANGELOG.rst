@@ -3,10 +3,10 @@ Changelog
 =========
 
 
-Unreleased
-==========
+Version 1.1.0 (unreleased)
+==========================
 
-Matches the firmware version 2.2.0. The version number of the library is not decided yet.
+Matches the firmware version 2.2.0.
 
 Existing class names, field names, the order of the fields and their defaults are unchanged
 (``tests/test_api_compat.py`` checks this against the v1.0.0 classes).
