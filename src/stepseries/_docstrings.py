@@ -330,17 +330,6 @@ DOCSTRINGS = {
         "class": [
             "The ADC_OUT register value from the motor driver chip.",
         ],
-        "fields": {
-            "ADC_OUT": [
-                (
-                    "===== ======================================\n"
-                    "Range Description\n"
-                    "===== ======================================\n"
-                    "0-31  5-bit read out of the ADC_OUT register\n"
-                    "===== ======================================"
-                ),
-            ],
-        },
     },
     "responses.BemfParam": {
         "class": [
@@ -349,34 +338,18 @@ DOCSTRINGS = {
     },
     "responses.Booted": {
         "class": [
-            "Sent when the device (re)starts.",
             (
                 "This message is sent regardless if\n"
                 ":py:class:`stepseries.commands.SetDestIP` has been recieved. By\n"
                 "watching for this message, you can determine when the device\n"
                 "restarts even if unexpectedly."
             ),
-            (
-                "When the firmware has started and an ethernet uplink is confirmed,\n"
-                "this message will be sent."
-            ),
-            (
-                "This is a broadcast message meaning it is sent to all devices on the\n"
-                "subnet (address ``255.255.255.255``). If this is unacceptable for\n"
-                "your network, you can disable it via the `Config Tool`_."
-            ),
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
         ],
     },
     "responses.BrakeTransitionDuration": {
         "class": [
             "The transitional duration when switching the brake mode.",
         ],
-        "fields": {
-            "duration": [
-                "0.0-10000.0 ms",
-            ],
-        },
     },
     "responses.Busy": {
         "class": [
@@ -387,24 +360,11 @@ DOCSTRINGS = {
         "class": [
             "Metadata about the configuration file.",
         ],
-        "fields": {
-            "sdInitializeSucceeded": [
-                "If the microSD card was successfully read.",
-            ],
-            "configFileParseSucceeded": [
-                "If the configuration was successfully parsed.",
-            ],
-        },
     },
     "responses.ConfigRegister": {
         "class": [
             "The 16-bit CONFIG register value from the motor driver.",
         ],
-        "fields": {
-            "CONFIG": [
-                "0-65535 (0xFFFF)",
-            ],
-        },
     },
     "responses.DecayModeParam": {
         "class": [
@@ -418,23 +378,6 @@ DOCSTRINGS = {
                 "recieved."
             ),
         ],
-        "fields": {
-            "destIp0": [
-                "The first octet of the IP address set.",
-            ],
-            "destIp1": [
-                "The second octet of the IP address set.",
-            ],
-            "destIp2": [
-                "The third octet of the IP address set.",
-            ],
-            "destIp3": [
-                "The fourth octet of the IP address set.",
-            ],
-            "isNewDestIp": [
-                "Indicates if the IP address has changed from what is already set.",
-            ],
-        },
     },
     "responses.Dir": {
         "class": [
@@ -450,11 +393,6 @@ DOCSTRINGS = {
         "class": [
             "The threshold when microstepping switches to full-step mode.",
         ],
-        "fields": {
-            "fullstepSpeed": [
-                "7.63-15625.0 steps/s",
-            ],
-        },
     },
     "responses.GoUntilTimeout": {
         "class": [
@@ -463,11 +401,6 @@ DOCSTRINGS = {
                 "command."
             ),
         ],
-        "fields": {
-            "timeout": [
-                "0.0-65535.0 ms",
-            ],
-        },
     },
     "responses.HiZ": {
         "class": [
@@ -492,7 +425,7 @@ DOCSTRINGS = {
                     "===== ================================================\n"
                     "Range Description\n"
                     "===== ================================================\n"
-                    "0-1   1: HardStop interrupt, 0: Notification (no stop)\n"
+                    "0-1   0: HardStop interrupt, 1: Notification (no stop)\n"
                     "===== ================================================"
                 ),
             ],
@@ -507,11 +440,6 @@ DOCSTRINGS = {
         "class": [
             "The speed the motor will run when homing.",
         ],
-        "fields": {
-            "homingSpeed": [
-                "0.0-15625.0 steps/s",
-            ],
-        },
     },
     "responses.HomingStatus": {
         "class": [
@@ -532,7 +460,7 @@ DOCSTRINGS = {
         "class": [
             (
                 "The switch mode as described in\n"
-                ":py:class:`stepseries.commands.SetHomeSwMode.`"
+                ":py:class:`stepseries.commands.SetLimitSwMode.`"
             ),
         ],
         "fields": {
@@ -541,7 +469,7 @@ DOCSTRINGS = {
                     "===== ================================================\n"
                     "Range Description\n"
                     "===== ================================================\n"
-                    "0-1   1: HardStop interrupt, 0: Notification (no stop)\n"
+                    "0-1   0: HardStop interrupt, 1: Notification (no stop)\n"
                     "===== ================================================"
                 ),
             ],
@@ -551,11 +479,6 @@ DOCSTRINGS = {
         "class": [
             "The threshold to enable low speed optimization.",
         ],
-        "fields": {
-            "lowSpeedOptimizeThreshold": [
-                "0.0 - 976.3 steps/s",
-            ],
-        },
     },
     "responses.Mark": {
         "class": [
@@ -576,11 +499,6 @@ DOCSTRINGS = {
         "class": [
             "Minimum speed of the profile.",
         ],
-        "fields": {
-            "minSpeed": [
-                "0.0-976.3 steps/s",
-            ],
-        },
     },
     "responses.MotorStatus": {
         "class": [
@@ -606,11 +524,6 @@ DOCSTRINGS = {
         "class": [
             "The ABS_POS register value aka \"the motor's current position\".",
         ],
-        "fields": {
-            "ABS_POS": [
-                "-2,097,152-2,097,151 steps",
-            ],
-        },
     },
     "responses.PositionList": {
         "class": [
@@ -620,32 +533,6 @@ DOCSTRINGS = {
                 "four drivers on the board."
             ),
         ],
-        "fields": {
-            "position1": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position2": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position3": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position4": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position5": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position6": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position7": [
-                "-2,097,152-2,097,151 steps",
-            ],
-            "position8": [
-                "-2,097,152-2,097,151 steps",
-            ],
-        },
     },
     "responses.ProhibitMotionOnHomeSw": {
         "class": [
@@ -664,11 +551,6 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.commands.ReleaseSw` command."
             ),
         ],
-        "fields": {
-            "timeout": [
-                "0.0-10000.0 ms",
-            ],
-        },
     },
     "responses.ServoParam": {
         "class": [
@@ -690,27 +572,11 @@ DOCSTRINGS = {
         "class": [
             "The current motor speed.",
         ],
-        "fields": {
-            "speed": [
-                "-15625.0-15625.0 steps/s",
-            ],
-        },
     },
     "responses.SpeedProfile": {
         "class": [
             "The acc, dec, and maxSpeed of the speed profile.",
         ],
-        "fields": {
-            "acc": [
-                "14.55-59590.0 steps/s/s",
-            ],
-            "dec": [
-                "14.55-59590.0 stesp/s/s",
-            ],
-            "maxSpeed": [
-                "15.25-15610.0 steps/s",
-            ],
-        },
     },
     "responses.Stall": {
         "class": [
@@ -741,9 +607,9 @@ DOCSTRINGS = {
                 "UVLO_ADC         N/A                      Not implemented\n"
                 "OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`\n"
                 "STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`\n"
-                "CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.EnableCommandErrorReport`\n"
+                "CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.ReportError`\n"
                 "TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`\n"
-                "SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableHomeSwReport`\n"
+                "SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableSwEventReport`\n"
                 "MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`\n"
                 "SW_F             SW_F                     :py:class:`stepseries.commands.EnableHomeSwReport`\n"
                 "BUSY             BUSY                     :py:class:`stepseries.commands.EnableBusyReport`\n"
@@ -751,17 +617,6 @@ DOCSTRINGS = {
                 "================ ======================== ========================================================="
             ),
         ],
-        "fields": {
-            "status": [
-                (
-                    "======= =====================\n"
-                    "Range   Description\n"
-                    "======= =====================\n"
-                    "0-65535 STATUS register value\n"
-                    "======= ====================="
-                ),
-            ],
-        },
     },
     "responses.SwEvent": {
         "class": [
@@ -771,46 +626,17 @@ DOCSTRINGS = {
     "responses.ThermalStatus": {
         "class": [
             "The thermal status of a motor driver chip.",
-            "The thresholds between the STEP400 and STEP800 do vary.",
         ],
-        "fields": {
-            "thermalStatus": [
-                "**STEP400**:",
-                "**STEP800**:",
-            ],
-        },
     },
     "responses.Tval": {
         "class": [
             "All four TVALs together.",
         ],
-        "fields": {
-            "runTVAL": [
-                (
-                    "===== ===========================\n"
-                    "Range Description\n"
-                    "===== ===========================\n"
-                    "0-127 TVAL in constant speed mode\n"
-                    "===== ==========================="
-                ),
-            ],
-        },
     },
     "responses.Tval_mA": {
         "class": [
             "All four TVALs together but in mA, not register values.",
         ],
-        "fields": {
-            "runTVAL_mA": [
-                (
-                    "=============== ===========================\n"
-                    "Range           Description\n"
-                    "=============== ===========================\n"
-                    "78.125 - 5000.0 TVAL in constant speed mode\n"
-                    "=============== ==========================="
-                ),
-            ],
-        },
     },
     "responses.Uvlo": {
         "class": [

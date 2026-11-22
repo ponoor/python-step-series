@@ -119,30 +119,16 @@ class DestIP(OSCResponse):
 
     address: str = field(default="/destIp", init=False)
     destIp0: int
-    """Each byte of destIp
-
-    The first octet of the IP address set.
-    """
+    """Each byte of destIp"""
     destIp1: int
-    """Each byte of destIp
-
-    The second octet of the IP address set.
-    """
+    """Each byte of destIp"""
     destIp2: int
-    """Each byte of destIp
-
-    The third octet of the IP address set.
-    """
+    """Each byte of destIp"""
     destIp3: int
-    """Each byte of destIp
-
-    The fourth octet of the IP address set.
-    """
+    """Each byte of destIp"""
     isNewDestIp: int
     """Indicates if destIp has been changed. 1 if it has been changed, or 0 if
     the same address has already been set.
-
-    Indicates if the IP address has changed from what is already set.
     """
 
 
@@ -179,8 +165,6 @@ class ConfigName(OSCResponse):
     """1 if the microSD card could be used at start-up. 0 if there was no card,
     the card is not FAT16 or FAT32 (for example exFAT). The card is checked
     only at start-up.
-
-    If the microSD card was successfully read.
     """
     configFileOpenSucceeded: int
     """1 if ``config.txt`` could be opened or a valid ``.json`` file was read.
@@ -191,8 +175,6 @@ class ConfigName(OSCResponse):
     """1 if a configuration file was read and its values were applied (a
     ``config.txt`` that could be parsed as JSON, or a valid ``.json`` file,
     which has ``information.configVersion``). 0 if the defaults are used.
-
-    If the configuration was successfully parsed.
     """
     configFilename: str = None
     """The path of the configuration file that was read, with a leading ``/``
@@ -236,10 +218,7 @@ class LowSpeedOptimizeThreshold(OSCResponse):
     motorID: int
     """Motor ID"""
     lowSpeedOptimizeThreshold: float
-    """Low speed optimization threshold
-
-    0.0 - 976.3 steps/s
-    """
+    """Low speed optimization threshold"""
     optimizationEnabled: int
 
 
@@ -293,10 +272,7 @@ class Position(OSCResponse):
     motorID: int
     """Motor ID"""
     ABS_POS: int
-    """current position
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position"""
 
 
 @dataclass
@@ -309,45 +285,21 @@ class PositionList(OSCResponse):
 
     address: str = field(default="/positionList", init=False)
     position1: int
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position2: int
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position3: int
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position4: int
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position5: int = None
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position6: int = None
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position7: int = None
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
     position8: int = None
-    """current position of the motor #n
-
-    -2,097,152-2,097,151 steps
-    """
+    """current position of the motor #n"""
 
 
 @dataclass
@@ -358,14 +310,7 @@ class AdcVal(OSCResponse):
     motorID: int
     """Motor ID"""
     ADC_OUT: int
-    """5bit reading of ADC_OUT register
-
-    ===== ======================================
-    Range Description
-    ===== ======================================
-    0-31  5-bit read out of the ADC_OUT register
-    ===== ======================================
-    """
+    """5bit reading of ADC_OUT register"""
 
 
 @dataclass
@@ -386,9 +331,9 @@ class Status(OSCResponse):
     UVLO_ADC         N/A                      Not implemented
     OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`
     STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`
-    CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.EnableCommandErrorReport`
+    CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.ReportError`
     TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`
-    SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableHomeSwReport`
+    SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableSwEventReport`
     MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`
     SW_F             SW_F                     :py:class:`stepseries.commands.EnableHomeSwReport`
     BUSY             BUSY                     :py:class:`stepseries.commands.EnableBusyReport`
@@ -400,14 +345,7 @@ class Status(OSCResponse):
     motorID: int
     """Motor ID"""
     status: int
-    """16-bit STATUS register
-
-    ======= =====================
-    Range   Description
-    ======= =====================
-    0-65535 STATUS register value
-    ======= =====================
-    """
+    """16-bit STATUS register"""
 
 
 @dataclass
@@ -418,10 +356,7 @@ class ConfigRegister(OSCResponse):
     motorID: int
     """Motor ID"""
     CONFIG: int
-    """16bit CONFIG register content
-
-    0-65535 (0xFFFF)
-    """
+    """16bit CONFIG register content"""
 
 
 @dataclass
@@ -449,21 +384,13 @@ class Uvlo(OSCResponse):
 
 @dataclass
 class ThermalStatus(OSCResponse):
-    """The thermal status of a motor driver chip.
-
-    The thresholds between the STEP400 and STEP800 do vary.
-    """
+    """The thermal status of a motor driver chip."""
 
     address: str = field(default="/thermalStatus", init=False)
     motorID: int
     """Motor ID"""
     thermalStatus: int
-    """Thermal status
-
-    **STEP400**:
-
-    **STEP800**:
-    """
+    """Thermal status"""
 
 
 @dataclass
@@ -592,14 +519,7 @@ class Tval(OSCResponse):
     holdTVAL: int
     """TVAL when stopped"""
     runTVAL: int
-    """TVAL in constant speed operation
-
-    ===== ===========================
-    Range Description
-    ===== ===========================
-    0-127 TVAL in constant speed mode
-    ===== ===========================
-    """
+    """TVAL in constant speed operation"""
     accTVAL: int
     """TVAL during acceleration"""
     decTVAL: int
@@ -616,14 +536,7 @@ class Tval_mA(OSCResponse):
     holdTVAL_mA: float
     """TVAL when stopped"""
     runTVAL_mA: float
-    """TVAL in constant speed operation
-
-    =============== ===========================
-    Range           Description
-    =============== ===========================
-    78.125 - 5000.0 TVAL in constant speed mode
-    =============== ===========================
-    """
+    """TVAL in constant speed operation"""
     accTVAL_mA: float
     """TVAL during acceleration"""
     decTVAL_mA: float
@@ -653,20 +566,11 @@ class SpeedProfile(OSCResponse):
     motorID: int
     """Motor ID"""
     acc: float
-    """acceleration
-
-    14.55-59590.0 steps/s/s
-    """
+    """acceleration"""
     dec: float
-    """deceleration
-
-    14.55-59590.0 stesp/s/s
-    """
+    """deceleration"""
     maxSpeed: float
-    """maximum speed
-
-    15.25-15610.0 steps/s
-    """
+    """maximum speed"""
 
 
 @dataclass
@@ -677,10 +581,7 @@ class FullstepSpeed(OSCResponse):
     motorID: int
     """Motor ID"""
     fullstepSpeed: float
-    """Threshold
-
-    7.63-15625.0 steps/s
-    """
+    """Threshold"""
 
 
 @dataclass
@@ -691,10 +592,7 @@ class MinSpeed(OSCResponse):
     motorID: int
     """Motor ID"""
     minSpeed: float
-    """Minimum speed
-
-    0.0-976.3 steps/s
-    """
+    """Minimum speed"""
 
 
 @dataclass
@@ -705,10 +603,7 @@ class Speed(OSCResponse):
     motorID: int
     """Motor ID"""
     speed: float
-    """Current speed
-
-    -15625.0-15625.0 steps/s
-    """
+    """Current speed"""
 
 
 @dataclass
@@ -753,10 +648,7 @@ class HomingSpeed(OSCResponse):
     motorID: int
     """Motor ID"""
     homingSpeed: float
-    """homing speed
-
-    0.0-15625.0 steps/s
-    """
+    """homing speed"""
 
 
 @dataclass
@@ -769,10 +661,7 @@ class GoUntilTimeout(OSCResponse):
     motorID: int
     """Motor ID"""
     timeout: int
-    """Time-out duration
-
-    0.0-65535.0 ms
-    """
+    """Time-out duration"""
 
 
 @dataclass
@@ -785,10 +674,7 @@ class ReleaseSwTimeout(OSCResponse):
     motorID: int
     """Motor ID"""
     timeout: int
-    """Time-out duration
-
-    0.0-10000.0 ms
-    """
+    """Time-out duration"""
 
 
 @dataclass
@@ -839,7 +725,7 @@ class HomeSwMode(OSCResponse):
     """===== ================================================
     Range Description
     ===== ================================================
-    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    0-1   0: HardStop interrupt, 1: Notification (no stop)
     ===== ================================================
     """
 
@@ -847,7 +733,7 @@ class HomeSwMode(OSCResponse):
 @dataclass
 class LimitSwMode(OSCResponse):
     """The switch mode as described in
-    :py:class:`stepseries.commands.SetHomeSwMode.`
+    :py:class:`stepseries.commands.SetLimitSwMode.`
     """
 
     address: str = field(default="/limitSwMode", init=False)
@@ -857,7 +743,7 @@ class LimitSwMode(OSCResponse):
     """===== ================================================
     Range Description
     ===== ================================================
-    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    0-1   0: HardStop interrupt, 1: Notification (no stop)
     ===== ================================================
     """
 
@@ -897,10 +783,7 @@ class BrakeTransitionDuration(OSCResponse):
     motorID: int
     """Motor ID"""
     duration: int
-    """Transitional duration
-
-    0.0-10000.0 ms
-    """
+    """Transitional duration"""
 
 
 @dataclass
@@ -961,21 +844,10 @@ class Booted(OSCResponse):
     the future the same operation may report a different number (the meaning
     of each number does not change).
 
-    Sent when the device (re)starts.
-
     This message is sent regardless if
     :py:class:`stepseries.commands.SetDestIP` has been recieved. By
     watching for this message, you can determine when the device
     restarts even if unexpectedly.
-
-    When the firmware has started and an ethernet uplink is confirmed,
-    this message will be sent.
-
-    This is a broadcast message meaning it is sent to all devices on the
-    subnet (address ``255.255.255.255``). If this is unacceptable for
-    your network, you can disable it via the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
     """
 
     address: str = field(default="/booted", init=False)
