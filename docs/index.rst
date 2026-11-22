@@ -2,15 +2,19 @@
 ===============================================================
 
 Welcome to Ponoor Experiments's Step-Series motor controller
-documentation. To begin, choose one of the links below to learn how to
-setup and operate your device, and to use the official Python API.
+documentation. This site is the documentation of the official Python API.
+
+The documentation of the STEP series (getting started, connections and
+settings, the OSC command reference) is at
+`https://ponoor.com/en/docs/step-series/ <https://ponoor.com/en/docs/step-series/>`_
+(English) and
+`https://ponoor.com/docs/step-series/ <https://ponoor.com/docs/step-series/>`_
+(Japanese).
 
 .. toctree::
     :maxdepth: 2
     :Caption: Contents:
 
-    step-series/index
-    electromagnetic-brake/index
     python-step-series/index
     license
 

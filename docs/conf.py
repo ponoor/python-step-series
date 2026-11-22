@@ -89,10 +89,6 @@ release = version
 # directories to ignore when looking for source files.
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", ".venv"]
 
-# The copies of the STEP documents (step-series/, electromagnetic-brake/) refer to labels that only exist
-# on the original site (:ref:`Command Reference` etc.). The copies will be removed.
-suppress_warnings = ["ref.ref"]
-
 # The reST default role (used for this markup: `text`) to use for all documents.
 # default_role = None
 
