@@ -40,14 +40,20 @@ Existing class names, field names, the order of the fields and their defaults ar
 - Fix ``OSCCommand.build()`` adding ``None`` for omitted optional arguments (``SetTargetPositionList`` with four
   positions built eight arguments)
 - Fix the parsing of responses on Python 3.14 (``__annotations__`` of an instance is not available there)
-- The API reference gets the argument tables, replies, errors and the changes of firmware 2.2.0 from the spec
-  when the documentation is built (``docs/_ext/osc_spec.py``, set ``STEPSERIES_OSC_SPEC`` or ``osc_spec_path``)
+- The API reference gets the argument tables, replies, errors and the changes of firmware 2.2.0 from a copy of the
+  spec, ``docs/osc-commands.yaml`` (written by ``tools/gen_python.py`` of step-series-support), when the
+  documentation is built (``docs/_ext/osc_spec.py``; set ``STEPSERIES_OSC_SPEC`` or ``osc_spec_path`` to use another file)
+- Fix the documentation of ``HomeSwMode`` and ``LimitSwMode``: ``swMode`` 0 is the HardStop interrupt and 1 is no stop
+  (they were swapped). The STATUS table of ``Status`` refers to ``ReportError`` and ``EnableSwEventReport``.
+  ``SetDestIP`` says that the library waits for ``DestIP``.
+- ``Homing`` keeps its fields (no ``response_cls`` or ``callback``); receive ``/homingStatus`` with
+  ``device.on(HomingStatus, fn)``.
 - Update ``.readthedocs.yml`` to the current format (``build.os``, ``build.tools.python``)
 - Remove the ``sphinx-apidoc`` run from ``docs/conf.py`` (it duplicated ``python-step-series/api/stepseries.rst``) and the
   intersphinx entries of projects the library does not use, so that ``sphinx-build -W`` passes
 - The copies of the STEP series documentation (RST and Japanese .po) are removed; the documentation links to
   https://ponoor.com/en/docs/step-series/ and https://ponoor.com/docs/step-series/.
-- The Japanese translation of the API reference (.po) is not updated in this version; paragraphs whose English
+- The Japanese translation of the API reference and the start page (.po) is not updated in this version; paragraphs whose English
   changed are shown in English.
 
 Current versions
