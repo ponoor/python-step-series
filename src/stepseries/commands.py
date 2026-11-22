@@ -2892,8 +2892,8 @@ class CombineRunRaw(OSCSetCommand):
 
 @dataclass
 class EnableElectromagnetBrake(OSCSetCommand):
-    """Enables / disables the electromagnetic brake. While in the mode, the
-    controller replies the ``BrakeEngaged``
+    """Enables / disables the electromagnetic brake. While the brake is
+    enabled, the controller replies the ``BrakeEngaged``
     (:py:class:`~stepseries.responses.ErrorCommand`) if motor movement
     command is sent without releasing the electromagnetic brake.
 
@@ -2924,9 +2924,9 @@ class Activate(OSCSetCommand):
     """Switches motor excitation / release when the electromagnetic brake is
     enabled. The electromagnetic brake (EM) also works conjunction with the
     motor. You cannot send motor movement command when the motor is not
-    excited by this command. If the EM mode is disabled, this command is
-    ignored: only ``CommandIgnored`` is sent, and pending motion is not
-    cancelled.
+    excited by this command. If the electromagnetic brake is disabled, this
+    command is ignored: only ``CommandIgnored`` is sent, and pending motion
+    is not cancelled.
 
     ``/activate 1`` while the brake is released does nothing. From the
     engaged state it energizes the driver and releases the brake after
@@ -2960,9 +2960,9 @@ class Free(OSCSetCommand):
     """Releases motor axis when the electromagnetic brake is enabled. It
     releases motor excitation and keep EM brake in release state. Be
     cautious when sending this command. If some load is hanged to the motor,
-    it will loose the hold and the load may fall down. If the EM mode is
-    disabled, this command is ignored: only ``CommandIgnored`` is sent, and
-    pending motion is not cancelled.
+    it will loose the hold and the load may fall down. If the
+    electromagnetic brake is disabled, this command is ignored: only
+    ``CommandIgnored`` is sent, and pending motion is not cancelled.
 
     After ``/free``, a stop of the motor no longer engages the brake (when
     ``/free`` was sent during the deceleration of
