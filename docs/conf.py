@@ -250,5 +250,8 @@ print(f"loading configurations for {project} {version} ...", file=sys.stderr)
 # commands.py and responses.py are generated from spec/osc-commands.yaml of the
 # step-series-support repository. The `osc_spec` extension adds the argument tables
 # from the same file. Give its path here (relative to this directory) or in the
-# environment variable STEPSERIES_OSC_SPEC. Without it, the tables are left out.
-osc_spec_path = os.environ.get("STEPSERIES_OSC_SPEC", "")
+# environment variable STEPSERIES_OSC_SPEC. If it is not set, docs/osc-commands.yaml (the copy
+# that tools/gen_python.py of step-series-support writes) is read, when it exists. Without a
+# file, the tables are left out.
+_spec_copy = os.path.join(os.path.dirname(os.path.abspath(__file__)), "osc-commands.yaml")
+osc_spec_path = os.environ.get("STEPSERIES_OSC_SPEC") or (_spec_copy if os.path.isfile(_spec_copy) else "")
