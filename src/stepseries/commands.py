@@ -1951,6 +1951,12 @@ class GoUntil(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
+    """+-------+-----------------------------------------------------------+
+    |0      |Reset the ABS_POS register                                 |
+    +-------+-----------------------------------------------------------+
+    |1      |Copy the value of the ABS_POS register to the MARK register|
+    +-------+-----------------------------------------------------------+
+    """
     speed: float
 
 
@@ -2022,6 +2028,12 @@ class ReleaseSw(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
+    """+-------+-----------------------------------------------------------+
+    |0      |Reset the ABS_POS register                                 |
+    +-------+-----------------------------------------------------------+
+    |1      |Copy the value of the ABS_POS register to the MARK register|
+    +-------+-----------------------------------------------------------+
+    """
     DIR: bool
     """True or False, depending on your environment."""
 
@@ -2186,7 +2198,16 @@ class SetHomeSwMode(OSCSetCommand):
     motorID: int
     """Motor ID"""
     SW_MODE: bool
-    """Switch mode"""
+    """Switch mode
+
+    +-------+-------------------+
+    |False  |Hard stop the motor|
+    +-------+-------------------+
+    |True   |Do not stop        |
+    +-------+-------------------+
+    |Default|True               |
+    +-------+-------------------+
+    """
 
 
 @dataclass

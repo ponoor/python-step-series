@@ -152,6 +152,17 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.commands.SetHomingDirection`."
             ),
         ],
+        "fields": {
+            "ACT": [
+                (
+                    "+-------+-----------------------------------------------------------+\n"
+                    "|0      |Reset the ABS_POS register                                 |\n"
+                    "+-------+-----------------------------------------------------------+\n"
+                    "|1      |Copy the value of the ABS_POS register to the MARK register|\n"
+                    "+-------+-----------------------------------------------------------+"
+                ),
+            ],
+        },
     },
     "commands.OSCCommand": {
         "class": [
@@ -183,6 +194,15 @@ DOCSTRINGS = {
             "The motor is kept in a BUSY state until this command finishes.",
         ],
         "fields": {
+            "ACT": [
+                (
+                    "+-------+-----------------------------------------------------------+\n"
+                    "|0      |Reset the ABS_POS register                                 |\n"
+                    "+-------+-----------------------------------------------------------+\n"
+                    "|1      |Copy the value of the ABS_POS register to the MARK register|\n"
+                    "+-------+-----------------------------------------------------------+"
+                ),
+            ],
             "DIR": [
                 "True or False, depending on your environment.",
             ],
@@ -241,6 +261,21 @@ DOCSTRINGS = {
                 ":py:class:`stepseries.responses.DestIP` is received."
             ),
         ],
+    },
+    "commands.SetHomeSwMode": {
+        "fields": {
+            "SW_MODE": [
+                (
+                    "+-------+-------------------+\n"
+                    "|False  |Hard stop the motor|\n"
+                    "+-------+-------------------+\n"
+                    "|True   |Do not stop        |\n"
+                    "+-------+-------------------+\n"
+                    "|Default|True               |\n"
+                    "+-------+-------------------+"
+                ),
+            ],
+        },
     },
     "commands.SetHomingDirection": {
         "fields": {
