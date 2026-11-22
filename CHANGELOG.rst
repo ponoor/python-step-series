@@ -45,6 +45,10 @@ Existing class names, field names, the order of the fields and their defaults ar
 - Update ``.readthedocs.yml`` to the current format (``build.os``, ``build.tools.python``)
 - Remove the ``sphinx-apidoc`` run from ``docs/conf.py`` (it duplicated ``python-step-series/api/stepseries.rst``) and the
   intersphinx entries of projects the library does not use, so that ``sphinx-build -W`` passes
+- The copies of the STEP series documentation (RST and Japanese .po) are removed; the documentation links to
+  https://ponoor.com/en/docs/step-series/ and https://ponoor.com/docs/step-series/.
+- The Japanese translation of the API reference (.po) is not updated in this version; paragraphs whose English
+  changed are shown in English.
 
 Current versions
 ================
