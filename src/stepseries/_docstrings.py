@@ -153,63 +153,6 @@ DOCSTRINGS = {
             ),
         ],
     },
-    "commands.HardHiZ": {
-        "class": [
-            (
-                "When stopped, the motor's excitation is released. If the\n"
-                "electromagnetic brake is enabled, then the brake is put into a hold\n"
-                "state before excitation is released. Transitions to HiZ after\n"
-                "excitation is released. Remains in the BUSY state until the motor\n"
-                "stops."
-            ),
-        ],
-    },
-    "commands.HardStop": {
-        "class": [
-            (
-                "After stopping, the motor is kept in an excited state if it was\n"
-                "originally in a HiZ state."
-            ),
-            "If it was in servo mode, then the mode will be released.",
-        ],
-    },
-    "commands.Homing": {
-        "class": [
-            (
-                "The motor will start moving towards the origin point and then stop\n"
-                "when the HOME switch activates. The motor will then slowly reverse\n"
-                "until the HOME switch releases. The home point will be set to this\n"
-                "point."
-            ),
-            (
-                "This command is essentially the combined functionality of\n"
-                ":py:class:`stepseries.commands.GoUntil` and\n"
-                ":py:class:`stepseries.commands.ReleaseSw`."
-            ),
-            (
-                "Homing direction and speed can be set with\n"
-                ":py:class:`stepseries.commands.SetHomingDirection` and\n"
-                ":py:class:`stepseries.commands.SetHomingSpeed`, respectively; or\n"
-                "configured with the `Config Tool`_."
-            ),
-            (
-                "If the motor does not reach the HOME switch before\n"
-                ":py:class:`stepseries.commands.SetGoUntilTimeout` or release the\n"
-                "HOME switch before\n"
-                ":py:class:`stepseries.commands.SetReleaseSwTimeout`, then the\n"
-                "controller will halt the motor's movements."
-            ),
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-    },
-    "commands.Move": {
-        "class": [
-            (
-                "Keeps the motor in the 'BUSY' state until the specified steps has\n"
-                "been reached."
-            ),
-        ],
-    },
     "commands.OSCCommand": {
         "class": [
             "An abstract class meant to be implemented by OSC command objects.",
@@ -228,11 +171,6 @@ DOCSTRINGS = {
     },
     "commands.ReleaseSw": {
         "class": [
-            "Move at a minimum speed until the HOME switch releases.",
-            (
-                "On release, the controller will hard stop the motor and then process\n"
-                "the motor's position according to ``ACT``."
-            ),
             (
                 "The timeout for this command can be set using\n"
                 ":py:class:`stepseries.commands.SetReleaseSwTimeout`."
@@ -245,34 +183,13 @@ DOCSTRINGS = {
             "The motor is kept in a BUSY state until this command finishes.",
         ],
         "fields": {
-            "ACT": [
-                "The action to take when the HOME switch releases.",
-                (
-                    "+-------+----------------------------------------------+\n"
-                    "|0      |Set the origin (home) position here           |\n"
-                    "+-------+----------------------------------------------+\n"
-                    "|1      |Copy the current position to the MARK register|\n"
-                    "+-------+----------------------------------------------+"
-                ),
-            ],
             "DIR": [
                 "True or False, depending on your environment.",
             ],
         },
     },
-    "commands.ReportError": {
-        "class": [
-            "Enable or disable automatic reports for command errors.",
-        ],
-        "fields": {
-            "enable": [
-                "If True, enable the reporting.",
-            ],
-        },
-    },
     "commands.ResetMotorDriver": {
         "class": [
-            "Resets the specified motor driver chip and resets defaults.",
             (
                 ".. note:: This command is only meant for debugging purposes. Most\n"
                 "    users should avoid this command."
@@ -280,26 +197,9 @@ DOCSTRINGS = {
             "``Deprecated``",
         ],
     },
-    "commands.ResetPos": {
-        "class": [
-            "Resets the motor's position to 0.",
-        ],
-    },
     "commands.Run": {
-        "class": [
-            "Run the motor at a constant speed.",
-            (
-                "The motor follows the configured speed profile set with\n"
-                ":py:class:`stepseries.commands.SetSpeedProfile`."
-            ),
-            (
-                "Keeps the motor in the 'BUSY' state until ``speed`` has been\n"
-                "reached."
-            ),
-        ],
         "fields": {
             "speed": [
-                "Speed to run the motor at.",
                 (
                     "Negative values run the motor in reverse. Limited by the maximum\n"
                     "and minimum speed set in the speed profile."
@@ -315,18 +215,8 @@ DOCSTRINGS = {
             ),
         ],
     },
-    "commands.SetBrakeTransitionDuration": {
-        "class": [
-            "Duration to keep the motor activated while the brake transitions.",
-            (
-                "Due to the physical transition time of the brake, the motor needs to\n"
-                "be engaged to cover this period."
-            ),
-        ],
-    },
     "commands.SetCurrentMode": {
         "class": [
-            "Switch a specific motor into current mode.",
             "``STEP400 Only``",
             (
                 ".. note:: The STEP800 is always in voltage mode and cannot be\n"
@@ -346,135 +236,33 @@ DOCSTRINGS = {
     },
     "commands.SetDestIP": {
         "class": [
-            "Set the destination IP address for the device's responses.",
             (
-                "Query replies, internal state reports, or command errors are sent to\n"
-                "this destination IP. Typically this is the IP address of your\n"
-                "computer. Upon receipt, the device will reply with a\n"
-                ":py:class:`stepseries.responses.DestIP`. object."
-            ),
-            (
-                "Until this command is sent, no OSC messages will be sent from the\n"
-                "device with the exception being ``responses.Booted``. The\n"
-                "`Config Tool`_ allows you to configure whether the device should\n"
-                "wait for this command."
-            ),
-            (
-                "Note: The library will return before\n"
-                ":py:class:`stepseries.responses.DestIP` is received. This behavior\n"
-                "will be changed in a future update."
-            ),
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-    },
-    "commands.SetElPos": {
-        "class": [
-            (
-                "Microstepping is expressed as step/128 and the value must match the\n"
-                "current microstep mode."
+                "Note: The library waits until\n"
+                ":py:class:`stepseries.responses.DestIP` is received."
             ),
         ],
-    },
-    "commands.SetFullstepSpeed": {
-        "class": [
-            "Sets the threshold when microstepping switches to full stepping.",
-        ],
-        "fields": {
-            "fullstepSpeed": [
-                "Full-step speed.",
-            ],
-        },
-    },
-    "commands.SetGoUntilTimeout": {
-        "class": [
-            (
-                "If the HOME switch is not activated before this timeout, then the\n"
-                "controller stops the motor's movements. Specify 0 to disable the\n"
-                "timeout."
-            ),
-            "Can also be configured with the `Config Tool`_.",
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-        "fields": {
-            "timeOut": [
-                "How long to wait for the HOME switch to activate.",
-            ],
-        },
-    },
-    "commands.SetHomeSwMode": {
-        "class": [
-            "Configure whether to stop immediately on home switch release.",
-        ],
-        "fields": {
-            "SW_MODE": [
-                "If True, do not stop.",
-                (
-                    "+-------+-------------------+\n"
-                    "|False  |Hard stop the motor|\n"
-                    "+-------+-------------------+\n"
-                    "|True   |Do not stop        |\n"
-                    "+-------+-------------------+\n"
-                    "|Default|True               |\n"
-                    "+-------+-------------------+"
-                ),
-            ],
-        },
     },
     "commands.SetHomingDirection": {
-        "class": [
-            "Sets the homing direction for homing.",
-            "Can also be configured with the `Config Tool`_.",
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
         "fields": {
             "direction": [
                 "True or False, depending on your environment.",
             ],
         },
     },
-    "commands.SetHomingSpeed": {
-        "class": [
-            "Set the homing speed for a motor.",
-            "Can also be configured with the `Config Tool`_.",
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-        "fields": {
-            "speed": [
-                "Speed to run at.",
-            ],
-        },
-    },
     "commands.SetKval": {
         "class": [
-            "Sets the configuration for all four KVAL parameters.",
             (
                 "KVAL only applies when the motor controller is in voltage mode. This\n"
                 "goes without saying KVAL always applies on the STEP800."
             ),
         ],
-        "fields": {
-            "holdKVAL": [
-                "KVAL for holding the motor's position.",
-            ],
-            "runKVAL": [
-                "KVAL for maintaining the motor's speed.",
-            ],
-            "accKVAL": [
-                "KVAL for accelerating the motor's speed.",
-            ],
-            "decKVAL": [
-                "KVAL for decelerating the motor's speed.",
-            ],
-        },
     },
     "commands.SetLimitSwMode": {
         "class": [
-            "Configure whether to stop immediately on limit switch activated.",
             "``STEP400 Only``",
         ],
         "fields": {
             "SW_MODE": [
-                "If True, do not stop.",
                 (
                     "+-------+-------------------+\n"
                     "|False  |Hard stop the motor|\n"
@@ -490,11 +278,6 @@ DOCSTRINGS = {
     "commands.SetLowSpeedOptimizeThreshold": {
         "class": [
             (
-                "At very low speeds with minimal drive voltage, motors tend to have\n"
-                "difficulty maintaining smooth operation due to phase current\n"
-                "distortion. This optimizer attempts to compensate for that."
-            ),
-            (
                 ".. note:: Make sure to enable this optimizer with\n"
                 "    :py:class:`stepseries.commands.EnableLowSpeedOptimize`."
             ),
@@ -507,190 +290,14 @@ DOCSTRINGS = {
                 "the last position set to this register."
             ),
         ],
-        "fields": {
-            "MARK": [
-                "Point to be set.",
-            ],
-        },
-    },
-    "commands.SetMicrostepMode": {
-        "class": [
-            (
-                "Voltage mode allows microstepping up to 1/128 which is also the\n"
-                "default. Current mode only allows microstepping up to 1/16."
-            ),
-        ],
-        "fields": {
-            "STEP_SEL": [
-                "The microstep mode to run the motor at.",
-            ],
-        },
-    },
-    "commands.SetMinSpeed": {
-        "class": [
-            (
-                "If :py:class:`stepseries.commands.EnableLowSpeedOptimize` is\n"
-                "enabled, the this is automatically set to zero."
-            ),
-        ],
-    },
-    "commands.SetOverCurrentThreshold": {
-        "class": [
-            "Sets the overcurrent detection threshold.",
-            (
-                "Note that these thresholds are different between the STEP400 and\n"
-                "STEP800."
-            ),
-        ],
-        "fields": {
-            "OCD_TH": [
-                "**STEP400:**",
-                "**STEP800:**",
-            ],
-        },
-    },
-    "commands.SetPosition": {
-        "class": [
-            "Overwrites the motor's current position.",
-        ],
-        "fields": {
-            "newPosition": [
-                "Position to override with.",
-            ],
-        },
-    },
-    "commands.SetPositionListReportInterval": {
-        "class": [
-            "Periodically send the current positions of all motors.",
-            (
-                "When enabled,\n"
-                ":py:class:`stepseries.commands.SetPositionReportInterval` will\n"
-                "be disabled."
-            ),
-        ],
-        "fields": {
-            "interval": [
-                "Time interval between reports.",
-                "When set to 0, this reporting is disabled.",
-            ],
-        },
-    },
-    "commands.SetPositionReportInterval": {
-        "class": [
-            "Periodically send the current position of a motor.",
-            (
-                "When enabled,\n"
-                ":py:class:`stepseries.commands.SetPositionListReportInterval` will\n"
-                "be disabled."
-            ),
-        ],
-        "fields": {
-            "interval": [
-                "Time interval between reports.",
-                "When set to 0, this reporting is disabled.",
-            ],
-        },
-    },
-    "commands.SetProhibitMotionOnHomeSw": {
-        "class": [
-            (
-                "Prohibit motion towards the homing direction when the home sensor is\n"
-                "activated."
-            ),
-            (
-                "The direction to the origin point can be configured using the\n"
-                "`Config Tool`_ or with\n"
-                ":py:class:`stepseries.commands.SetHomingDirection`."
-            ),
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-        "fields": {
-            "enable": [
-                "If True, disable motion in the origin direction.",
-            ],
-        },
     },
     "commands.SetProhibitMotionOnLimitSw": {
         "class": [
-            (
-                "Prohibit motion in the opposite direction of the homing direction\n"
-                "when the limit sensor is activated."
-            ),
-            (
-                "The direction to the origin point can be configured using the\n"
-                "`Config Tool`_ or with\n"
-                ":py:class:`stepseries.commands.SetHomingDirection`."
-            ),
             "``STEP400 Only``",
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-        "fields": {
-            "enable": [
-                "If True, disable motion in the LIMIT switch direction.",
-            ],
-        },
-    },
-    "commands.SetReleaseSwTimeout": {
-        "class": [
-            (
-                "If the HOME switch is not releaseed before this timeout, then the\n"
-                "controller stops the motor's movements. Specify 0 to disable the\n"
-                "timeout."
-            ),
-            "Can also be configured with the `Config Tool`_.",
-            ".. _Config Tool: http://ponoor.com/tools/step400-config/",
-        ],
-        "fields": {
-            "timeOut": [
-                "How long to wait for the HOME switch to activate.",
-            ],
-        },
-    },
-    "commands.SetServoParam": {
-        "class": [
-            "Configure the servo PID control parameters.",
-        ],
-        "fields": {
-            "kD": [
-                "Derivative gain.",
-            ],
-        },
-    },
-    "commands.SetSpeedProfile": {
-        "class": [
-            "Sets multiple speed profile settings at once.",
-            (
-                "Acceleration, deceleration and max speed can all be set at once\n"
-                "using this command."
-            ),
-        ],
-    },
-    "commands.SetStallThreshold": {
-        "class": [
-            (
-                "Note that these thresholds are different between the STEP400 and\n"
-                "STEP800."
-            ),
-        ],
-        "fields": {
-            "STALL_TH": [
-                "**STEP400:**",
-                "**STEP800:**",
-            ],
-        },
-    },
-    "commands.SetTargetPosition": {
-        "class": [
-            "Set the target position to go to when in servo mode.",
-            (
-                ":py:class:`stepseries.commands.EnableServoMode` must be enabled for\n"
-                "this command to have an effect."
-            ),
         ],
     },
     "commands.SetTargetPositionList": {
         "class": [
-            "Set the target positions of all motors at once.",
             (
                 ".. note:: If using the STEP400, positions 5-8 do not need to be\n"
                 "    configured."
@@ -713,50 +320,10 @@ DOCSTRINGS = {
     },
     "commands.SetTval": {
         "class": [
-            "Sets the configuration for all four TVAL parameters.",
             (
                 "TVAL only applies when the motor controller is in current mode. This\n"
                 "goes without saying TVAL never applies on the STEP800."
             ),
-        ],
-        "fields": {
-            "holdTVAL": [
-                "TVAL for holding the motor's position.",
-            ],
-            "runTVAL": [
-                "TVAL for maintaining the motor's speed.",
-            ],
-            "accTVAL": [
-                "TVAL for accelerating the motor's speed.",
-            ],
-            "setDecTVAL": [
-                "TVAL for decelerating the motor's speed.",
-            ],
-        },
-    },
-    "commands.SetVoltageMode": {
-        "class": [
-            "Switch a specific motor into voltage mode.",
-            (
-                ".. note:: The STEP800 is always in voltage mode and cannot be\n"
-                "    switched."
-            ),
-        ],
-    },
-    "commands.SoftHiZ": {
-        "class": [
-            (
-                "When stopped, the motor's excitation is released. If the\n"
-                "electromagnetic brake is enabled, then the brake is put into a hold\n"
-                "state before excitation is released. Transitions to HiZ after\n"
-                "excitation is released. Remains in the BUSY state until the motor\n"
-                "stops."
-            ),
-        ],
-    },
-    "commands.SoftStop": {
-        "class": [
-            "If it was in servo mode, then the mode will be released.",
         ],
     },
     "responses.AdcVal": {

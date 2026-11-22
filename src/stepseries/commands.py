@@ -110,23 +110,8 @@ class SetDestIP(OSCGetCommand):
     with a reply such as :py:class:`~stepseries.commands.GetVersion`, not
     ``/setDestIp``.
 
-    Set the destination IP address for the device's responses.
-
-    Query replies, internal state reports, or command errors are sent to
-    this destination IP. Typically this is the IP address of your
-    computer. Upon receipt, the device will reply with a
-    :py:class:`stepseries.responses.DestIP`. object.
-
-    Until this command is sent, no OSC messages will be sent from the
-    device with the exception being ``responses.Booted``. The
-    `Config Tool`_ allows you to configure whether the device should
-    wait for this command.
-
-    Note: The library will return before
-    :py:class:`stepseries.responses.DestIP` is received. This behavior
-    will be changed in a future update.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
+    Note: The library waits until
+    :py:class:`stepseries.responses.DestIP` is received.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -171,8 +156,6 @@ class ReportError(OSCSetCommand):
     :py:class:`~stepseries.responses.ErrorCommand` and
     :py:class:`~stepseries.responses.ErrorOSC`.
 
-    Enable or disable automatic reports for command errors.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -184,7 +167,6 @@ class ReportError(OSCSetCommand):
         init=False,
     )
     enable: bool
-    """If True, enable the reporting."""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -273,9 +255,6 @@ class SetMicrostepMode(OSCSetCommand):
     A value outside 0-7 is not rejected: it is converted to 8 bits and then
     limited to 0-7 (-1 becomes 7, 256 becomes 0).
 
-    Voltage mode allows microstepping up to 1/128 which is also the
-    default. Current mode only allows microstepping up to 1/16.
-
     +-----------------+------------+
     |Executable Timing|High Z state|
     +-----------------+------------+
@@ -285,10 +264,7 @@ class SetMicrostepMode(OSCSetCommand):
     motorID: int
     """Motor ID"""
     STEP_SEL: int
-    """Microstepping mode
-
-    The microstep mode to run the motor at.
-    """
+    """Microstepping mode"""
 
 
 @dataclass
@@ -343,10 +319,6 @@ class SetLowSpeedOptimizeThreshold(OSCSetCommand):
     While the low speed optimization is enabled, the motor must be stopped
     or HiZ; a turning motor replies ``MotorNotStopped`` and nothing is
     applied.
-
-    At very low speeds with minimal drive voltage, motors tend to have
-    difficulty maintaining smooth operation due to phase current
-    distortion. This optimizer attempts to compensate for that.
 
     .. note:: Make sure to enable this optimizer with
         :py:class:`stepseries.commands.EnableLowSpeedOptimize`.
@@ -533,12 +505,6 @@ class SetPositionReportInterval(OSCSetCommand):
     An interval above 65535 replies ``CommandIgnored`` and nothing is
     applied. A negative interval disables the report, as 0.
 
-    Periodically send the current position of a motor.
-
-    When enabled,
-    :py:class:`stepseries.commands.SetPositionListReportInterval` will
-    be disabled.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -549,12 +515,7 @@ class SetPositionReportInterval(OSCSetCommand):
     motorID: int
     """Motor ID"""
     interval: int
-    """transmit interval
-
-    Time interval between reports.
-
-    When set to 0, this reporting is disabled.
-    """
+    """transmit interval"""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -569,12 +530,6 @@ class SetPositionListReportInterval(OSCSetCommand):
     An interval above 65535 replies ``CommandIgnored`` with the motor ID 255
     and nothing is applied. A negative interval disables the report, as 0.
 
-    Periodically send the current positions of all motors.
-
-    When enabled,
-    :py:class:`stepseries.commands.SetPositionReportInterval` will
-    be disabled.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -585,12 +540,7 @@ class SetPositionListReportInterval(OSCSetCommand):
         default=responses.PositionList, init=False
     )
     interval: int
-    """transmit interval
-
-    Time interval between reports.
-
-    When set to 0, this reporting is disabled.
-    """
+    """transmit interval"""
     callback: Optional[Callable[..., None]] = None
 
 
@@ -686,8 +636,6 @@ class ResetMotorDriver(OSCSetCommand):
     replies ``CommandIgnored``. When it is accepted (also with the brake
     disabled), it cancels pending motion and the servo mode. A command that
     is refused (``CommandIgnored``) cancels nothing.
-
-    Resets the specified motor driver chip and resets defaults.
 
     .. note:: This command is only meant for debugging purposes. Most
         users should avoid this command.
@@ -849,11 +797,6 @@ class SetOverCurrentThreshold(OSCSetCommand):
     A value above the range is not rejected; it wraps around: the value
     after the maximum is 0 (on STEP800, 16 becomes 0 and 17 becomes 1).
 
-    Sets the overcurrent detection threshold.
-
-    Note that these thresholds are different between the STEP400 and
-    STEP800.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -863,12 +806,7 @@ class SetOverCurrentThreshold(OSCSetCommand):
     motorID: int
     """Motor ID"""
     OCD_TH: int
-    """Overcurrent detection threshold
-
-    **STEP400:**
-
-    **STEP800:**
-    """
+    """Overcurrent detection threshold"""
 
 
 @dataclass
@@ -923,9 +861,6 @@ class SetStallThreshold(OSCSetCommand):
     A value above the range is not rejected; it wraps around: the value
     after the maximum is 0 (on STEP800, 128 becomes 0 and 129 becomes 1).
 
-    Note that these thresholds are different between the STEP400 and
-    STEP800.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -935,12 +870,7 @@ class SetStallThreshold(OSCSetCommand):
     motorID: int
     """Motor ID"""
     STALL_TH: int
-    """Stall detection threshold
-
-    **STEP400:**
-
-    **STEP800:**
-    """
+    """Stall detection threshold"""
 
 
 @dataclass
@@ -967,15 +897,6 @@ class SetProhibitMotionOnHomeSw(OSCSetCommand):
     through the configuration tool or by the ``/setHomingDirection``
     command.
 
-    Prohibit motion towards the homing direction when the home sensor is
-    activated.
-
-    The direction to the origin point can be configured using the
-    `Config Tool`_ or with
-    :py:class:`stepseries.commands.SetHomingDirection`.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -985,7 +906,6 @@ class SetProhibitMotionOnHomeSw(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, disable motion in the origin direction."""
 
 
 @dataclass
@@ -1013,16 +933,7 @@ class SetProhibitMotionOnLimitSw(OSCSetCommand):
     point can be configured through the configuration tool or by the
     ``/setHomingDirection`` command.
 
-    Prohibit motion in the opposite direction of the homing direction
-    when the limit sensor is activated.
-
-    The direction to the origin point can be configured using the
-    `Config Tool`_ or with
-    :py:class:`stepseries.commands.SetHomingDirection`.
-
     ``STEP400 Only``
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1033,7 +944,6 @@ class SetProhibitMotionOnLimitSw(OSCSetCommand):
     motorID: int
     """Motor ID"""
     enable: bool
-    """If True, disable motion in the LIMIT switch direction."""
 
 
 @dataclass
@@ -1066,11 +976,6 @@ class SetVoltageMode(OSCSetCommand):
     Note: This command is only available in STEP400. STEP800 is always in
     this voltage mode and cannot change.
 
-    Switch a specific motor into voltage mode.
-
-    .. note:: The STEP800 is always in voltage mode and cannot be
-        switched.
-
     +-----------------+------------+
     |Executable Timing|High Z state|
     +-----------------+------------+
@@ -1091,8 +996,6 @@ class SetKval(OSCSetCommand):
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
-    Sets the configuration for all four KVAL parameters.
-
     KVAL only applies when the motor controller is in voltage mode. This
     goes without saying KVAL always applies on the STEP800.
 
@@ -1105,25 +1008,13 @@ class SetKval(OSCSetCommand):
     motorID: int
     """Motor ID"""
     holdKVAL: int
-    """KVAL when stopped
-
-    KVAL for holding the motor's position.
-    """
+    """KVAL when stopped"""
     runKVAL: int
-    """KVAL in constant speed operation
-
-    KVAL for maintaining the motor's speed.
-    """
+    """KVAL in constant speed operation"""
     accKVAL: int
-    """KVAL during acceleration
-
-    KVAL for accelerating the motor's speed.
-    """
+    """KVAL during acceleration"""
     decKVAL: int
-    """KVAL during deceleration
-
-    KVAL for decelerating the motor's speed.
-    """
+    """KVAL during deceleration"""
 
 
 @dataclass
@@ -1291,8 +1182,6 @@ class SetCurrentMode(OSCSetCommand):
     (:py:class:`~stepseries.commands.SetMicrostepMode`,
     ``driverSettings.stepMode``) is changed with it.
 
-    Switch a specific motor into current mode.
-
     ``STEP400 Only``
 
     .. note:: The STEP800 is always in voltage mode and cannot be
@@ -1319,8 +1208,6 @@ class SetTval(OSCSetCommand):
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
-    Sets the configuration for all four TVAL parameters.
-
     TVAL only applies when the motor controller is in current mode. This
     goes without saying TVAL never applies on the STEP800.
 
@@ -1333,25 +1220,13 @@ class SetTval(OSCSetCommand):
     motorID: int
     """Motor ID"""
     holdTVAL: int
-    """TVAL when stopped
-
-    TVAL for holding the motor's position.
-    """
+    """TVAL when stopped"""
     runTVAL: int
-    """TVAL in constant speed operation
-
-    TVAL for maintaining the motor's speed.
-    """
+    """TVAL in constant speed operation"""
     accTVAL: int
-    """TVAL during acceleration
-
-    TVAL for accelerating the motor's speed.
-    """
+    """TVAL during acceleration"""
     setDecTVAL: int
-    """TVAL during deceleration
-
-    TVAL for decelerating the motor's speed.
-    """
+    """TVAL during deceleration"""
 
 
 @dataclass
@@ -1561,11 +1436,6 @@ class SetSpeedProfile(OSCSetCommand):
     value outside the range is limited by the driver library. On STEP400, a
     maximum speed of 0 is written as 1 (the register value 0 is reserved).
 
-    Sets multiple speed profile settings at once.
-
-    Acceleration, deceleration and max speed can all be set at once
-    using this command.
-
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
     +-----------------+-------------------------+
@@ -1611,8 +1481,6 @@ class SetFullstepSpeed(OSCSetCommand):
     unsigned number and limits that to the maximum, so it becomes 15625
     step/s.
 
-    Sets the threshold when microstepping switches to full stepping.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -1622,10 +1490,7 @@ class SetFullstepSpeed(OSCSetCommand):
     motorID: int
     """Motor ID"""
     fullstepSpeed: float
-    """threshold
-
-    Full-step speed.
-    """
+    """threshold"""
 
 
 @dataclass
@@ -1728,9 +1593,6 @@ class SetMinSpeed(OSCSetCommand):
     library. A negative value below about -0.24 is not limited to 0: the
     driver library converts it to a huge unsigned number and limits that to
     the maximum, so it becomes 976.3 step/s.
-
-    If :py:class:`stepseries.commands.EnableLowSpeedOptimize` is
-    enabled, the this is automatically set to zero.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -1960,28 +1822,6 @@ class Homing(OSCSetCommand):
     Depending on the state change on the homing movement, following response
     will be sent.
 
-    The motor will start moving towards the origin point and then stop
-    when the HOME switch activates. The motor will then slowly reverse
-    until the HOME switch releases. The home point will be set to this
-    point.
-
-    This command is essentially the combined functionality of
-    :py:class:`stepseries.commands.GoUntil` and
-    :py:class:`stepseries.commands.ReleaseSw`.
-
-    Homing direction and speed can be set with
-    :py:class:`stepseries.commands.SetHomingDirection` and
-    :py:class:`stepseries.commands.SetHomingSpeed`, respectively; or
-    configured with the `Config Tool`_.
-
-    If the motor does not reach the HOME switch before
-    :py:class:`stepseries.commands.SetGoUntilTimeout` or release the
-    HOME switch before
-    :py:class:`stepseries.commands.SetReleaseSwTimeout`, then the
-    controller will halt the motor's movements.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2014,12 +1854,6 @@ class SetHomingDirection(OSCSetCommand):
     """Sets the ``homingDirection`` for the
     :py:class:`~stepseries.commands.Homing` command. It can be also
     configured from the configuration tool.
-
-    Sets the homing direction for homing.
-
-    Can also be configured with the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -2058,12 +1892,6 @@ class SetHomingSpeed(OSCSetCommand):
 
     A value outside the range is not rejected: it is limited to 0-15610.
 
-    Set the homing speed for a motor.
-
-    Can also be configured with the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2073,10 +1901,7 @@ class SetHomingSpeed(OSCSetCommand):
     motorID: int
     """Motor ID"""
     speed: float
-    """homing speed
-
-    Speed to run at.
-    """
+    """homing speed"""
 
 
 @dataclass
@@ -2141,14 +1966,6 @@ class SetGoUntilTimeout(OSCSetCommand):
     maximum is 2147483647. The automatic hard stop at the timeout is not
     sent to a motor whose driver is HiZ (the timeout error is still sent).
 
-    If the HOME switch is not activated before this timeout, then the
-    controller stops the motor's movements. Specify 0 to disable the
-    timeout.
-
-    Can also be configured with the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2158,10 +1975,7 @@ class SetGoUntilTimeout(OSCSetCommand):
     motorID: int
     """Motor ID"""
     timeOut: int
-    """Time-out duration
-
-    How long to wait for the HOME switch to activate.
-    """
+    """Time-out duration"""
 
 
 @dataclass
@@ -2190,11 +2004,6 @@ class ReleaseSw(OSCSetCommand):
     as the :py:class:`~stepseries.commands.GoUntil` command. Then halt the
     motor with hardStop.
 
-    Move at a minimum speed until the HOME switch releases.
-
-    On release, the controller will hard stop the motor and then process
-    the motor's position according to ``ACT``.
-
     The timeout for this command can be set using
     :py:class:`stepseries.commands.SetReleaseSwTimeout`.
 
@@ -2213,14 +2022,6 @@ class ReleaseSw(OSCSetCommand):
     motorID: int
     """Motor ID"""
     ACT: bool
-    """The action to take when the HOME switch releases.
-
-    +-------+----------------------------------------------+
-    |0      |Set the origin (home) position here           |
-    +-------+----------------------------------------------+
-    |1      |Copy the current position to the MARK register|
-    +-------+----------------------------------------------+
-    """
     DIR: bool
     """True or False, depending on your environment."""
 
@@ -2237,14 +2038,6 @@ class SetReleaseSwTimeout(OSCSetCommand):
     maximum is 2147483647. The automatic hard stop at the timeout is not
     sent to a motor whose driver is HiZ (the timeout error is still sent).
 
-    If the HOME switch is not releaseed before this timeout, then the
-    controller stops the motor's movements. Specify 0 to disable the
-    timeout.
-
-    Can also be configured with the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2254,10 +2047,7 @@ class SetReleaseSwTimeout(OSCSetCommand):
     motorID: int
     """Motor ID"""
     timeOut: int
-    """Time-out duration
-
-    How long to wait for the HOME switch to activate.
-    """
+    """Time-out duration"""
 
 
 @dataclass
@@ -2387,8 +2177,6 @@ class SetHomeSwMode(OSCSetCommand):
     The outputs must be HiZ; otherwise ``MotorNotHiZ`` is replied and
     nothing is applied.
 
-    Configure whether to stop immediately on home switch release.
-
     +-----------------+------------+
     |Executable Timing|High Z state|
     +-----------------+------------+
@@ -2398,18 +2186,7 @@ class SetHomeSwMode(OSCSetCommand):
     motorID: int
     """Motor ID"""
     SW_MODE: bool
-    """Switch mode
-
-    If True, do not stop.
-
-    +-------+-------------------+
-    |False  |Hard stop the motor|
-    +-------+-------------------+
-    |True   |Do not stop        |
-    +-------+-------------------+
-    |Default|True               |
-    +-------+-------------------+
-    """
+    """Switch mode"""
 
 
 @dataclass
@@ -2432,8 +2209,6 @@ class SetLimitSwMode(OSCSetCommand):
     """Sets the Switch mode whether to stop the motor immediately when the
     LIMIT switch terminal condition is changed.
 
-    Configure whether to stop immediately on limit switch activated.
-
     ``STEP400 Only``
 
     +-----------------+------+
@@ -2446,8 +2221,6 @@ class SetLimitSwMode(OSCSetCommand):
     """Motor ID"""
     SW_MODE: bool
     """Switch mode
-
-    If True, do not stop.
 
     +-------+-------------------+
     |False  |Hard stop the motor|
@@ -2492,8 +2265,6 @@ class SetPosition(OSCSetCommand):
     A value outside the range is not rejected: the driver truncates it to 22
     bits.
 
-    Overwrites the motor's current position.
-
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
     +-----------------+-------------------------+
@@ -2503,10 +2274,7 @@ class SetPosition(OSCSetCommand):
     motorID: int
     """Motor ID"""
     newPosition: int
-    """specified coordinates
-
-    Position to override with.
-    """
+    """specified coordinates"""
 
 
 @dataclass
@@ -2552,8 +2320,6 @@ class ResetPos(OSCSetCommand):
     Do not use it while the motor is running or in the servo mode. There is
     no guard: if the driver refuses the write, ``CommandIgnored`` is sent.
 
-    Resets the motor's position to 0.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2576,9 +2342,6 @@ class SetElPos(OSCSetCommand):
 
     A full step outside 0-3 or a microstep outside 0-127 replies
     ``CommandIgnored`` and nothing is applied.
-
-    Microstepping is expressed as step/128 and the value must match the
-    current microstep mode.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -2628,10 +2391,7 @@ class SetMark(OSCSetCommand):
     motorID: int
     """Motor ID"""
     MARK: int
-    """Coordination to be set
-
-    Point to be set.
-    """
+    """Coordination to be set"""
 
 
 @dataclass
@@ -2691,14 +2451,6 @@ class Run(OSCSetCommand):
     above the range is limited to the largest register value (0xFFFFF, about
     15625 step/s) by the driver library.
 
-    Run the motor at a constant speed.
-
-    The motor follows the configured speed profile set with
-    :py:class:`stepseries.commands.SetSpeedProfile`.
-
-    Keeps the motor in the 'BUSY' state until ``speed`` has been
-    reached.
-
     +-----------------+-------------------------+
     |Executable Timing|In motion start condition|
     +-----------------+-------------------------+
@@ -2709,8 +2461,6 @@ class Run(OSCSetCommand):
     """Motor ID"""
     speed: float
     """Rotation speed
-
-    Speed to run the motor at.
 
     Negative values run the motor in reverse. Limited by the maximum
     and minimum speed set in the speed profile.
@@ -2728,9 +2478,6 @@ class Move(OSCSetCommand):
 
     While the motor is turning, the driver ignores the command and the board
     replies ``CommandIgnored`` (not ``MotorNotStopped``).
-
-    Keeps the motor in the 'BUSY' state until the specified steps has
-    been reached.
 
     +-----------------+-----------------------------------------------------+
     |Executable Timing|When the motor is stopped / In motion start condition|
@@ -2827,8 +2574,6 @@ class SoftStop(OSCSetCommand):
     3), the command is executed and cancels the engaging: the brake stays
     released (state 2).
 
-    If it was in servo mode, then the mode will be released.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2853,11 +2598,6 @@ class HardStop(OSCSetCommand):
     3), the command is executed and cancels the engaging: the brake stays
     released (state 2).
 
-    After stopping, the motor is kept in an excited state if it was
-    originally in a HiZ state.
-
-    If it was in servo mode, then the mode will be released.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2877,12 +2617,6 @@ class SoftHiZ(OSCSetCommand):
     brake mode is enabled, the controller puts the brake into hold state,
     and then transits to High Z state.
 
-    When stopped, the motor's excitation is released. If the
-    electromagnetic brake is enabled, then the brake is put into a hold
-    state before excitation is released. Transitions to HiZ after
-    excitation is released. Remains in the BUSY state until the motor
-    stops.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -2901,12 +2635,6 @@ class HardHiZ(OSCSetCommand):
     mode, it will be released. if electromagnetic brake mode is enabled, the
     controller puts the brake into hold state, and then transits to High Z
     state.
-
-    When stopped, the motor's excitation is released. If the
-    electromagnetic brake is enabled, then the brake is put into a hold
-    state before excitation is released. Transitions to HiZ after
-    excitation is released. Remains in the BUSY state until the motor
-    stops.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -3242,11 +2970,6 @@ class SetBrakeTransitionDuration(OSCSetCommand):
     kept. The release after :py:class:`~stepseries.commands.Activate` comes
     0-5 ms after the set time, because the brake is handled every 5 ms.
 
-    Duration to keep the motor activated while the brake transitions.
-
-    Due to the physical transition time of the brake, the motor needs to
-    be engaged to cover this period.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -3348,8 +3071,6 @@ class SetServoParam(OSCSetCommand):
     update period of the servo mode is 5 ms; the integral and derivative
     terms are scaled by the period.
 
-    Configure the servo PID control parameters.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -3363,10 +3084,7 @@ class SetServoParam(OSCSetCommand):
     kI: float
     """Integral control gain"""
     kD: float
-    """Differential control gain
-
-    Derivative gain.
-    """
+    """Differential control gain"""
 
 
 @dataclass
@@ -3388,11 +3106,6 @@ class GetServoParam(OSCGetCommand):
 class SetTargetPosition(OSCSetCommand):
     """Sets the target position in servo mode.
 
-    Set the target position to go to when in servo mode.
-
-    :py:class:`stepseries.commands.EnableServoMode` must be enabled for
-    this command to have an effect.
-
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -3408,8 +3121,6 @@ class SetTargetPosition(OSCSetCommand):
 @dataclass
 class SetTargetPositionList(OSCSetCommand):
     """Sets the target positions of the servo mode for all axes at once.
-
-    Set the target positions of all motors at once.
 
     .. note:: If using the STEP400, positions 5-8 do not need to be
         configured.
