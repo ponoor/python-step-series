@@ -97,18 +97,18 @@ class SetDestIP(OSCGetCommand):
     changes, etc. The board sets the ``destIp`` to the sender of this
     message.
 
-    Also, until ``destIp`` is set, no OSC (Open Sound Control) messages will
-    be sent from the device, so send this command first. One single
-    exception is the :py:class:`~stepseries.responses.Booted` message.
-
-    From the configuration tool, you can set the board to start sending out
-    the OSC message without waiting the ``destIp`` to be set.
+    Until the board receives ``/setDestIp``, it sends nothing to the
+    destination (except the broadcast
+    :py:class:`~stepseries.responses.Booted`), so send this command first.
+    When ``network.canSendMsgBeforeDestIp`` is enabled in the configuration,
+    it sends to ``network.destIp`` from the start.
 
     To resolve the MAC address, the board sends one byte of UDP to port 9
-    (discard) of the destination; a Mac answers with ICMP port unreachable,
-    which has no effect on the board. To check that the board is alive, use
-    a command with a reply such as
-    :py:class:`~stepseries.commands.GetVersion`, not ``/setDestIp``.
+    (discard) of the broadcast address and one byte to port 9 (discard) of
+    the destination; a Mac answers with ICMP port unreachable, which has no
+    effect on the board. To check that the board is alive, use a command
+    with a reply such as :py:class:`~stepseries.commands.GetVersion`, not
+    ``/setDestIp``.
 
     Set the destination IP address for the device's responses.
 
@@ -154,8 +154,9 @@ class GetVersion(OSCGetCommand):
 
 @dataclass
 class GetConfigName(OSCGetCommand):
-    """Returns the name of the configuration file read from the microSD card on
-    system boot.
+    """Returns :py:class:`~stepseries.responses.ConfigName`: the configuration
+    name, whether the microSD card could be used, whether a configuration
+    file was opened and parsed, and the path of the file.
 
     Retrieve the name of the microSD config file on the controller.
 
@@ -197,6 +198,12 @@ class SetConfigName(OSCSetCommand):
     user-editable label for identifying configurations and is distinct from
     the on-disk filename.
 
+    The name changes only in the board until it is saved with
+    :py:class:`~stepseries.commands.SaveConfig`:
+    :py:class:`~stepseries.commands.GetConfigName` returns the new name at
+    once, but a restart before the save brings back the name in the
+    configuration file.
+
     +-----------------+------+
     |Executable Timing|Always|
     +-----------------+------+
@@ -210,8 +217,19 @@ class SetConfigName(OSCSetCommand):
 @dataclass
 class SaveConfig(OSCGetCommand):
     """Saves the current running configuration to the microSD card as a JSON
-    file. The filename used is the one previously set, or the filename from
-    which the configuration was originally loaded.
+    file. The file is the one read at start-up, or ``/config.txt`` if no
+    file was read. The path can be changed with ``F<path>`` over USB serial.
+
+    The configuration is written to a hidden temporary file ``.<name>.tmp``
+    in the same folder first, and the saved file is replaced only after that
+    has been written. A save that fails while the temporary file is being
+    written leaves the saved file as it was.
+
+    The card is checked only at start-up. With no usable card at start-up (a
+    card inserted afterwards, or an exFAT card) the reply is ``No SD card``;
+    with a card removed after start-up, a full card or a missing folder it
+    is ``SD open failed``. The saved configuration is applied at the next
+    start-up.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -911,9 +929,8 @@ class SetOverCurrentThreshold(OSCSetCommand):
     corresponding currents are different between STEP400(PowerSTEP01) and
     STEP800(L6470).
 
-    A value above the range is not rejected: only the low bits are used
-    (STEP400: 0x1F, STEP800: 0x0F), so the value wraps around (for example
-    16 becomes 0 on STEP800).
+    A value above the range is not rejected; it wraps around: the value
+    after the maximum is 0 (on STEP800, 16 becomes 0 and 17 becomes 1).
 
     Sets the overcurrent detection threshold.
 
@@ -985,9 +1002,14 @@ class SetStallThreshold(OSCSetCommand):
     corresponding currents are different between STEP400(PowerSTEP01) and
     STEP800(L6470).
 
-    A value above the range is not rejected: only the low bits are used
-    (STEP400: 0x1F, STEP800: 0x7F), so the value wraps around (for example
-    128 becomes 0 on STEP800).
+    Stall detection lets the driver detect, from the motor current, that the
+    motor can no longer turn against the load. Find a threshold
+    (``/setStallThreshold``) as close as possible to, and slightly above,
+    the current actually flowing. A small loss of steps cannot be detected,
+    but a large position error may be.
+
+    A value above the range is not rejected; it wraps around: the value
+    after the maximum is 0 (on STEP800, 128 becomes 0 and 129 becomes 1).
 
     Note that these thresholds are different between the STEP400 and
     STEP800.
@@ -1030,9 +1052,10 @@ class GetStallThreshold(OSCGetCommand):
 
 @dataclass
 class SetProhibitMotionOnHomeSw(OSCSetCommand):
-    """Prohibits any motion commands towards the origin point when Home sensor
-    is detected. The direction to the origin point can be configured through
-    the configuration tool or by the ``/setHomingDirection`` command.
+    """Prohibits any motion commands towards the origin point when the HOME
+    switch is activated. The direction to the origin point can be configured
+    through the configuration tool or by the ``/setHomingDirection``
+    command.
 
     Prohibit motion towards the homing direction when the home sensor is
     activated.
@@ -1058,7 +1081,7 @@ class SetProhibitMotionOnHomeSw(OSCSetCommand):
 @dataclass
 class GetProhibitMotionOnHomeSw(OSCGetCommand):
     """Returns whether the motion command towards the origin point is
-    prohibited when Home sensor is detected.
+    prohibited when the HOME switch is activated.
 
     Retrieve if motion towards the homing direction is disabled when the
     home switch is activated.
@@ -1079,7 +1102,7 @@ class GetProhibitMotionOnHomeSw(OSCGetCommand):
 @dataclass
 class SetProhibitMotionOnLimitSw(OSCSetCommand):
     """Prohibits any motion commands towards the leaving direction from origin
-    point, when the Limit sensor is detected. The direction to the origin
+    point, when the LIMIT switch is activated. The direction to the origin
     point can be configured through the configuration tool or by the
     ``/setHomingDirection`` command.
 
@@ -1109,7 +1132,7 @@ class SetProhibitMotionOnLimitSw(OSCSetCommand):
 @dataclass
 class GetProhibitMotionOnLimitSw(OSCGetCommand):
     """Returns whether the motion command towards reverse direction to the
-    origin point is prohibited when Limit sensor is detected.
+    origin point is prohibited when the LIMIT switch is activated.
 
     Retrieve if motion in the opposite of the homing direction is
     disabled when the limit switch is activated.
@@ -1632,6 +1655,13 @@ class SetDecTval(OSCSetCommand):
 class SetSpeedProfile(OSCSetCommand):
     """Sets the acc, dec, and maxSpeed of the speed profile together.
 
+    The speed profile is the set of acceleration, deceleration and maximum
+    speed held in the motor driver. It is not sent with each command: it
+    applies to every motion after it is written
+    (:py:class:`~stepseries.commands.Run`,
+    :py:class:`~stepseries.commands.GoTo` and so on). The minimum speed is
+    set separately with :py:class:`~stepseries.commands.SetMinSpeed`.
+
     ACC and DEC are rounded to the nearest register value, so the written
     value can differ by 1 LSB. MAX_SPEED alone is writable at any time, but
     nothing is written to a motor that replies with ``MotorNotStopped``. A
@@ -2023,12 +2053,12 @@ class SetDecRaw(OSCSetCommand):
 class Homing(OSCSetCommand):
     """Start the homing movement. Move towards origin direction, stop when the
     HOME switch is activated. Then the motor reverses the direction and move
-    slowly, halts when the HOME sensor is not active anymore, then reset
+    slowly, halts when the HOME switch is not active anymore, then reset
     location to zero at the current point.
 
     This is equivalent to the following actions of executing
     :py:class:`~stepseries.commands.GoUntil` command, and after the motor
-    stops on HOME sensor activation, execute
+    stops on HOME switch activation, execute
     :py:class:`~stepseries.commands.ReleaseSw` command.
 
     The ``homingDirection`` and the ``homingSpeed`` can be set by
@@ -2162,7 +2192,7 @@ class SetHomingSpeed(OSCSetCommand):
     motorID: int
     """Motor ID"""
     speed: float
-    """homingSpeed
+    """homing speed
 
     Speed to run at.
     """
@@ -2395,7 +2425,7 @@ class GetReleaseSwTimeout(OSCGetCommand):
     """Motor ID"""
 
 
-# HOME and LIMIT sensors
+# HOME and LIMIT switches
 
 
 @dataclass
@@ -2886,6 +2916,9 @@ class Move(OSCSetCommand):
 
     A step count whose absolute value is above 4,194,303 (22 bits) is not
     rejected: it is limited to 4,194,303 by the driver library.
+
+    While the motor is turning, the driver ignores the command and the board
+    replies ``CommandIgnored`` (not ``MotorNotStopped``).
 
     Keeps the motor in the 'BUSY' state until the specified steps has
     been reached.

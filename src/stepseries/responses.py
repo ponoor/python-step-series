@@ -171,23 +171,37 @@ class ConfigName(OSCResponse):
 
     address: str = field(default="/configName", init=False)
     configName: str
-    """The name of the configuration"""
+    """The configuration name (``information.configName`` of the configuration
+    file that was read). It is ``Default`` when no file was read or the file
+    has no name. :py:class:`~stepseries.commands.SetConfigName` changes it.
+    """
     sdInitializeSucceeded: int
-    """If the reading from microSD card was successful.
+    """1 if the microSD card could be used at start-up. 0 if there was no card,
+    the card is not FAT16 or FAT32 (for example exFAT). The card is checked
+    only at start-up.
 
     If the microSD card was successfully read.
     """
     configFileOpenSucceeded: int
-    """If the device could open the configuration file successfully."""
+    """1 if ``config.txt`` could be opened or a valid ``.json`` file was read.
+    0 if neither (including a first ``.json`` file that is invalid). See the
+    table below.
+    """
     configFileParseSucceeded: int
-    """If the config Json data could be parsed successfully.
+    """1 if a configuration file was read and its values were applied (a
+    ``config.txt`` that could be parsed as JSON, or a valid ``.json`` file,
+    which has ``information.configVersion``). 0 if the defaults are used.
 
     If the configuration was successfully parsed.
     """
     configFilename: str = None
-    """The filename of the configuration file on the microSD card (e.g.,
-    ``config.txt`` or ``STEP400_venue-A.json``). This is the on-disk
-    filename, distinct from ``configName`` which is the user-editable label.
+    """The path of the configuration file that was read, with a leading ``/``
+    (e.g., ``/config.txt`` or ``/STEP400_venue-A.json``). When no file was
+    read, it is ``/config.txt``, where
+    :py:class:`~stepseries.commands.SaveConfig` saves. ``F<path>`` over USB
+    serial changes it. The path is at most 63 characters. This is the
+    on-disk path, distinct from ``configName`` which is the user-editable
+    label.
     """
 
 
@@ -489,6 +503,12 @@ class Stall(OSCResponse):
     is disabled (:py:class:`~stepseries.commands.EnableStallReport`) are not
     sent later.
 
+    Stall detection lets the driver detect, from the motor current, that the
+    motor can no longer turn against the load. Find a threshold
+    (:py:class:`~stepseries.commands.SetStallThreshold`) as close as
+    possible to, and slightly above, the current actually flowing. A small
+    loss of steps cannot be detected, but a large position error may be.
+
     Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#stall
     """
 
@@ -712,7 +732,7 @@ class HomingStatus(OSCResponse):
     motorID: int
     """Motor ID"""
     homingStatus: int
-    """Homing Status"""
+    """Homing status"""
 
 
 @dataclass
@@ -733,7 +753,7 @@ class HomingSpeed(OSCResponse):
     motorID: int
     """Motor ID"""
     homingSpeed: float
-    """Homing Speed
+    """homing speed
 
     0.0-15625.0 steps/s
     """
