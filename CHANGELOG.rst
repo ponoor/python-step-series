@@ -26,6 +26,9 @@ Existing class names, field names, the order of the fields and their defaults ar
 - Add ``GetBrakeStatus`` (``/getBrakeStatus``) and the response ``BrakeStatus`` (``/brakeStatus``)
 - Add ``GetStatusList`` (``/getStatusList``) and the response ``StatusList`` (``/statusList``)
 - Require Python 3.8 or later (``python_requires >=3.8``). Python 3.7 reached its end of life in 2023-06.
+- ``stepseries/__init__.py`` reads the version with ``importlib.metadata`` only (the ``importlib-metadata`` fallback for
+  Python 3.7 is removed)
+- Remove the unfounded "Deprecated" note from the docstring of ``ResetMotorDriver``
 - ``Booted`` has the new field ``resetCause`` (``None`` when the firmware sends only the device ID)
 - ``ConfigName`` has the new field ``configFilename`` (``None`` when the firmware does not send it)
 - Responses whose last field is a string accept a string with spaces
