@@ -1,5 +1,5 @@
 # Copy of spec/osc-commands.yaml of the step-series-support repository
-# (https://github.com/ponoor/step-series-support), git blob 7b08f1032567637a15003e757bcdbafd8fcbb668.
+# (https://github.com/ponoor/step-series-support), git blob 3f21d1ec0c1147ff79ae8e0de2e8ea37ed332e80.
 # Do not edit it here. Update it with tools/gen_python.py of step-series-support.
 # Read by docs/_ext/osc_spec.py (the argument tables of the API reference).
 # OSC command specification of the STEP series (STEP400 / STEP800)
@@ -880,7 +880,7 @@ commands:
 
         After the restart, [[/booted]] is sent with `resetCause` 5 (software reset).
       ja: |-
-        ボード全体をリセットします。ボード上のリセットスイッチを押した場合と同じ動作です。
+        ボード全体をリセットします。ボード上のRESETスイッチを押した場合と同じ動作です。
 
         再起動後、[[/booted]]が`resetCause` 5（ソフトウェアリセット）で送信されます。
     changes:
@@ -3570,7 +3570,7 @@ messages:
           en: Indicates if destIp has been changed. 1 if it has been changed, or 0 if the same address has already been set.
           ja: destIpが変更されたかどうかを示します。変更されていると1, すでに同じアドレスが設定されていた場合は0
     changes:
-      - {version: "2.2.0", en: "When the [[/setDestIp]] starts the resolution of the MAC address (the first one, one from another address, or one 1.5 s or more after the last packet from the destination), the message is sent once it has been resolved, so it can come a few seconds later (it depends on the route, such as Wi-Fi); otherwise it is sent at once. If it does not come, send `/setDestIp` again.", ja: "[[/setDestIp]]がMACアドレスの解決を始めるとき（最初の1回、別のアドレスからのとき、送信先からの最後のパケットから1.5秒以上後のとき）は、解決が終わってからこのメッセージを送信するため、数秒（Wi-Fiなど経路によって変わります）遅れることがあります。それ以外のときはすぐに送信されます。届かないときは、もう一度`/setDestIp`を送ってください。"}
+      - {version: "2.2.0", en: "When the [[/setDestIp]] starts the resolution of the MAC address (the first one, one from another address, or one 1.5 s or more after the last packet from the destination), the message is sent once it has been resolved, so it can come a few seconds later (it depends on the route, such as Wi-Fi); otherwise it is sent at once. If it does not come, send `/setDestIp` again.", ja: "[[/setDestIp]]がMACアドレスの解決を始めるとき（最初の1回、別のアドレスからのとき、送信先からの最後のパケットから1.5秒以上後のとき）は、解決が終わってからこのメッセージを送信するため、経路（Wi-Fiなど）によっては、数秒遅れることがあります。それ以外のときはすぐに送信されます。届かないときは、もう一度`/setDestIp`を送ってください。"}
 
   - address: /version
     args:
