@@ -1,5 +1,5 @@
 # Copy of spec/osc-commands.yaml of the step-series-support repository
-# (https://github.com/ponoor/step-series-support), git blob 3f21d1ec0c1147ff79ae8e0de2e8ea37ed332e80.
+# (https://github.com/ponoor/step-series-support), git blob db2316e71fd02df386a3c97275c50c557f2edaeb.
 # Do not edit it here. Update it with tools/gen_python.py of step-series-support.
 # Read by docs/_ext/osc_spec.py (the argument tables of the API reference).
 # OSC command specification of the STEP series (STEP400 / STEP800)
@@ -3724,6 +3724,7 @@ messages:
         description: {en: "current position of the motor #n", ja: n個目のモータの現在位置}
 
   - address: /adcVal
+    boards: [STEP400]
     args:
       - use: motorID
       - name: ADC_OUT

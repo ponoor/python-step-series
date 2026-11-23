@@ -61,15 +61,28 @@ class OscSpec:
             return dict(value)
         return {b: value for b in self.boards}
 
-    def show(self, value: Any, fmt=str) -> str:
-        """A value that may differ between the boards, as text (`STEP400: 1-4, STEP800: 1-8`)."""
+    def boards_of(self, item: Dict[str, Any]) -> List[str]:
+        """The boards an entry is documented for (``boards``, else every board), in the order of the spec."""
+        only = item.get("boards")
+        return [b for b in self.boards if b in only] if only else list(self.boards)
+
+    def show(self, value: Any, fmt=str, boards: Optional[List[str]] = None) -> str:
+        """A value that may differ between the boards, as text (`STEP400: 1-4, STEP800: 1-8`).
+
+        ``boards``: the boards of the entry. The values of the other boards are left out, and with one
+        board left no board name is shown.
+        """
         if value is None:
             return ""
         per = self.per_board(value) if self.is_board_map(value) else None
         if per is None:
             return fmt(value)
+        if boards:
+            per = {b: v for b, v in per.items() if b in boards}
         texts = {b: fmt(v) for b, v in per.items()}
-        if len(set(texts.values())) == 1:
+        if not texts:
+            return ""
+        if len(set(texts.values())) == 1 and (len(texts) == len(boards or self.boards) or len(texts) == 1):
             return next(iter(texts.values()))
         return ", ".join(f"{b}: {t}" for b, t in texts.items())
 
@@ -139,12 +152,13 @@ def argument_lines(spec: OscSpec, item: Dict[str, Any], is_message: bool) -> Lis
         return []
     rows = []
     value_blocks: List[List[str]] = []
+    boards = spec.boards_of(item)
     for a in args:
         name = a.get("name", "")
         if a.get("repeat") == "motors":
             name += " (one per motor)"
         default = spec.default_of(a)
-        rng = spec.show(a.get("range"), spec.range_text) if "range" in a else ""
+        rng = spec.show(a.get("range"), spec.range_text, boards) if "range" in a else ""
         if "value" in a:
             rng = f"always ``{a['value']}``"
         elif a.get("values") and not rng:
@@ -155,7 +169,7 @@ def argument_lines(spec: OscSpec, item: Dict[str, Any], is_message: bool) -> Lis
                 a.get("type", ""),
                 rng,
                 a.get("unit", ""),
-                "" if default is None else spec.show(default),
+                "" if default is None else spec.show(default, boards=boards),
                 spec.text(a.get("description")),
             ]
         )
