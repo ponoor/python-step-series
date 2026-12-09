@@ -9,7 +9,6 @@
 
 import os
 import sys
-import shutil
 
 # -- Path setup --------------------------------------------------------------
 
@@ -19,40 +18,7 @@ __location__ = os.path.dirname(__file__)
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 sys.path.insert(0, os.path.join(__location__, "../src"))
-
-# -- Run sphinx-apidoc -------------------------------------------------------
-# This hack is necessary since RTD does not issue `sphinx-apidoc` before running
-# `sphinx-build -b html . _build/html`. See Issue:
-# https://github.com/readthedocs/readthedocs.org/issues/1139
-# DON'T FORGET: Check the box "Install your project inside a virtualenv using
-# setup.py install" in the RTD Advanced Settings.
-# Additionally it helps us to avoid running apidoc manually
-
-try:  # for Sphinx >= 1.7
-    from sphinx.ext import apidoc
-except ImportError:
-    from sphinx import apidoc
-
-output_dir = os.path.join(__location__, "api")
-module_dir = os.path.join(__location__, "../src/stepseries")
-try:
-    shutil.rmtree(output_dir)
-except FileNotFoundError:
-    pass
-
-try:
-    import sphinx
-
-    cmd_line = f"sphinx-apidoc --implicit-namespaces -f -o {output_dir} {module_dir}"
-
-    args = cmd_line.split(" ")
-    if tuple(sphinx.__version__.split(".")) >= ("1", "7"):
-        # This is a rudimentary parse_version to avoid external dependencies
-        args = args[1:]
-
-    apidoc.main(args)
-except Exception as e:
-    print("Running `sphinx-apidoc` failed!\n{}".format(e))
+sys.path.insert(0, os.path.join(__location__, "_ext"))
 
 # -- General configuration ---------------------------------------------------
 
@@ -72,6 +38,7 @@ extensions = [
     "sphinx.ext.ifconfig",
     "sphinx.ext.mathjax",
     "sphinx.ext.napoleon",
+    "osc_spec",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -158,10 +125,7 @@ html_theme = "sphinx_rtd_theme"
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
 # documentation.
-html_theme_options = {
-    "sidebar_width": "300px",
-    "page_width": "1200px"
-}
+html_theme_options = {}
 
 # Add any paths that contain custom themes here, relative to this directory.
 # html_theme_path = []
@@ -271,16 +235,23 @@ latex_documents = [
 
 # -- External mapping --------------------------------------------------------
 python_version = ".".join(map(str, sys.version_info[0:2]))
+# Only the Python standard library is linked (the library does not use the other projects of the template).
 intersphinx_mapping = {
-    "sphinx": ("https://www.sphinx-doc.org/en/master", None),
     "python": ("https://docs.python.org/" + python_version, None),
-    "matplotlib": ("https://matplotlib.org", None),
-    "numpy": ("https://numpy.org/doc/stable", None),
-    "sklearn": ("https://scikit-learn.org/stable", None),
-    "pandas": ("https://pandas.pydata.org/pandas-docs/stable", None),
-    "scipy": ("https://docs.scipy.org/doc/scipy/reference", None),
-    "setuptools": ("https://setuptools.readthedocs.io/en/stable/", None),
-    "pyscaffold": ("https://pyscaffold.org/en/stable", None),
 }
 
 print(f"loading configurations for {project} {version} ...", file=sys.stderr)
+
+# -- OSC command spec --------------------------------------------------------
+# commands.py and responses.py are generated from spec/osc-commands.yaml of the
+# step-series-support repository. The `osc_spec` extension adds the argument tables
+# from the same file. Give its path here (relative to this directory) or in the
+# environment variable STEPSERIES_OSC_SPEC. If it is not set, docs/osc-commands.yaml (the copy
+# that tools/gen_python.py of step-series-support writes) is read, when it exists. Without a
+# file, the tables are left out.
+_spec_copy = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "osc-commands.yaml"
+)
+osc_spec_path = os.environ.get("STEPSERIES_OSC_SPEC") or (
+    _spec_copy if os.path.isfile(_spec_copy) else ""
+)

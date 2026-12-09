@@ -1,0 +1,4335 @@
+{
+ "commands": {
+  "Activate": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/activate'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "state",
+     "type": "bool"
+    }
+   ]
+  },
+  "EnableBusyReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableBusyReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Busy'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Busy"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableDirReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableDirReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Dir'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Dir"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableElectromagnetBrake": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableElectromagnetBrake'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    }
+   ]
+  },
+  "EnableHiZReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableHizReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HiZ'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HiZ"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableHomeSwReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableHomeSwReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomeSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomeSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableLimitSwReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableLimitSwReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.LimitSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "LimitSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableLowSpeedOptimize": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableLowSpeedOptimize'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.LowSpeedOptimizeThreshold'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "LowSpeedOptimizeThreshold"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    }
+   ]
+  },
+  "EnableMotorStatusReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableMotorStatusReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.MotorStatus'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "MotorStatus"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableOverCurrentReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableOverCurrentReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.OverCurrent'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "OverCurrent"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableServoMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableServoMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    }
+   ]
+  },
+  "EnableStallReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableStallReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Stall'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Stall"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableSwEventReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableSwEventReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.SwEvent'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "SwEvent"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableThermalStatusReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableThermalStatusReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ThermalStatus'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ThermalStatus"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "EnableUvloReport": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/enableUvloReport'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Uvlo'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Uvlo"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "Free": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/free'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetAdcVal": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getAdcVal'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.AdcVal'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "AdcVal"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetBemfParam": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getBemfParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.BemfParam'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "BemfParam"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetBrakeTransitionDuration": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getBrakeTransitionDuration'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.BrakeTransitionDuration'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "BrakeTransitionDuration"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetBusy": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getBusy'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Busy'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Busy"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetConfigName": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getConfigName'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ConfigName'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ConfigName"
+    }
+   ]
+  },
+  "GetConfigRegister": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getConfigRegister'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ConfigRegister'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ConfigRegister"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetDecayModeParam": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getDecayModeParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.DecayModeParam'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "DecayModeParam"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetDir": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getDir'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Dir'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Dir"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetElPos": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getElPos'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ElPos'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ElPos"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetFullstepSpeed": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getFullstepSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.FullstepSpeed'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "FullstepSpeed"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetGoUntilTimeout": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getGoUntilTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.GoUntilTimeout'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "GoUntilTimeout"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHiZ": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHiZ'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HiZ'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HiZ"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHomeSw": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHomeSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomeSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomeSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHomeSwMode": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHomeSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomeSwMode'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomeSwMode"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHomingDirection": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHomingDirection'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomingDirection'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomingDirection"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHomingSpeed": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHomingSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomingSpeed'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomingSpeed"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetHomingStatus": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getHomingStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.HomingStatus'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "HomingStatus"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetKval": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getKval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Kval'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Kval"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetLimitSw": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getLimitSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.LimitSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "LimitSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetLimitSwMode": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getLimitSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.LimitSwMode'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "LimitSwMode"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetLowSpeedOptimizeThreshold": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getLowSpeedOptimizeThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.LowSpeedOptimizeThreshold'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "LowSpeedOptimizeThreshold"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetMark": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getMark'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Mark'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Mark"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetMicrostepMode": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getMicrostepMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.MicrostepMode'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "MicrostepMode"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetMinSpeed": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getMinSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.MinSpeed'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "MinSpeed"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetMotorStatus": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getMotorStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.MotorStatus'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "MotorStatus"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetOverCurrentThreshold": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getOverCurrentThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.OverCurrentThreshold'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "OverCurrentThreshold"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetPosition": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getPosition'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Position'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Position"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetPositionList": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getPositionList'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.PositionList'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "PositionList"
+    }
+   ]
+  },
+  "GetProhibitMotionOnHomeSw": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getProhibitMotionOnHomeSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ProhibitMotionOnHomeSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ProhibitMotionOnHomeSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetProhibitMotionOnLimitSw": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getProhibitMotionOnLimitSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ProhibitMotionOnLimitSw'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ProhibitMotionOnLimitSw"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetReleaseSwTimeout": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getReleaseSwTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ReleaseSwTimeout'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ReleaseSwTimeout"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetServoParam": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getServoParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ServoParam'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ServoParam"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetSpeed": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Speed'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Speed"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetSpeedProfile": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getSpeedProfile'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.SpeedProfile'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "SpeedProfile"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetStallThreshold": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getStallThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.StallThreshold'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "StallThreshold"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetStatus": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Status'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Status"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetThermalStatus": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getThermalStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.ThermalStatus'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "ThermalStatus"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetTval": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getTval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Tval'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Tval"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetTval_mA": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getTval_mA'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Tval_mA'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Tval_mA"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetUvlo": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getUvlo'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Uvlo'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Uvlo"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GetVersion": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/getVersion'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Version'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Version"
+    }
+   ]
+  },
+  "GoHome": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/goHome'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GoMark": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/goMark'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "GoTo": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/goTo'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position",
+     "type": "int"
+    }
+   ]
+  },
+  "GoToDir": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/goToDir'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "DIR",
+     "type": "bool"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position",
+     "type": "int"
+    }
+   ]
+  },
+  "GoUntil": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/goUntil'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ACT",
+     "type": "bool"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "speed",
+     "type": "float"
+    }
+   ]
+  },
+  "HardHiZ": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/hardHiZ'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "HardStop": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/hardStop'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "Homing": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/homing'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "Move": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/move'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "step",
+     "type": "int"
+    }
+   ]
+  },
+  "OSCCommand": {
+   "bases": [
+    "object"
+   ],
+   "fields": []
+  },
+  "OSCGetCommand": {
+   "bases": [
+    "OSCCommand"
+   ],
+   "fields": []
+  },
+  "OSCSetCommand": {
+   "bases": [
+    "OSCCommand"
+   ],
+   "fields": []
+  },
+  "ReleaseSw": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/releaseSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ACT",
+     "type": "bool"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "DIR",
+     "type": "bool"
+    }
+   ]
+  },
+  "ReportError": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/reportError'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<factory>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Tuple[stepseries.responses.ErrorCommand, stepseries.responses.ErrorOSC]"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "ResetDevice": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/resetDevice'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Booted'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Booted"
+    }
+   ]
+  },
+  "ResetMotorDriver": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/resetMotorDriver'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "ResetPos": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/resetPos'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "Run": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/run'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "speed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetAcc": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setAcc'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "acc",
+     "type": "float"
+    }
+   ]
+  },
+  "SetBemfParam": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setBemfParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "INT_SPEED",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ST_SLP",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "FN_SLP_ACC",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "FN_SLP_DEC",
+     "type": "int"
+    }
+   ]
+  },
+  "SetBrakeTransitionDuration": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setBrakeTransitionDuration'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "duration",
+     "type": "int"
+    }
+   ]
+  },
+  "SetCurrentMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setCurrentMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "SetDec": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setDec'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "dec",
+     "type": "float"
+    }
+   ]
+  },
+  "SetDecayModeParam": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setDecayModeParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "T_FAST",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "TON_MIN",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "TOFF_MIN",
+     "type": "int"
+    }
+   ]
+  },
+  "SetDestIP": {
+   "bases": [
+    "OSCGetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setDestIp'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.DestIP'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "DestIP"
+    }
+   ]
+  },
+  "SetElPos": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setElPos'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "newFullstep",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "newMicrostep",
+     "type": "int"
+    }
+   ]
+  },
+  "SetFullstepSpeed": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setFullstepSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "fullstepSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetGoUntilTimeout": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setGoUntilTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "timeOut",
+     "type": "int"
+    }
+   ]
+  },
+  "SetHomeSwMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setHomeSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "SW_MODE",
+     "type": "bool"
+    }
+   ]
+  },
+  "SetHomingDirection": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setHomingDirection'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "direction",
+     "type": "bool"
+    }
+   ]
+  },
+  "SetHomingSpeed": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setHomingSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "speed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetKval": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setKval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "holdKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "runKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "accKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "decKVAL",
+     "type": "int"
+    }
+   ]
+  },
+  "SetLimitSwMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setLimitSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "SW_MODE",
+     "type": "bool"
+    }
+   ]
+  },
+  "SetLowSpeedOptimizeThreshold": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setLowSpeedOptimizeThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "lowSpeedOptimizationThreshold",
+     "type": "float"
+    }
+   ]
+  },
+  "SetMark": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setMark'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "MARK",
+     "type": "int"
+    }
+   ]
+  },
+  "SetMaxSpeed": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setMaxSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "maxSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetMicrostepMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setMicrostepMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "STEP_SEL",
+     "type": "int"
+    }
+   ]
+  },
+  "SetMinSpeed": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setMinSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "minSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetOverCurrentThreshold": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setOverCurrentThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "OCD_TH",
+     "type": "int"
+    }
+   ]
+  },
+  "SetPosition": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setPosition'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "newPosition",
+     "type": "int"
+    }
+   ]
+  },
+  "SetPositionListReportInterval": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setPositionListReportInterval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.PositionList'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "PositionList"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "interval",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "SetPositionReportInterval": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setPositionReportInterval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<class 'stepseries.responses.Position'>",
+     "init": false,
+     "name": "response_cls",
+     "type": "Position"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "interval",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "callback",
+     "type": "Optional[Callable[..., None]]"
+    }
+   ]
+  },
+  "SetProhibitMotionOnHomeSw": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setProhibitMotionOnHomeSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    }
+   ]
+  },
+  "SetProhibitMotionOnLimitSw": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setProhibitMotionOnLimitSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "bool"
+    }
+   ]
+  },
+  "SetReleaseSwTimeout": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setReleaseSwTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "timeOut",
+     "type": "int"
+    }
+   ]
+  },
+  "SetServoParam": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setServoParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kP",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kI",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kD",
+     "type": "float"
+    }
+   ]
+  },
+  "SetSpeedProfile": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setSpeedProfile'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "acc",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "dec",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "maxSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "SetStallThreshold": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setStallThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "STALL_TH",
+     "type": "int"
+    }
+   ]
+  },
+  "SetTargetPosition": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setTargetPosition'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position",
+     "type": "int"
+    }
+   ]
+  },
+  "SetTargetPositionList": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setTargetPositionList'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position1",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position2",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position3",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position4",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position5",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position6",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position7",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position8",
+     "type": "int"
+    }
+   ]
+  },
+  "SetTval": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setTval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "holdTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "runTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "accTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "setDecTVAL",
+     "type": "int"
+    }
+   ]
+  },
+  "SetVoltageMode": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/setVoltageMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "SoftHiZ": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/softHiZ'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "SoftStop": {
+   "bases": [
+    "OSCSetCommand"
+   ],
+   "fields": [
+    {
+     "default": "'/softStop'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  }
+ },
+ "responses": {
+  "AdcVal": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/adcVal'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ADC_OUT",
+     "type": "int"
+    }
+   ]
+  },
+  "BemfParam": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/bemfParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "INT_SPEED",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ST_SLP",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "FN_SLP_ACC",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "FN_SLP_DEC",
+     "type": "int"
+    }
+   ]
+  },
+  "Booted": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/booted'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "deviceID",
+     "type": "int"
+    }
+   ]
+  },
+  "BrakeTransitionDuration": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/brakeTransitionDuration'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "duration",
+     "type": "int"
+    }
+   ]
+  },
+  "Busy": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/busy'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "state",
+     "type": "int"
+    }
+   ]
+  },
+  "ConfigName": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/configName'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "configName",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "sdInitializeSucceeded",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "configFileOpenSucceeded",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "configFileParseSucceeded",
+     "type": "int"
+    }
+   ]
+  },
+  "ConfigRegister": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/configRegister'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "CONFIG",
+     "type": "int"
+    }
+   ]
+  },
+  "DecayModeParam": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/decayModeParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "T_FAST",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "TON_MIN",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "TOFF_MIN",
+     "type": "int"
+    }
+   ]
+  },
+  "DestIP": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/destIp'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "destIp0",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "destIp1",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "destIp2",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "destIp3",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "isNewDestIp",
+     "type": "int"
+    }
+   ]
+  },
+  "Dir": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/dir'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "direction",
+     "type": "int"
+    }
+   ]
+  },
+  "ElPos": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/elPos'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "fullstep",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "microstep",
+     "type": "int"
+    }
+   ]
+  },
+  "ErrorCommand": {
+   "bases": [
+    "OSCResponse",
+    "Exception"
+   ],
+   "fields": [
+    {
+     "default": "'/error/command'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "errorText",
+     "type": "str"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "ErrorOSC": {
+   "bases": [
+    "OSCResponse",
+    "Exception"
+   ],
+   "fields": [
+    {
+     "default": "'/error/osc'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "errorText",
+     "type": "str"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "FullstepSpeed": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/fullstepSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "fullstepSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "GoUntilTimeout": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/goUntilTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "timeout",
+     "type": "int"
+    }
+   ]
+  },
+  "HiZ": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/HiZ'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "state",
+     "type": "int"
+    }
+   ]
+  },
+  "HomeSw": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/homeSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "swState",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "direction",
+     "type": "int"
+    }
+   ]
+  },
+  "HomeSwMode": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/homeSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "swMode",
+     "type": "int"
+    }
+   ]
+  },
+  "HomingDirection": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/homingDirection'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "homingDirection",
+     "type": "int"
+    }
+   ]
+  },
+  "HomingSpeed": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/homingSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "homingSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "HomingStatus": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/homingStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "homingStatus",
+     "type": "int"
+    }
+   ]
+  },
+  "Kval": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/kval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "holdKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "runKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "accKVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "decKVAL",
+     "type": "int"
+    }
+   ]
+  },
+  "LimitSw": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/limitSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "swState",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "direction",
+     "type": "int"
+    }
+   ]
+  },
+  "LimitSwMode": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/limitSwMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "swMode",
+     "type": "int"
+    }
+   ]
+  },
+  "LowSpeedOptimizeThreshold": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/lowSpeedOptimizeThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "lowSpeedOptimizeThreshold",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "optimizationEnabled",
+     "type": "int"
+    }
+   ]
+  },
+  "Mark": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/mark'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "MARK",
+     "type": "int"
+    }
+   ]
+  },
+  "MicrostepMode": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/microstepMode'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "STEP_SEL",
+     "type": "int"
+    }
+   ]
+  },
+  "MinSpeed": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/minSpeed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "minSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "MotorStatus": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/motorStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "MOT_STATUS",
+     "type": "int"
+    }
+   ]
+  },
+  "OSCResponse": {
+   "bases": [
+    "object"
+   ],
+   "fields": [
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "address",
+     "type": "str"
+    }
+   ]
+  },
+  "OverCurrent": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/overCurrent'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "OverCurrentThreshold": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/overCurrentThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "overCurrentThreshold",
+     "type": "float"
+    }
+   ]
+  },
+  "Position": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/position'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "ABS_POS",
+     "type": "int"
+    }
+   ]
+  },
+  "PositionList": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/positionList'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position1",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position2",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position3",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "position4",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position5",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position6",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position7",
+     "type": "int"
+    },
+    {
+     "default": "None",
+     "init": true,
+     "name": "position8",
+     "type": "int"
+    }
+   ]
+  },
+  "ProhibitMotionOnHomeSw": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/prohibitMotionOnHomeSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "int"
+    }
+   ]
+  },
+  "ProhibitMotionOnLimitSw": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/prohibitMotionOnLimitSw'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "enable",
+     "type": "int"
+    }
+   ]
+  },
+  "ReleaseSwTimeout": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/releaseSwTimeout'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "timeout",
+     "type": "int"
+    }
+   ]
+  },
+  "ServoParam": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/servoParam'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kP",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kI",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "kD",
+     "type": "float"
+    }
+   ]
+  },
+  "Speed": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/speed'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "speed",
+     "type": "float"
+    }
+   ]
+  },
+  "SpeedProfile": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/speedProfile'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "acc",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "dec",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "maxSpeed",
+     "type": "float"
+    }
+   ]
+  },
+  "Stall": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/stall'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "StallThreshold": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/stallThreshold'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "stallThreshold",
+     "type": "float"
+    }
+   ]
+  },
+  "Status": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/status'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "status",
+     "type": "int"
+    }
+   ]
+  },
+  "SwEvent": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/swEvent'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    }
+   ]
+  },
+  "ThermalStatus": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/thermalStatus'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "thermalStatus",
+     "type": "int"
+    }
+   ]
+  },
+  "Tval": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/tval'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "holdTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "runTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "accTVAL",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "decTVAL",
+     "type": "int"
+    }
+   ]
+  },
+  "Tval_mA": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/tval_mA'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "holdTVAL_mA",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "runTVAL_mA",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "accTVAL_mA",
+     "type": "float"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "decTVAL_mA",
+     "type": "float"
+    }
+   ]
+  },
+  "Uvlo": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/uvlo'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "motorID",
+     "type": "int"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "state",
+     "type": "int"
+    }
+   ]
+  },
+  "Version": {
+   "bases": [
+    "OSCResponse"
+   ],
+   "fields": [
+    {
+     "default": "'/version'",
+     "init": false,
+     "name": "address",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "firmware_name",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "firmware_version",
+     "type": "str"
+    },
+    {
+     "default": "<required>",
+     "init": true,
+     "name": "compile_date",
+     "type": "str"
+    },
+    {
+     "default": "re.compile('\\\\w+ ? \\\\d{1,2} \\\\d{4} .+')",
+     "init": false,
+     "name": "compile_date_re",
+     "type": "Pattern"
+    }
+   ]
+  }
+ }
+}

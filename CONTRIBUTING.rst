@@ -115,6 +115,24 @@ or Miniconda_::
     conda create -n python-step-series python=3 six virtualenv pytest pytest-cov
     conda activate python-step-series
 
+Generated files
+---------------
+
+``src/stepseries/commands.py``, ``src/stepseries/responses.py`` and
+``docs/osc-commands.yaml`` are generated from ``spec/osc-commands.yaml`` of the
+`step-series-support`_ repository by its ``tools/gen_python.py``. Do not edit them
+by hand.
+
+To change a description, change the YAML in `step-series-support`_. Prose that the
+YAML does not say is in ``src/stepseries/_docstrings.py``. You can edit that file;
+run ``gen_python.py`` again after that. In the ``step-series-support`` repository::
+
+    python tools/gen_python.py <path to python-step-series>
+
+Add ``--check`` to write nothing and to see if a file would change.
+
+.. _step-series-support: https://github.com/ponoor/step-series-support
+
 Clone the repository
 --------------------
 
@@ -128,7 +146,7 @@ Clone the repository
 
 #. You should run::
 
-    pip install -U pip setuptools tox tox-conda -e .
+    pip install -U pip setuptools tox -e .
 
    to be able run ``putup --help``.
 
@@ -186,11 +204,6 @@ Implement your changes
    You can also use |tox|_ to run several other pre-configured tasks in the
    repository. Try ``tox -av`` to see a list of the available checks.
 
-   ``python-step-series`` also uses `tox-conda`_ to create virtual environments
-   to test against multiple versions of Python. It is recommended to also install
-   this tox plugin (``pip install tox-conda``) if you are using some form of conda.
-   If not, then please ensure tox is able to find all required versions of Python.
-
 Submit your contribution
 ------------------------
 
@@ -232,7 +245,7 @@ package:
     tox -r -e docs
 
 #. Make sure to have a reliable |tox|_ installation that uses the correct
-   Python version (e.g., 3.7+). When in doubt you can run::
+   Python version (e.g., 3.8+). When in doubt you can run::
 
     tox --version
     # OR
@@ -330,7 +343,6 @@ on PyPI_, the following steps can be used to release a new version for
 .. _reStructuredText: https://www.sphinx-doc.org/en/master/usage/restructuredtext/
 .. _Sphinx: https://www.sphinx-doc.org/en/master/
 .. _tox: https://tox.readthedocs.io/en/stable/
-.. _tox-conda: https://github.com/tox-dev/tox-conda
 .. _virtual environment: https://realpython.com/python-virtual-environments-a-primer/
 .. _virtualenv: https://virtualenv.pypa.io/en/stable/
 

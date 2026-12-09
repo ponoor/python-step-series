@@ -60,22 +60,7 @@ class STEP800(STEPXXX):
             server_port=server_port,
         )
 
-        self._invalid_commands = [
-            commands.SetVoltageMode,
-            commands.SetCurrentMode,
-            commands.SetTval,
-            commands.GetTval,
-            commands.GetTval_mA,
-            commands.SetDecayModeParam,
-            commands.GetDecayModeParam,
-            commands.EnableLimitSwReport,
-            commands.GetLimitSw,
-            commands.SetLimitSwMode,
-            commands.GetLimitSwMode,
-            commands.GetAdcVal,
-            commands.GetProhibitMotionOnLimitSw,
-            commands.SetProhibitMotionOnLimitSw,
-        ]
+        self._invalid_commands = list(commands.STEP400_ONLY)
 
     def get(
         self,

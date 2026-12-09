@@ -1,10 +1,13 @@
+# This file is generated. Do not edit it directly.
+# Source: spec/osc-commands.yaml of the step-series-support repository,
+# tools/gen_python.py (run it again to update this file).
+# Extra prose of the docstrings: _docstrings.py.
 """Messages received from the device."""
-
 
 import ast
 import re
 from dataclasses import dataclass as _dataclass
-from dataclasses import field
+from dataclasses import field, fields
 from typing import Any, Callable, Dict, Tuple, TypeVar, Union
 
 # Pylance custom dataclass work around
@@ -37,7 +40,8 @@ def dataclass(*args: Tuple[Any], **kwargs: Dict[str, Any]):
             if len(args) == 1 and isinstance(args[0], str):
                 # First look for custom regex strings
                 # These will be <field_name>_re
-                for i, field_name in enumerate(self.__annotations__.keys()):
+                all_fields = fields(self)
+                for i, field_name in enumerate(f.name for f in all_fields):
                     if field_name.endswith("_re"):
                         match: re.Match = getattr(self, field_name).search(args[0])
                         kwargs[field_name[:-3]] = match[0]
@@ -48,10 +52,17 @@ def dataclass(*args: Tuple[Any], **kwargs: Dict[str, Any]):
 
                 # Now add all to kwargs
                 field_names = [
-                    k
-                    for k in self.__annotations__.keys()
-                    if k not in kwargs and not k.endswith("_re")
+                    f.name
+                    for f in all_fields
+                    if f.name not in kwargs and not f.name.endswith("_re")
                 ]
+
+                # A string in the last field may contain spaces
+                if len(args) > len(field_names):
+                    last = [f for f in all_fields if f.name == field_names[-1]][0]
+                    if last.type in (str, "str"):
+                        keep = len(field_names) - 1
+                        args = args[:keep] + [" ".join(args[keep:])]
                 for i, arg in enumerate(args):
                     field_name = field_names[i]
                     kwargs[field_name] = arg
@@ -97,302 +108,7 @@ class OSCResponse(object):
     address: str
 
 
-# Automatic Messages
-
-
-@dataclass
-class Booted(OSCResponse):
-    """Sent when the device (re)starts.
-
-    This message is sent regardless if
-    :py:class:`stepseries.commands.SetDestIP` has been recieved. By
-    watching for this message, you can determine when the device
-    restarts even if unexpectedly.
-
-    When the firmware has started and an ethernet uplink is confirmed,
-    this message will be sent.
-
-    This is a broadcast message meaning it is sent to all devices on the
-    subnet (address ``255.255.255.255``). If this is unacceptable for
-    your network, you can disable it via the `Config Tool`_.
-
-    .. _Config Tool: http://ponoor.com/tools/step400-config/
-    """
-
-    address: str = field(default="/booted", init=False)
-    deviceID: int
-    """
-    ===== ===================================
-    Range Description
-    ===== ===================================
-    0-255 The device ID set by the DIP switch
-    ===== ===================================
-    """
-
-
-@dataclass
-class ErrorCommand(OSCResponse, Exception):
-    """Sent if an error is detected while executing a command.
-
-    Can be enabled or disabled with
-    :py:class:`stepseries.commands.ReportError`.
-    """
-
-    address: str = field(default="/error/command", init=False)
-    errorText: str
-    """
-    ================= ===========================================================================================================
-    errorText	      Description
-    ================= ===========================================================================================================
-    CommandIgnored	  The command is currently not executable. Also refer to the ``Timing`` section.
-    MotorIdNotMatch	  Motor ID is not appropriate.
-    BrakeEngaging	  A motion command was sent while the electromagnetic brake was active.
-    HomeSwActivating  A motion command to move in the homing direction was sent while the home sensor is active.
-    LimitSwActivating A motion command to move in the opposite of the homing direction was sent while the limit sensor is active.
-    GoUntilTimeout    Timed out while executing ``/goUntil`` command.
-    ReleaseSwTimeout  Timed out while executing ``/releaseSw`` command.
-    InServoMode       Received a command which can not be executed while servo mode.
-    ================= ===========================================================================================================
-    """
-    motorID: int = None
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-
-
-@dataclass
-class ErrorOSC(OSCResponse, Exception):
-    """Sent if any error is detected in the OSC command."""
-
-    address: str = field(default="/error/osc", init=False)
-    errorText: str
-    """
-    =============== =================================
-    errorText	    Description
-    =============== =================================
-    messageNotMatch	There is no corresponding command
-    oscSyntaxError	The OSC format is out of standard
-    WrongDataType	Wrong datatype of in argument(s)
-    =============== =================================
-    """
-    motorID: int = None
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-
-
-@dataclass
-class Busy(OSCResponse):
-    """The BUSY state of a motor."""
-
-    address: str = field(default="/busy", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    state: int
-    """
-    ===== ====================
-    Range Description
-    ===== ====================
-    0-1   1: BUSY, 0: Not BUSY
-    ===== ====================
-    """
-
-
-@dataclass
-class HiZ(OSCResponse):
-    """The high-impedance (HiZ) state of a motor."""
-
-    address: str = field(default="/HiZ", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    state: int
-    """
-    ===== ==================
-    Range Description
-    ===== ==================
-    0-1   1: HiZ, 0: Not HiZ
-    ===== ==================
-    """
-
-
-@dataclass
-class MotorStatus(OSCResponse):
-    """The operating status of a motor."""
-
-    address: str = field(default="/motorStatus", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    MOT_STATUS: int
-    """
-    ===== ==============
-    Range Description
-    ===== ==============
-    0     Stopped
-    1     Acceleration
-    2     Deceleration
-    3     Constant Speed
-    ===== ==============
-    """
-
-
-@dataclass
-class HomingStatus(OSCResponse):
-    """The current state of homing movements."""
-
-    address: str = field(default="/homingStatus", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    homingStatus: int
-    """
-    ============ ================ =================================================
-    homingStatus Name             Description
-    ============ ================ =================================================
-    0            HOMING_UNDEFINED Not yet executing homing movements
-    1            HOMING_GOUNTIL   Executing :class:`~stepseries.commands.GoUntil`
-    2            HOMING_RELEASESW Executing :class:`~stepseries.commands.ReleaseSw`
-    3            HOMING_COMPLETED Homing finished
-    4            HOMING_TIMEOUT   Homing timed-out
-    ============ ================ =================================================
-    """
-
-
-@dataclass
-class Uvlo(OSCResponse):
-    """The current state of undervoltage lockout of a motor."""
-
-    address: str = field(default="/uvlo", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    state: int
-    """
-    ===== ===================
-    Range Description
-    ===== ===================
-    0-1   1: UVLO, 0: No UVLO
-    ===== ===================
-    """
-
-
-@dataclass
-class ThermalStatus(OSCResponse):
-    """The thermal status of a motor driver chip.
-
-    The thresholds between the STEP400 and STEP800 do vary.
-    """
-
-    address: str = field(default="/thermalStatus", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    thermalStatus: int
-    """
-    **STEP400**:
-
-    ===== =============== ============= =================
-    Range Description     Set Threshold Release Threshold
-    ===== =============== ============= =================
-    0     Normal          N/A           N/A
-    1     Warning         135°C         125°C
-    2     Bridge Shutdown 155°C         145°C
-    3     Device Shutdown 170°C         130°C
-    ===== =============== ============= =================
-
-    **STEP800**:
-
-    ===== =============== ============= =================
-    Range Description     Set Threshold Release Threshold
-    ===== =============== ============= =================
-    0     Normal          N/A           N/A
-    1     Warning         130°C         130°C
-    2     Bridge Shutdown 160°C         130°C
-    ===== =============== ============= =================
-    """
-
-
-@dataclass
-class OverCurrent(OSCResponse):
-    """Notification of an over current event being detected."""
-
-    address: str = field(default="/overCurrent", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-
-
-@dataclass
-class Stall(OSCResponse):
-    """Notification of a motor getting stalled."""
-
-    address: str = field(default="/stall", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-
-
-# System Settings
+# Messages
 
 
 @dataclass
@@ -403,15 +119,17 @@ class DestIP(OSCResponse):
 
     address: str = field(default="/destIp", init=False)
     destIp0: int
-    """The first octet of the IP address set."""
+    """Each byte of destIp"""
     destIp1: int
-    """The second octet of the IP address set."""
+    """Each byte of destIp"""
     destIp2: int
-    """The third octet of the IP address set."""
+    """Each byte of destIp"""
     destIp3: int
-    """The fourth octet of the IP address set."""
+    """Each byte of destIp"""
     isNewDestIp: int
-    """Indicates if the IP address has changed from what is already set."""
+    """Indicates if destIp has been changed. 1 if it has been changed, or 0 if
+    the same address has already been set.
+    """
 
 
 @dataclass
@@ -424,8 +142,7 @@ class Version(OSCResponse):
     firmware_version: str
     """Version of the firmware."""
     compile_date: str
-    """Compile date of the firmware"""
-
+    """Compile date of the firmware."""
     # Custom regex to breakout
     compile_date_re: re.Pattern = field(
         default=re.compile(r"\w+ ? \d{1,2} \d{4} .+"),
@@ -440,16 +157,46 @@ class ConfigName(OSCResponse):
 
     address: str = field(default="/configName", init=False)
     configName: str
-    """Name of the configuration."""
+    """The configuration name (``information.configName`` of the configuration
+    file that was read). It is ``Default`` when no file was read or the file
+    has no name. :py:class:`~stepseries.commands.SetConfigName` changes it.
+    """
     sdInitializeSucceeded: int
-    """If the microSD card was successfully read."""
+    """1 if the microSD card could be used at start-up. 0 if there was no card,
+    the card is not FAT16 or FAT32 (for example exFAT). The card is checked
+    only at start-up.
+    """
     configFileOpenSucceeded: int
-    """If the device could open the configuration file."""
+    """1 if ``config.txt`` could be opened or a valid ``.json`` file was read.
+    0 if neither (including a first ``.json`` file that is invalid). See the
+    table below.
+    """
     configFileParseSucceeded: int
-    """If the configuration was successfully parsed."""
+    """1 if a configuration file was read and its values were applied (a
+    ``config.txt`` that could be parsed as JSON, or a valid ``.json`` file,
+    which has ``information.configVersion``). 0 if the defaults are used.
+    """
+    configFilename: str = None
+    """The path of the configuration file that was read, with a leading ``/``
+    (e.g., ``/config.txt`` or ``/STEP400_venue-A.json``). When no file was
+    read, it is ``/config.txt``, where
+    :py:class:`~stepseries.commands.SaveConfig` saves. ``F<path>`` over USB
+    serial changes it. The path is at most 63 characters. This is the
+    on-disk path, distinct from ``configName`` which is the user-editable
+    label.
+    """
 
 
-# Motor Driver Settings
+@dataclass
+class SaveConfig(OSCResponse):
+    address: str = field(default="/saveConfig", init=False)
+    message: str
+
+
+@dataclass
+class ErrorSaveConfig(OSCResponse, Exception):
+    address: str = field(default="/error/saveConfig", init=False)
+    errorText: str
 
 
 @dataclass
@@ -458,29 +205,9 @@ class MicrostepMode(OSCResponse):
 
     address: str = field(default="/microstepMode", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     STEP_SEL: int
-    """
-    ===== ===========
-    Range Description
-    ===== ===========
-    0     Full-step
-    1     Half-step
-    2     1/4 step
-    3     1/8 step
-    4     1/16 step
-    5     1/32 step
-    6     1/64 step
-    7     1/128 step
-    ===== ===========
-    """
+    """Microstepping mode"""
 
 
 @dataclass
@@ -489,24 +216,31 @@ class LowSpeedOptimizeThreshold(OSCResponse):
 
     address: str = field(default="/lowSpeedOptimizeThreshold", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     lowSpeedOptimizeThreshold: float
-    """0.0 - 976.3 steps/s"""
+    """Low speed optimization threshold"""
     optimizationEnabled: int
-    """
-    ===== =======================
-    Range Description
-    ===== =======================
-    0-1   1: Enabled, 0: Disabled
-    ===== =======================
-    """
+
+
+@dataclass
+class Busy(OSCResponse):
+    """The BUSY state of a motor."""
+
+    address: str = field(default="/busy", init=False)
+    motorID: int
+    """Motor ID"""
+    state: int
+
+
+@dataclass
+class HiZ(OSCResponse):
+    """The high-impedance (HiZ) state of a motor."""
+
+    address: str = field(default="/HiZ", init=False)
+    motorID: int
+    """Motor ID"""
+    state: int
+    """1 if High Z state, 0 if not High Z state."""
 
 
 @dataclass
@@ -515,22 +249,57 @@ class Dir(OSCResponse):
 
     address: str = field(default="/dir", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     direction: int
+
+
+@dataclass
+class MotorStatus(OSCResponse):
+    """The operating status of a motor."""
+
+    address: str = field(default="/motorStatus", init=False)
+    motorID: int
+    """Motor ID"""
+    MOT_STATUS: int
+    """Motor status"""
+
+
+@dataclass
+class Position(OSCResponse):
+    """The ABS_POS register value aka "the motor's current position"."""
+
+    address: str = field(default="/position", init=False)
+    motorID: int
+    """Motor ID"""
+    ABS_POS: int
+    """current position"""
+
+
+@dataclass
+class PositionList(OSCResponse):
+    """The current position of all motors at once.
+
+    STEP400 users: ``position5-8`` will be None since there are only
+    four drivers on the board.
     """
-    ===== ======================
-    Range Description
-    ===== ======================
-    0-1   1: Forward, 0: Reverse
-    ===== ======================
-    """
+
+    address: str = field(default="/positionList", init=False)
+    position1: int
+    """current position of the motor #n"""
+    position2: int
+    """current position of the motor #n"""
+    position3: int
+    """current position of the motor #n"""
+    position4: int
+    """current position of the motor #n"""
+    position5: int = None
+    """current position of the motor #n"""
+    position6: int = None
+    """current position of the motor #n"""
+    position7: int = None
+    """current position of the motor #n"""
+    position8: int = None
+    """current position of the motor #n"""
 
 
 @dataclass
@@ -539,22 +308,9 @@ class AdcVal(OSCResponse):
 
     address: str = field(default="/adcVal", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     ADC_OUT: int
-    """
-    ===== ======================================
-    Range Description
-    ===== ======================================
-    0-31  5-bit read out of the ADC_OUT register
-    ===== ======================================
-    """
+    """5bit reading of ADC_OUT register"""
 
 
 @dataclass
@@ -575,9 +331,9 @@ class Status(OSCResponse):
     UVLO_ADC         N/A                      Not implemented
     OCD              OCD                      :py:class:`stepseries.commands.EnableOverCurrentReport`
     STALL_A, STALL_B STEP_LOSS_A, STEP_LOSS_B :py:class:`stepseries.commands.EnableStallReport`
-    CMD_ERROR        WRONG_CMD, NOTPREF_CMD   :py:class:`stepseries.commands.EnableCommandErrorReport`
+    CMD_ERROR        WRONG_CMD, NOTPERF_CMD   :py:class:`stepseries.commands.ReportError`
     TH_STATUS        TH_WRN, TH_SD            :py:class:`stepseries.commands.EnableThermalStatusReport`
-    SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableHomeSwReport`
+    SW_EVN           SW_EVN                   :py:class:`stepseries.commands.EnableSwEventReport`
     MOT_STATUS       MOT_STATUS               :py:class:`stepseries.commands.EnableMotorStatusReport`
     SW_F             SW_F                     :py:class:`stepseries.commands.EnableHomeSwReport`
     BUSY             BUSY                     :py:class:`stepseries.commands.EnableBusyReport`
@@ -587,22 +343,9 @@ class Status(OSCResponse):
 
     address: str = field(default="/status", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     status: int
-    """
-    ======= =====================
-    Range   Description
-    ======= =====================
-    0-65535 STATUS register value
-    ======= =====================
-    """
+    """16-bit STATUS register"""
 
 
 @dataclass
@@ -611,19 +354,60 @@ class ConfigRegister(OSCResponse):
 
     address: str = field(default="/configRegister", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     CONFIG: int
-    """0-65535 (0xFFFF)"""
+    """16bit CONFIG register content"""
 
 
-# Alarm Settings
+@dataclass
+class StatusList(OSCResponse):
+    address: str = field(default="/statusList", init=False)
+    status1: int
+    status2: int
+    status3: int
+    status4: int
+    status5: int = None
+    status6: int = None
+    status7: int = None
+    status8: int = None
+
+
+@dataclass
+class Uvlo(OSCResponse):
+    """The current state of undervoltage lockout of a motor."""
+
+    address: str = field(default="/uvlo", init=False)
+    motorID: int
+    """Motor ID"""
+    state: int
+
+
+@dataclass
+class ThermalStatus(OSCResponse):
+    """The thermal status of a motor driver chip."""
+
+    address: str = field(default="/thermalStatus", init=False)
+    motorID: int
+    """Motor ID"""
+    thermalStatus: int
+    """Thermal status"""
+
+
+@dataclass
+class OverCurrent(OSCResponse):
+    """Sent at once when the overcurrent condition starts (if no such report of
+    the motor went out in the last 200 ms) and then, while it lasts, at most
+    every 200 ms per motor. Detections within the 200 ms are not lost: they
+    give one message at the end of the interval. Detections while the report
+    is disabled (:py:class:`~stepseries.commands.EnableOverCurrentReport`)
+    are not sent later.
+
+    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#overcurrent
+    """
+
+    address: str = field(default="/overCurrent", init=False)
+    motorID: int
+    """Motor ID"""
 
 
 @dataclass
@@ -632,23 +416,32 @@ class OverCurrentThreshold(OSCResponse):
 
     address: str = field(default="/overCurrentThreshold", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     overCurrentThreshold: float
+    """thresholds in [mA]."""
+
+
+@dataclass
+class Stall(OSCResponse):
+    """Sent at once when the stall condition starts (if no such report of the
+    motor went out in the last 200 ms) and then, while it lasts, at most
+    every 200 ms per motor. Detections within the 200 ms are not lost: they
+    give one message at the end of the interval. Detections while the report
+    is disabled (:py:class:`~stepseries.commands.EnableStallReport`) are not
+    sent later.
+
+    Stall detection lets the driver detect, from the motor current, that the
+    motor can no longer turn against the load. Find a threshold
+    (:py:class:`~stepseries.commands.SetStallThreshold`) as close as
+    possible to, and slightly above, the current actually flowing. A small
+    loss of steps cannot be detected, but a large position error may be.
+
+    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#stall
     """
-    ========== =============
-    Controller Range
-    ========== =============
-    STEP400    312.5-10000.0
-    STEP800    375.0-6000.0
-    ========== =============
-    """
+
+    address: str = field(default="/stall", init=False)
+    motorID: int
+    """Motor ID"""
 
 
 @dataclass
@@ -657,23 +450,9 @@ class StallThreshold(OSCResponse):
 
     address: str = field(default="/stallThreshold", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     stallThreshold: float
-    """
-    ========== =============
-    Controller Range
-    ========== =============
-    STEP400    312.5-10000.0
-    STEP800    31.25-4000.0
-    ========== =============
-    """
+    """thresholds in [mA]"""
 
 
 @dataclass
@@ -682,51 +461,18 @@ class ProhibitMotionOnHomeSw(OSCResponse):
 
     address: str = field(default="/prohibitMotionOnHomeSw", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     enable: int
-    """
-    ===== =========================
-    Range Description
-    ===== =========================
-    0-1   1: Prohibited, 0: Allowed
-    ===== =========================
-    """
 
 
 @dataclass
 class ProhibitMotionOnLimitSw(OSCResponse):
-    """
-    Whether motion to the opposite of the homing direction is permitted when LimitSw is active.
-    """
+    """Whether motion to the opposite of the homing direction is permitted when LimitSw is active."""
 
     address: str = field(default="/prohibitMotionOnLimitSw", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     enable: int
-    """
-    ===== =========================
-    Range Description
-    ===== =========================
-    0-1   1: Prohibited, 0: Allowed
-    ===== =========================
-    """
-
-
-# Voltage and Current Mode Settings
 
 
 @dataclass
@@ -735,46 +481,15 @@ class Kval(OSCResponse):
 
     address: str = field(default="/kval", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     holdKVAL: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-255 KVAL when stopped
-    ===== =================
-    """
+    """KVAL when stopped"""
     runKVAL: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-255 KVAL when stopped
-    ===== =================
-    """
+    """KVAL in constant speed operation"""
     accKVAL: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-255 KVAL when stopped
-    ===== =================
-    """
+    """KVAL during acceleration"""
     decKVAL: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-255 KVAL when stopped
-    ===== =================
-    """
+    """KVAL during deceleration"""
 
 
 @dataclass
@@ -783,46 +498,15 @@ class BemfParam(OSCResponse):
 
     address: str = field(default="/bemfParam", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     INT_SPEED: int
-    """
-    ================ ========================
-    Range            Description
-    ================ ========================
-    0-16383 (0x3FFF) INT_SPEED register value
-    ================ ========================
-    """
+    """INT_SPEED register value"""
     ST_SLP: int
-    """
-    ============ =====================
-    Range        Description
-    ============ =====================
-    0-255 (0xFF) ST_SLP register value
-    ============ =====================
-    """
+    """ST_SLP register value"""
     FN_SLP_ACC: int
-    """
-    ============ =========================
-    Range        Description
-    ============ =========================
-    0-255 (0xFF) FN_SLP_ACC register value
-    ============ =========================
-    """
+    """FN_SLP_ACC register value"""
     FN_SLP_DEC: int
-    """
-    ============ =========================
-    Range        Description
-    ============ =========================
-    0-255 (0xFF) FN_SLP_DEC register value
-    ============ =========================
-    """
+    """FN_SLP_DEC register value"""
 
 
 @dataclass
@@ -831,46 +515,15 @@ class Tval(OSCResponse):
 
     address: str = field(default="/tval", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     holdTVAL: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-127 TVAL when stopped
-    ===== =================
-    """
+    """TVAL when stopped"""
     runTVAL: int
-    """
-    ===== ===========================
-    Range Description
-    ===== ===========================
-    0-127 TVAL in constant speed mode
-    ===== ===========================
-    """
+    """TVAL in constant speed operation"""
     accTVAL: int
-    """
-    ===== ========================
-    Range Description
-    ===== ========================
-    0-127 TVAL during acceleration
-    ===== ========================
-    """
+    """TVAL during acceleration"""
     decTVAL: int
-    """
-    ===== ========================
-    Range Description
-    ===== ========================
-    0-127 TVAL during deceleration
-    ===== ========================
-    """
+    """TVAL during deceleration"""
 
 
 @dataclass
@@ -879,46 +532,15 @@ class Tval_mA(OSCResponse):
 
     address: str = field(default="/tval_mA", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     holdTVAL_mA: float
-    """
-    =============== =================
-    Range           Description
-    =============== =================
-    78.125 - 5000.0 TVAL when stopped
-    =============== =================
-    """
+    """TVAL when stopped"""
     runTVAL_mA: float
-    """
-    =============== ===========================
-    Range           Description
-    =============== ===========================
-    78.125 - 5000.0 TVAL in constant speed mode
-    =============== ===========================
-    """
+    """TVAL in constant speed operation"""
     accTVAL_mA: float
-    """
-    =============== ========================
-    Range           Description
-    =============== ========================
-    78.125 - 5000.0 TVAL during acceleration
-    =============== ========================
-    """
+    """TVAL during acceleration"""
     decTVAL_mA: float
-    """
-    =============== ========================
-    Range           Description
-    =============== ========================
-    78.125 - 5000.0 TVAL during deceleration
-    =============== ========================
-    """
+    """TVAL during deceleration"""
 
 
 @dataclass
@@ -927,41 +549,13 @@ class DecayModeParam(OSCResponse):
 
     address: str = field(default="/decayModeParam", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     T_FAST: int
-    """
-    ============ =====================
-    Range        Description
-    ============ =====================
-    0-255 (0xFF) T_FAST register value
-    ============ =====================
-    """
+    """T_FAST register value"""
     TON_MIN: int
-    """
-    ============ ======================
-    Range        Description
-    ============ ======================
-    0-255 (0xFF) TON_MIN register value
-    ============ ======================
-    """
+    """TON_MIN register value"""
     TOFF_MIN: int
-    """
-    ============ =======================
-    Range        Description
-    ============ =======================
-    0-255 (0xFF) TOFF_MIN register value
-    ============ =======================
-    """
-
-
-# Speed Profile
+    """TOFF_MIN register value"""
 
 
 @dataclass
@@ -970,20 +564,13 @@ class SpeedProfile(OSCResponse):
 
     address: str = field(default="/speedProfile", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     acc: float
-    """14.55-59590.0 steps/s/s"""
+    """acceleration"""
     dec: float
-    """14.55-59590.0 stesp/s/s"""
+    """deceleration"""
     maxSpeed: float
-    """15.25-15610.0 steps/s"""
+    """maximum speed"""
 
 
 @dataclass
@@ -992,16 +579,9 @@ class FullstepSpeed(OSCResponse):
 
     address: str = field(default="/fullstepSpeed", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     fullstepSpeed: float
-    """7.63-15625.0 steps/s"""
+    """Threshold"""
 
 
 @dataclass
@@ -1010,16 +590,9 @@ class MinSpeed(OSCResponse):
 
     address: str = field(default="/minSpeed", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     minSpeed: float
-    """0.0-976.3 steps/s"""
+    """Minimum speed"""
 
 
 @dataclass
@@ -1028,19 +601,36 @@ class Speed(OSCResponse):
 
     address: str = field(default="/speed", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     speed: float
-    """-15625.0-15625.0 steps/s"""
+    """Current speed"""
 
 
-# Homing
+@dataclass
+class SpeedProfileRaw(OSCResponse):
+    address: str = field(default="/speedProfileRaw", init=False)
+    motorID: int
+    """Motor ID"""
+    acc: int
+    """acceleration (raw register value)"""
+    dec: int
+    """deceleration (raw register value)"""
+    maxSpeed: int
+    """maximum speed (raw register value)"""
+
+
+@dataclass
+class HomingStatus(OSCResponse):
+    """The current state of homing movements.
+
+    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#homingstatus
+    """
+
+    address: str = field(default="/homingStatus", init=False)
+    motorID: int
+    """Motor ID"""
+    homingStatus: int
+    """Homing status"""
 
 
 @dataclass
@@ -1049,22 +639,8 @@ class HomingDirection(OSCResponse):
 
     address: str = field(default="/homingDirection", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     homingDirection: int
-    """
-    ===== ======================
-    Range Description
-    ===== ======================
-    0-1   1: Forward, 0: Reverse
-    ===== ======================
-    """
 
 
 @dataclass
@@ -1073,77 +649,35 @@ class HomingSpeed(OSCResponse):
 
     address: str = field(default="/homingSpeed", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     homingSpeed: float
-    """0.0-15625.0 steps/s"""
+    """homing speed"""
 
 
 @dataclass
 class GoUntilTimeout(OSCResponse):
-    """
-    The timeout duration for the :py:class:`stepseries.commands.GoUntil`
+    """The timeout duration for the :py:class:`stepseries.commands.GoUntil`
     command.
     """
 
     address: str = field(default="/goUntilTimeout", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     timeout: int
-    """0.0-65535.0 ms"""
+    """Time-out duration"""
 
 
 @dataclass
 class ReleaseSwTimeout(OSCResponse):
-    """
-    The timeout duration for the
+    """The timeout duration for the
     :py:class:`stepseries.commands.ReleaseSw` command.
     """
 
     address: str = field(default="/releaseSwTimeout", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     timeout: int
-    """0.0-10000.0 ms"""
-
-
-# Home and Limit Sensors
-
-
-@dataclass
-class SwEvent(OSCResponse):
-    """Sent when the specified motor's HomeSw drops from HIGH to LOW."""
-
-    address: str = field(default="/swEvent", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Time-out duration"""
 
 
 @dataclass
@@ -1152,30 +686,20 @@ class HomeSw(OSCResponse):
 
     address: str = field(default="/homeSw", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     swState: int
-    """
-    ===== =============================
-    Range Description
-    ===== =============================
-    0-1   1: Open, 0: Closed (detected)
-    ===== =============================
-    """
+    """State"""
     direction: int
-    """
-    ===== ======================
-    Range Description
-    ===== ======================
-    0-1   1: Forward, 0: Reverse
-    ===== ======================
-    """
+    """direction"""
+
+
+@dataclass
+class SwEvent(OSCResponse):
+    """Sent when the specified motor's HomeSw drops from HIGH to LOW."""
+
+    address: str = field(default="/swEvent", init=False)
+    motorID: int
+    """Motor ID"""
 
 
 @dataclass
@@ -1184,132 +708,47 @@ class LimitSw(OSCResponse):
 
     address: str = field(default="/limitSw", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     swState: int
-    """
-    ===== =============================
-    Range Description
-    ===== =============================
-    0-1   1: Open, 0: Closed (detected)
-    ===== =============================
-    """
+    """Status"""
     direction: int
-    """
-    ===== ======================
-    Range Description
-    ===== ======================
-    0-1   1: Forward, 0: Reverse
-    ===== ======================
-    """
+    """Direction"""
 
 
 @dataclass
 class HomeSwMode(OSCResponse):
-    """
-    The switch mode as described in
-    :py:class:`stepseries.commands.SetHomeSwMode.`
+    """The switch mode as described in
+    :py:class:`stepseries.commands.SetHomeSwMode`.
     """
 
     address: str = field(default="/homeSwMode", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     swMode: int
-    """
-    ===== ================================================
+    """===== ================================================
     Range Description
     ===== ================================================
-    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    0-1   0: HardStop interrupt, 1: Notification (no stop)
     ===== ================================================
     """
 
 
 @dataclass
 class LimitSwMode(OSCResponse):
-    """
-    The switch mode as described in
-    :py:class:`stepseries.commands.SetHomeSwMode.`
+    """The switch mode as described in
+    :py:class:`stepseries.commands.SetLimitSwMode`.
     """
 
     address: str = field(default="/limitSwMode", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     swMode: int
-    """
-    ===== ================================================
+    """===== ================================================
     Range Description
     ===== ================================================
-    0-1   1: HardStop interrupt, 0: Notification (no stop)
+    0-1   0: HardStop interrupt, 1: Notification (no stop)
     ===== ================================================
     """
-
-
-# Position Management
-
-
-@dataclass
-class Position(OSCResponse):
-    """The ABS_POS register value aka "the motor's current position"."""
-
-    address: str = field(default="/position", init=False)
-    motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
-    ABS_POS: int
-    """-2,097,152-2,097,151 steps"""
-
-
-@dataclass
-class PositionList(OSCResponse):
-    """The current position of all motors at once.
-
-    STEP400 users: ``position5-8`` will be None since there are only
-    four drivers on the board.
-    """
-
-    address: str = field(default="/positionList", init=False)
-    position1: int
-    """-2,097,152-2,097,151 steps"""
-    position2: int
-    """-2,097,152-2,097,151 steps"""
-    position3: int
-    """-2,097,152-2,097,151 steps"""
-    position4: int
-    """-2,097,152-2,097,151 steps"""
-    position5: int = None
-    """-2,097,152-2,097,151 steps"""
-    position6: int = None
-    """-2,097,152-2,097,151 steps"""
-    position7: int = None
-    """-2,097,152-2,097,151 steps"""
-    position8: int = None
-    """-2,097,152-2,097,151 steps"""
 
 
 @dataclass
@@ -1318,30 +757,11 @@ class ElPos(OSCResponse):
 
     address: str = field(default="/elPos", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     fullstep: int
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0-3   Fullstep position
-    ===== =================
-    """
+    """Fullstep position"""
     microstep: int
-    """
-    ===== ==================
-    Range Description
-    ===== ==================
-    0-127 Microstep position
-    ===== ==================
-    """
+    """Microstep position"""
 
 
 @dataclass
@@ -1350,19 +770,12 @@ class Mark(OSCResponse):
 
     address: str = field(default="/mark", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     MARK: int
-    """-2,097,152-2,097,151 steps"""
+    """Position of the MARK
 
-
-# Electromagnetic Brake
+    -2,097,152-2,097,151 steps
+    """
 
 
 @dataclass
@@ -1371,19 +784,23 @@ class BrakeTransitionDuration(OSCResponse):
 
     address: str = field(default="/brakeTransitionDuration", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     duration: int
-    """0.0-10000.0 ms"""
+    """Transitional duration"""
 
 
-# Servo Mode
+@dataclass
+class BrakeStatus(OSCResponse):
+    """Reply to :py:class:`~stepseries.commands.GetBrakeStatus`. The state
+    numbers are part of the specification; new states will only be added as
+    6, 7, ....
+    """
+
+    address: str = field(default="/brakeStatus", init=False)
+    motorID: int
+    """Motor ID"""
+    state: int
+    """State of the brake"""
 
 
 @dataclass
@@ -1392,35 +809,89 @@ class ServoParam(OSCResponse):
 
     address: str = field(default="/servoParam", init=False)
     motorID: int
-    """
-    ========== ===========
-    Controller Motor Range
-    ========== ===========
-    STEP400    1-4
-    STEP800    1-8
-    ========== ===========
-    """
+    """Motor ID"""
     kP: float
-    """
-    ===== =================
-    Range Description
-    ===== =================
-    0.0-  Proportional gain
-    ===== =================
-    """
+    """Proportional control gain"""
     kI: float
-    """
-    ===== =============
-    Range Description
-    ===== =============
-    0.0-  Integral gain
-    ===== =============
-    """
+    """Integral control gain"""
     kD: float
-    """
+    """Differential control gain
+
     ===== ===============
     Range Description
     ===== ===============
     0.0-  Derivative gain
     ===== ===============
     """
+
+
+@dataclass
+class Booted(OSCResponse):
+    """This message is automatically sent out when the device has (re)started.
+    By watching the message, you can detect reset event of the device
+    triggered by some reason.
+
+    The message will be sent out one second after the firmware is started up
+    and the ethernet link is established. The message will be sent to
+    ``255.255.255.255``, means broadcasting to all nodes within the subnet.
+
+    This message can be disabled from the browser configuration tool.
+
+    ``resetCause``: the numbers are part of the specification; new causes
+    will only be added as 7, 8, .... A client should treat a number it does
+    not know as "other", and accept 6. If several causes are flagged, the
+    first of CPU fault, brown-out, power-on, watchdog, reset pin, software
+    is reported. After a power-on or a brown-out the CPU fault is never
+    reported, so a fault followed by a power cycle reports 1 or 2. The
+    numbers are those reported by the MCU as they are; with another MCU in
+    the future the same operation may report a different number (the meaning
+    of each number does not change).
+
+    This message is sent regardless if
+    :py:class:`stepseries.commands.SetDestIP` has been recieved. By
+    watching for this message, you can determine when the device
+    restarts even if unexpectedly.
+    """
+
+    address: str = field(default="/booted", init=False)
+    deviceID: int
+    """The device ID set by the DIP Switch"""
+    resetCause: int = None
+    """The cause of the reset, as reported by the MCU."""
+
+
+@dataclass
+class ErrorOSC(OSCResponse, Exception):
+    """Sent if any error is detected in the received OSC (Open Sound Control)
+    message.
+
+    The arguments of every command are checked before the command is
+    applied. Arguments beyond the ones a command needs are ignored. The
+    message is not sent while error reports are disabled
+    (:py:class:`~stepseries.commands.ReportError`).
+    """
+
+    address: str = field(default="/error/osc", init=False)
+    errorText: str
+    """A character string that indicates the details of an error."""
+    motorID: int = None
+    """The motor ID the error refers to, if any."""
+
+
+@dataclass
+class ErrorCommand(OSCResponse, Exception):
+    """This message will be sent if an error is detected while executing a
+    command. The message can be enabled or disabled with
+    :py:class:`~stepseries.commands.ReportError` command.
+
+    With 255 (all motors), each motor is judged alone for the errors that
+    depend on the state of a motor (``MotorNotHiZ``, ``MotorNotStopped``):
+    the motors in the required state are changed and the others reply the
+    error.
+    """
+
+    address: str = field(default="/error/command", init=False)
+    errorText: str
+    """A character string that indicates the details of an error."""
+    motorID: int = None
+    """The motor's ID"""

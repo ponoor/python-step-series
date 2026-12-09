@@ -51,3 +51,6 @@ MANIFEST
 # Per-project virtualenvs
 .venv*/
 .conda*/
+
+# Sphinx translation catalogs built from docs/locales/ (the .po files are the source)
+*.mo
