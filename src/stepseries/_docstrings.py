@@ -480,6 +480,7 @@ DOCSTRINGS = {
     },
     "responses.HomingStatus": {
         "class": [
+            "The current state of homing movements.",
             "Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#homingstatus",
         ],
     },
