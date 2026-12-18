@@ -18,9 +18,10 @@ Existing class names, field names, the order of the fields and their defaults ar
   fields is kept.
 - The error name ``ArgumentOutOfRange`` (``/error/command``) replaces ``CommandIgnored`` for a value outside the range
   of a command, and it is also sent for values that wrapped around or were masked before (``SetMicrostepMode`` outside
-  0-7, ``SetOverCurrentThreshold``, ``SetStallThreshold``, the ``*Raw`` speed profile commands, negative speeds).
+  0-7, ``SetOverCurrentThreshold``, ``SetStallThreshold``, the ``*Raw`` speed profile commands) and for negative
+  speeds (they set the largest speed before).
   With the motor ID 255 it is sent once for each motor. ``CommandIgnored`` is now only a refusal by the state of the
-  motor or the driver. The documentation of ``ErrorCommand`` lists the error names, and that of ``ErrorOSC`` says that
+  motor or the driver. The documentation of ``ErrorCommand`` names the errors, including ``ArgumentOutOfRange``, and that of ``ErrorOSC`` says that
   ``WrongDataType`` is also sent for an integer argument given as a float outside the 32-bit integer range.
 - The documentation of the commands follows the firmware: out-of-range values (clamped or refused), the saved
   configuration being a copy that ``SaveConfig`` writes (``SetDestIP`` and the values the firmware changes by itself
@@ -35,7 +36,7 @@ Existing class names, field names, the order of the fields and their defaults ar
 
 
 Version 1.1.0 (not released)
-===========================
+============================
 
 Not released. Its changes are included in 1.2.0.
 

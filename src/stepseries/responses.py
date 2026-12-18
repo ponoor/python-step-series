@@ -896,9 +896,9 @@ class ErrorCommand(OSCResponse, Exception):
     ``CommandIgnored`` (the state of the motor or the driver refuses the
     command), ``MotorNotHiZ``, ``MotorNotStopped`` or
     ``ArgumentOutOfRange`` (a value is outside the range of the command;
-    nothing is applied). With 255 (all motors), the error is sent once
-    for each motor; for ``/setPositionListReportInterval`` it is sent
-    once, with the motor ID 255.
+    nothing is applied). With the motor ID 255 (all motors),
+    ``ArgumentOutOfRange`` is sent once for each motor; for
+    ``/setPositionListReportInterval`` it is sent once, with the motor ID 255.
     """
 
     address: str = field(default="/error/command", init=False)

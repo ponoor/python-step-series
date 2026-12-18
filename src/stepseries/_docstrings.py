@@ -433,9 +433,9 @@ DOCSTRINGS = {
                 "``CommandIgnored`` (the state of the motor or the driver refuses the\n"
                 "command), ``MotorNotHiZ``, ``MotorNotStopped`` or\n"
                 "``ArgumentOutOfRange`` (a value is outside the range of the command;\n"
-                "nothing is applied). With 255 (all motors), the error is sent once\n"
-                "for each motor; for ``/setPositionListReportInterval`` it is sent\n"
-                "once, with the motor ID 255."
+                "nothing is applied). With the motor ID 255 (all motors),\n"
+                "``ArgumentOutOfRange`` is sent once for each motor; for\n"
+                "``/setPositionListReportInterval`` it is sent once, with the motor ID 255."
             ),
         ],
     },
