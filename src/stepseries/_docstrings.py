@@ -502,7 +502,7 @@ DOCSTRINGS = {
     "responses.HomingStatus": {
         "class": [
             "The current state of homing movements.",
-            "Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#homingstatus",
+            "Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#homingstatus",
         ],
     },
     "responses.Kval": {
@@ -571,7 +571,7 @@ DOCSTRINGS = {
     },
     "responses.OverCurrent": {
         "class": [
-            "Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#overcurrent",
+            "Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#overcurrent",
         ],
     },
     "responses.OverCurrentThreshold": {
@@ -639,7 +639,7 @@ DOCSTRINGS = {
     },
     "responses.Stall": {
         "class": [
-            "Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#stall",
+            "Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#stall",
         ],
     },
     "responses.StallThreshold": {

@@ -106,7 +106,7 @@ class STEP800(STEPXXX):
                 f"command '{command.__class__.__name__}' cannot run on a STEP800"
                 "\n\n\tSTEP400-only commands:\n"
                 + "\n".join(["\t  - " + c.__name__ for c in self._invalid_commands])
-                + "\n\nFor more information, see: https://ponoor.com/en/docs/step-series/osc-command-reference/differences-between-step400-and-step800/"  # noqa
+                + "\n\nFor more information, see: https://ponoor.com/docs/step-series/en/reference/differences-step400-step800/"  # noqa
             )
 
         return super().get(command, with_callback, wait)
@@ -134,7 +134,7 @@ class STEP800(STEPXXX):
                 f"command '{command.__class__.__name__}' cannot run on a STEP800"
                 "\n\n\tSTEP400-only commands:\n"
                 + "\n".join(["\t  - " + c.__name__ for c in self._invalid_commands])
-                + "\n\nFor more information, see: https://ponoor.com/en/docs/step-series/osc-command-reference/differences-between-step400-and-step800/"  # noqa
+                + "\n\nFor more information, see: https://ponoor.com/docs/step-series/en/reference/differences-step400-step800/"  # noqa
             )
 
         return super().set(command)

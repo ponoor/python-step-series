@@ -402,7 +402,7 @@ class OverCurrent(OSCResponse):
     is disabled (:py:class:`~stepseries.commands.EnableOverCurrentReport`)
     are not sent later.
 
-    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#overcurrent
+    Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#overcurrent
     """
 
     address: str = field(default="/overCurrent", init=False)
@@ -436,7 +436,7 @@ class Stall(OSCResponse):
     possible to, and slightly above, the current actually flowing. A small
     loss of steps cannot be detected, but a large position error may be.
 
-    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#stall
+    Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#stall
     """
 
     address: str = field(default="/stall", init=False)
@@ -623,7 +623,7 @@ class SpeedProfileRaw(OSCResponse):
 class HomingStatus(OSCResponse):
     """The current state of homing movements.
 
-    Documentation: https://ponoor.com/en/docs/step-series/osc-command-reference/automatically-sent-messages-from-step-400/#homingstatus
+    Documentation: https://ponoor.com/docs/step-series/en/reference/automatically-sent-messages/#homingstatus
     """
 
     address: str = field(default="/homingStatus", init=False)

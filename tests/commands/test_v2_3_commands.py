@@ -25,7 +25,9 @@ def test_set_low_speed_optimize_threshold_keeps_the_field_order() -> None:
 
 def test_low_speed_optimize_threshold_reply_is_parsed() -> None:
     message = responses.LowSpeedOptimizeThreshold("/lowSpeedOptimizeThreshold 2 500.5 1")
-    assert (message.motorID, message.lowSpeedOptimizeThreshold, message.optimizationEnabled) == (2, 500.5, 1)
+    assert message.motorID == 2
+    assert message.lowSpeedOptimizeThreshold == 500.5
+    assert message.optimizationEnabled == 1
 
 
 @pytest.mark.parametrize("motor_id", [1, 255])

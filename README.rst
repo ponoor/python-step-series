@@ -171,5 +171,5 @@ information on PyScaffold see https://pyscaffold.org/.
 
 
 .. TODO: Point link at RTD
-.. _documentation: https://ponoor.com/en/docs/step-series/
+.. _documentation: https://ponoor.com/docs/step-series/en/
 .. _Contributing: https://github.com/ponoor/python-step-series/blob/main/CONTRIBUTING.rst

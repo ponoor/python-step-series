@@ -6,7 +6,7 @@ documentation. This site is the documentation of the official Python API.
 
 The documentation of the STEP series (getting started, connections and
 settings, the OSC command reference) is at
-`https://ponoor.com/en/docs/step-series/ <https://ponoor.com/en/docs/step-series/>`_
+`https://ponoor.com/docs/step-series/en/ <https://ponoor.com/docs/step-series/en/>`_
 (English) and
 `https://ponoor.com/docs/step-series/ <https://ponoor.com/docs/step-series/>`_
 (Japanese).

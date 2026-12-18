@@ -3,8 +3,41 @@ Changelog
 =========
 
 
-Version 1.1.0 (unreleased)
+Version 1.2.0 (unreleased)
 ==========================
+
+Matches the firmware version 2.3.0.
+
+Existing class names, field names, the order of the fields and their defaults are unchanged
+(``tests/test_api_compat.py`` checks this against the v1.0.0 classes).
+
+- ``stepseries.commands`` and ``stepseries.responses`` are generated again from ``spec/osc-commands.yaml`` of the
+  `step-series-support <https://github.com/ponoor/step-series-support>`_ repository for firmware 2.3.0
+- ``SetLowSpeedOptimizeThreshold`` has the ``response_cls`` ``LowSpeedOptimizeThreshold``: the board replies
+  ``/lowSpeedOptimizeThreshold`` (it replied nothing before). The field is the last one, so the order of the existing
+  fields is kept.
+- The error name ``ArgumentOutOfRange`` (``/error/command``) replaces ``CommandIgnored`` for a value outside the range
+  of a command, and it is also sent for values that wrapped around or were masked before (``SetMicrostepMode`` outside
+  0-7, ``SetOverCurrentThreshold``, ``SetStallThreshold``, the ``*Raw`` speed profile commands, negative speeds).
+  With the motor ID 255 it is sent once for each motor. ``CommandIgnored`` is now only a refusal by the state of the
+  motor or the driver. The documentation of ``ErrorCommand`` lists the error names, and that of ``ErrorOSC`` says that
+  ``WrongDataType`` is also sent for an integer argument given as a float outside the 32-bit integer range.
+- The documentation of the commands follows the firmware: out-of-range values (clamped or refused), the saved
+  configuration being a copy that ``SaveConfig`` writes (``SetDestIP`` and the values the firmware changes by itself
+  are not saved), the limit switch stopping a motor while ``SetProhibitMotionOnLimitSw`` is enabled,
+  ``EnableServoMode`` 0, and the brake transition duration before a restart
+- Add ``tests/commands/test_v2_3_commands.py``
+- The links to the STEP series documentation point to the new site,
+  https://ponoor.com/docs/step-series/en/ (English) and https://ponoor.com/docs/step-series/ (Japanese)
+- The version is set by ``setuptools_scm`` from the git tag; there is no version number in the files.
+- The Japanese translation of the API reference (.po) is not updated in this version; paragraphs whose English
+  changed are shown in English.
+
+
+Version 1.1.0 (not released)
+===========================
+
+Not released. Its changes are included in 1.2.0.
 
 Matches the firmware version 2.2.0.
 
