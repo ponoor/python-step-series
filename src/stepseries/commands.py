@@ -352,13 +352,13 @@ class SetLowSpeedOptimizeThreshold(OSCSetCommand):
     """
 
     address: str = field(default="/setLowSpeedOptimizeThreshold", init=False)
-    response_cls: responses.LowSpeedOptimizeThreshold = field(
-        default=responses.LowSpeedOptimizeThreshold, init=False
-    )
     motorID: int
     """Motor ID"""
     lowSpeedOptimizationThreshold: float
     """Low speed optimization threshold"""
+    response_cls: responses.LowSpeedOptimizeThreshold = field(
+        default=responses.LowSpeedOptimizeThreshold, init=False
+    )
 
 
 @dataclass
