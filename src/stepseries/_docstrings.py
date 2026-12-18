@@ -426,6 +426,27 @@ DOCSTRINGS = {
             "The electrical position of the motor.",
         ],
     },
+    "responses.ErrorCommand": {
+        "class": [
+            (
+                "``errorText`` is the name of the error, for example\n"
+                "``CommandIgnored`` (the state of the motor or the driver refuses the\n"
+                "command), ``MotorNotHiZ``, ``MotorNotStopped`` or\n"
+                "``ArgumentOutOfRange`` (a value is outside the range of the command;\n"
+                "nothing is applied). With 255 (all motors), the error is sent once\n"
+                "for each motor; for ``/setPositionListReportInterval`` it is sent\n"
+                "once, with the motor ID 255."
+            ),
+        ],
+    },
+    "responses.ErrorOSC": {
+        "class": [
+            (
+                "``WrongDataType`` is also sent for an integer argument given as a\n"
+                "float outside the range of a 32-bit integer."
+            ),
+        ],
+    },
     "responses.FullstepSpeed": {
         "class": [
             "The threshold when microstepping switches to full-step mode.",

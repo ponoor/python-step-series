@@ -95,7 +95,9 @@ class SetDestIP(OSCGetCommand):
     """Sets the destination IP address (``destIp``) to where the device should
     send messages to, when it replies to a query or report internal state
     changes, etc. The board sets the ``destIp`` to the sender of this
-    message.
+    message. The address is not saved:
+    :py:class:`~stepseries.commands.SaveConfig` keeps the ``destIp`` of the
+    file.
 
     Until the board receives ``/setDestIp``, it sends nothing to the
     destination (except the broadcast
@@ -197,9 +199,21 @@ class SetConfigName(OSCSetCommand):
 
 @dataclass
 class SaveConfig(OSCGetCommand):
-    """Saves the current running configuration to the microSD card as a JSON
-    file. The file is the one read at start-up, or ``/config.txt`` if no
-    file was read. The path can be changed with ``F<path>`` over USB serial.
+    """Saves the settings to the microSD card as a JSON file. The file is the
+    one read at start-up, or ``/config.txt`` if no file was read. The path
+    can be changed with ``F<path>`` over USB serial, to a name that the
+    board reads at start-up: ``/config.txt``, or a ``*.json`` file in the
+    root folder whose name does not start with ``.``, at most 63 bytes,
+    without ``"`` or ``\\``.
+
+    What is saved is the board's copy of the settings, which is kept apart
+    from the running values. The set commands of OSC change both, so the
+    values set over OSC are saved. Values that the firmware changes by
+    itself are not saved: the reports switched off by the servo mode,
+    KVAL_HOLD / TVAL_HOLD raised for the brake release, the microstep
+    lowered to 1/16 by the current mode, and the address set by
+    :py:class:`~stepseries.commands.SetDestIP` (``destIp`` of the file
+    stays).
 
     The configuration is written to a hidden temporary file ``.<name>.tmp``
     in the same folder first, and the saved file is replaced only after that
@@ -253,10 +267,11 @@ class SetMicrostepMode(OSCSetCommand):
     :py:class:`~stepseries.commands.SoftHiZ` or
     :py:class:`~stepseries.commands.HardHiZ` first, otherwise
     ``MotorNotHiZ`` is replied and nothing is applied. On STEP400 in the
-    current mode, a step mode finer than 1/16 replies ``CommandIgnored``.
+    current mode, a step mode finer than 1/16 replies
+    ``ArgumentOutOfRange``.
 
-    A value outside 0-7 is not rejected: it is converted to 8 bits and then
-    limited to 0-7 (-1 becomes 7, 256 becomes 0).
+    A value outside 0-7 replies ``ArgumentOutOfRange`` and nothing is
+    applied.
 
     +-----------------+------------+
     |Executable Timing|High Z state|
@@ -316,8 +331,13 @@ class SetLowSpeedOptimizeThreshold(OSCSetCommand):
     speed. For details, refer to "Low speed optimization" section in the
     corresponding datasheet.
 
-    No reply is sent. Read the value back with
-    :py:class:`~stepseries.commands.GetLowSpeedOptimizeThreshold`.
+    The board replies ``/lowSpeedOptimizeThreshold``, as
+    :py:class:`~stepseries.commands.GetLowSpeedOptimizeThreshold` does.
+
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    A value above the range is not rejected: while the low speed
+    optimization is enabled, the register takes 976.3 step/s; the saved
+    value is clamped to 976.5 step/s.
 
     While the low speed optimization is enabled, the motor must be stopped
     or HiZ; a turning motor replies ``MotorNotStopped`` and nothing is
@@ -332,6 +352,9 @@ class SetLowSpeedOptimizeThreshold(OSCSetCommand):
     """
 
     address: str = field(default="/setLowSpeedOptimizeThreshold", init=False)
+    response_cls: responses.LowSpeedOptimizeThreshold = field(
+        default=responses.LowSpeedOptimizeThreshold, init=False
+    )
     motorID: int
     """Motor ID"""
     lowSpeedOptimizationThreshold: float
@@ -505,7 +528,7 @@ class SetPositionReportInterval(OSCSetCommand):
     When this function enabled, ``/setPositionListReportInterval`` will be
     automatically disabled and stop the transmitting.
 
-    An interval above 65535 replies ``CommandIgnored`` and nothing is
+    An interval above 65535 replies ``ArgumentOutOfRange`` and nothing is
     applied. A negative interval disables the report, as 0.
 
     +-----------------+------+
@@ -530,8 +553,8 @@ class SetPositionListReportInterval(OSCSetCommand):
     When this function enabled, ``/setPositionReportInterval`` will be
     disabled automatically for all motors and stop the transmitting.
 
-    An interval above 65535 replies ``CommandIgnored`` with the motor ID 255
-    and nothing is applied. A negative interval disables the report, as 0.
+    An interval above 65535 replies ``ArgumentOutOfRange`` with the motor ID
+    255 and nothing is applied. A negative interval disables the report, as 0.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -607,8 +630,7 @@ class GetStatus(OSCGetCommand):
 @dataclass
 class GetConfigRegister(OSCGetCommand):
     """Acquires the CONFIG register value from the motor driver (PowerSTEP01 or
-    L6470). The information stored in CONFIG register includes motor, alarm
-    and switch status.
+    L6470).
 
     The CONFIG register stores various settings for the motor driver. Please
     refer the datasheet of the PowerSTEP01/L6470 for detail.
@@ -795,8 +817,8 @@ class SetOverCurrentThreshold(OSCSetCommand):
     corresponding currents are different between STEP400(PowerSTEP01) and
     STEP800(L6470).
 
-    A value above the range is not rejected; it wraps around: the value
-    after the maximum is 0 (on STEP800, 16 becomes 0 and 17 becomes 1).
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -859,8 +881,8 @@ class SetStallThreshold(OSCSetCommand):
     the current actually flowing. A small loss of steps cannot be detected,
     but a large position error may be.
 
-    A value above the range is not rejected; it wraps around: the value
-    after the maximum is 0 (on STEP800, 128 becomes 0 and 129 becomes 1).
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -934,6 +956,10 @@ class SetProhibitMotionOnLimitSw(OSCSetCommand):
     point can be configured through the browser configuration tool or by the
     ``/setHomingDirection`` command.
 
+    While this is enabled, a motor running toward the switch is also stopped
+    with a hard stop when the switch closes, in both switch modes
+    (:py:class:`~stepseries.commands.SetLimitSwMode`).
+
     ``STEP400 Only``
 
     +-----------------+------+
@@ -993,7 +1019,8 @@ class SetKval(OSCSetCommand):
 
     A value outside 0-255 is not rejected: it is limited to 0-255.
 
-    On STEP400 in the current mode only the stored setting changes;
+    On STEP400 in the current mode nothing is written to the registers, and
+    only the running value and the saved setting change;
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
@@ -1026,7 +1053,8 @@ class GetKval(OSCGetCommand):
     is raised to at least half of KVAL_RUN whenever the motor is energized
     again (from engaged, engaging or after
     :py:class:`~stepseries.commands.Free`), and this command returns the
-    raised value. In the current mode TVAL_HOLD is raised instead.
+    raised value (which is not saved). In the current mode TVAL_HOLD is
+    raised instead.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1092,7 +1120,8 @@ class SetHoldKval(OSCSetCommand):
 
     A value outside 0-255 is not rejected: it is limited to 0-255.
 
-    On STEP400 in the current mode only the stored setting changes;
+    On STEP400 in the current mode nothing is written to the registers, and
+    only the running value and the saved setting change;
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
@@ -1114,7 +1143,8 @@ class SetRunKval(OSCSetCommand):
 
     A value outside 0-255 is not rejected: it is limited to 0-255.
 
-    On STEP400 in the current mode only the stored setting changes;
+    On STEP400 in the current mode nothing is written to the registers, and
+    only the running value and the saved setting change;
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
@@ -1136,7 +1166,8 @@ class SetAccKval(OSCSetCommand):
 
     A value outside 0-255 is not rejected: it is limited to 0-255.
 
-    On STEP400 in the current mode only the stored setting changes;
+    On STEP400 in the current mode nothing is written to the registers, and
+    only the running value and the saved setting change;
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
@@ -1158,7 +1189,8 @@ class SetDecKval(OSCSetCommand):
 
     A value outside 0-255 is not rejected: it is limited to 0-255.
 
-    On STEP400 in the current mode only the stored setting changes;
+    On STEP400 in the current mode nothing is written to the registers, and
+    only the running value and the saved setting change;
     :py:class:`~stepseries.commands.SetVoltageMode` writes it to the
     registers.
 
@@ -1179,9 +1211,8 @@ class SetCurrentMode(OSCSetCommand):
     """Switches the specified motor to the current drive mode.
 
     The PowerSTEP01 current mode goes up to 1/16 microsteps: a finer
-    microstep mode is lowered to 1/16, and the stored setting
-    (:py:class:`~stepseries.commands.SetMicrostepMode`,
-    ``driverSettings.stepMode``) is changed with it.
+    microstep mode is lowered to 1/16, in the running board. The saved
+    setting (``driverSettings.stepMode``) is not changed.
 
     ``STEP400 Only``
 
@@ -1205,7 +1236,8 @@ class SetTval(OSCSetCommand):
     A value outside 0-64 is not rejected: it is limited to 0-64. The upper
     limit 64 (about 5 A) is a safety limit of the firmware.
 
-    In the voltage mode only the stored setting changes;
+    In the voltage mode nothing is written to the registers, and only the
+    running value and the saved setting change;
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
@@ -1238,7 +1270,8 @@ class GetTval(OSCGetCommand):
     is raised to at least half of TVAL_RUN whenever the motor is energized
     again (from engaged, engaging or after
     :py:class:`~stepseries.commands.Free`), and this command returns the
-    raised value. In the voltage mode KVAL_HOLD is raised instead.
+    raised value (which is not saved). In the voltage mode KVAL_HOLD is
+    raised instead.
 
     ``STEP400 Only``
 
@@ -1280,7 +1313,7 @@ class SetDecayModeParam(OSCSetCommand):
     nothing is applied.
 
     TON_MIN and TOFF_MIN are 7 bit (0-127): a value outside it replies
-    ``CommandIgnored`` and nothing is applied. A T_FAST outside 0-255 is
+    ``ArgumentOutOfRange`` and nothing is applied. A T_FAST outside 0-255 is
     limited to 0-255.
 
     ``STEP400 Only``
@@ -1332,7 +1365,8 @@ class SetHoldTval(OSCSetCommand):
     A value outside 0-64 is not rejected: it is limited to 0-64. The upper
     limit 64 (about 5 A) is a safety limit of the firmware.
 
-    In the voltage mode only the stored setting changes;
+    In the voltage mode nothing is written to the registers, and only the
+    running value and the saved setting change;
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
@@ -1355,7 +1389,8 @@ class SetRunTval(OSCSetCommand):
     A value outside 0-64 is not rejected: it is limited to 0-64. The upper
     limit 64 (about 5 A) is a safety limit of the firmware.
 
-    In the voltage mode only the stored setting changes;
+    In the voltage mode nothing is written to the registers, and only the
+    running value and the saved setting change;
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
@@ -1378,7 +1413,8 @@ class SetAccTval(OSCSetCommand):
     A value outside 0-64 is not rejected: it is limited to 0-64. The upper
     limit 64 (about 5 A) is a safety limit of the firmware.
 
-    In the voltage mode only the stored setting changes;
+    In the voltage mode nothing is written to the registers, and only the
+    running value and the saved setting change;
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
@@ -1401,7 +1437,8 @@ class SetDecTval(OSCSetCommand):
     A value outside 0-64 is not rejected: it is limited to 0-64. The upper
     limit 64 (about 5 A) is a safety limit of the firmware.
 
-    In the voltage mode only the stored setting changes;
+    In the voltage mode nothing is written to the registers, and only the
+    running value and the saved setting change;
     :py:class:`~stepseries.commands.SetCurrentMode` writes it to the
     registers.
 
@@ -1434,8 +1471,12 @@ class SetSpeedProfile(OSCSetCommand):
     ACC and DEC are rounded to the nearest register value, so the written
     value can differ by 1 LSB. MAX_SPEED alone is writable at any time, but
     nothing is written to a motor that replies with ``MotorNotStopped``. A
-    value outside the range is limited by the driver library. On STEP400, a
-    maximum speed of 0 is written as 1 (the register value 0 is reserved).
+    negative maximum speed replies ``ArgumentOutOfRange`` and nothing is
+    applied. Other values outside the range are not rejected: the driver
+    takes the nearest limit, and the saved value is clamped to the range
+    (maximum speed 0-15610 step/s, acceleration 0-59575 step/s/s,
+    deceleration 0-59590 step/s/s). On STEP400, a maximum speed of 0 is
+    written as 1 (the register value 0 is reserved).
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -1475,12 +1516,10 @@ class SetFullstepSpeed(OSCSetCommand):
     """Sets the threshold at which the microstepping mode automatically
     switches to full-step mode.
 
-    A value above the range is limited to 15625 step/s by the driver
-    library. A value from 0 up to the lower end of the range is written as
-    the lower end (7.63 step/s). A negative value below about -7.6 is not
-    limited to the lower end: the driver library converts it to a huge
-    unsigned number and limits that to the maximum, so it becomes 15625
-    step/s.
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    A value above the range is clamped to 15625 step/s, also in the saved
+    value. A value from 0 up to the lower end of the range is written as the
+    lower end (7.63 step/s).
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1516,8 +1555,11 @@ class GetFullstepSpeed(OSCGetCommand):
 class SetMaxSpeed(OSCSetCommand):
     """Set the maximum speed of the speed profile
 
-    A value outside the range is limited by the driver library. On STEP400,
-    a maximum speed of 0 is written as 1 (the register value 0 is reserved).
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    A value above 15610 step/s is not rejected: it is clamped to 15610
+    step/s, also in the saved value. A value from 0 up to the lower end of
+    the range is limited by the driver library. On STEP400, a maximum speed
+    of 0 is written as 1 (the register value 0 is reserved).
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1536,8 +1578,9 @@ class SetAcc(OSCSetCommand):
     """Sets the acceleration of the speed profile.
 
     The value is rounded to the nearest register value, so the written value
-    can differ by 1 LSB. A value outside the range is limited by the driver
-    library.
+    can differ by 1 LSB. A value outside the range is not rejected: the
+    driver takes the nearest limit, and the saved value is clamped to
+    0-59575 step/s/s.
 
     The motor must be stopped or HiZ; a turning motor replies
     ``MotorNotStopped`` and keeps its old value.
@@ -1559,8 +1602,9 @@ class SetDec(OSCSetCommand):
     """Sets the deceleration of the speed profile.
 
     The value is rounded to the nearest register value, so the written value
-    can differ by 1 LSB. A value outside the range is limited by the driver
-    library.
+    can differ by 1 LSB. A value outside the range is not rejected: the
+    driver takes the nearest limit, and the saved value is clamped to
+    0-59590 step/s/s.
 
     The motor must be stopped or HiZ; a turning motor replies
     ``MotorNotStopped`` and keeps its old value.
@@ -1587,13 +1631,12 @@ class SetMinSpeed(OSCSetCommand):
 
     While the low speed optimization is disabled, the motor must be stopped
     or HiZ; a turning motor replies ``MotorNotStopped`` and keeps its old
-    value. While it is enabled, only the saved value changes and no error is
-    sent.
+    value. While it is enabled, nothing is written to the register, only the
+    running value and the saved setting change, and no error is sent.
 
-    A value above the range is limited to 976.3 step/s by the driver
-    library. A negative value below about -0.24 is not limited to 0: the
-    driver library converts it to a huge unsigned number and limits that to
-    the maximum, so it becomes 976.3 step/s.
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    A value above the range is not rejected: the register takes 976.3
+    step/s, and the saved value is clamped to 976.5 step/s.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -1648,10 +1691,9 @@ class SetSpeedProfileRaw(OSCSetCommand):
     """Sets the acc, dec, and maxSpeed of the speed profile using raw driver IC
     register values.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver. The motor must be stopped or HiZ; a turning motor replies
-    ``MotorNotStopped`` and keeps its old value.
+    If any value is outside its range, ``ArgumentOutOfRange`` is replied and
+    nothing is applied. The motor must be stopped or HiZ; a turning motor
+    replies ``MotorNotStopped`` and keeps its old value.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -1691,9 +1733,8 @@ class GetSpeedProfileRaw(OSCGetCommand):
 class SetMaxSpeedRaw(OSCSetCommand):
     """Sets the maximum speed of the speed profile using a raw register value.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver.
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied.
 
     ``/setMaxSpeedRaw 0`` writes 0, also on STEP400.
 
@@ -1713,12 +1754,12 @@ class SetMaxSpeedRaw(OSCSetCommand):
 class SetMinSpeedRaw(OSCSetCommand):
     """Sets the minimum speed of the speed profile using a raw register value.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver. While the low speed optimization is disabled, the motor must be
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied. While the low speed optimization is disabled, the motor must be
     stopped or HiZ; a turning motor replies ``MotorNotStopped`` and keeps
-    its old value. While it is enabled, only the saved value changes and no
-    error is sent.
+    its old value. While it is enabled, nothing is written to the register,
+    only the running value and the saved setting change, and no error is
+    sent.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -1736,9 +1777,8 @@ class SetMinSpeedRaw(OSCSetCommand):
 class SetFullstepSpeedRaw(OSCSetCommand):
     """Sets the full-step speed threshold using a raw register value.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver.
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -1756,9 +1796,8 @@ class SetFullstepSpeedRaw(OSCSetCommand):
 class SetAccRaw(OSCSetCommand):
     """Sets the acceleration of the speed profile using a raw register value.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver. The motor must be stopped or HiZ; a turning motor replies
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied. The motor must be stopped or HiZ; a turning motor replies
     ``MotorNotStopped`` and keeps its old value.
 
     +-----------------+-------------------------+
@@ -1777,9 +1816,8 @@ class SetAccRaw(OSCSetCommand):
 class SetDecRaw(OSCSetCommand):
     """Sets the deceleration of the speed profile using a raw register value.
 
-    A value outside the range is not rejected: it is converted to 16 bits
-    (70000 becomes 4464) and then masked to the width of the register by the
-    driver. The motor must be stopped or HiZ; a turning motor replies
+    A value outside the range replies ``ArgumentOutOfRange`` and nothing is
+    applied. The motor must be stopped or HiZ; a turning motor replies
     ``MotorNotStopped`` and keeps its old value.
 
     +-----------------+-------------------------+
@@ -1969,8 +2007,8 @@ class SetGoUntilTimeout(OSCSetCommand):
     halts the movement. Specify 0 to disable the timeout. It can also be
     configured from the browser configuration tool.
 
-    A negative value replies ``CommandIgnored`` and nothing is applied. The
-    maximum is 2147483647. The automatic hard stop at the timeout is not
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    The maximum is 2147483647. The automatic hard stop at the timeout is not
     sent to a motor whose driver is HiZ (the timeout error is still sent).
 
     +-----------------+------+
@@ -2047,8 +2085,8 @@ class SetReleaseSwTimeout(OSCSetCommand):
     Specify 0 to disable the timeout. It can be configured from the browser
     configuration tool.
 
-    A negative value replies ``CommandIgnored`` and nothing is applied. The
-    maximum is 2147483647. The automatic hard stop at the timeout is not
+    A negative value replies ``ArgumentOutOfRange`` and nothing is applied.
+    The maximum is 2147483647. The automatic hard stop at the timeout is not
     sent to a motor whose driver is HiZ (the timeout error is still sent).
 
     +-----------------+------+
@@ -2231,6 +2269,11 @@ class SetLimitSwMode(OSCSetCommand):
     """Sets the Switch mode whether to stop the motor immediately when the
     LIMIT switch terminal condition is changed.
 
+    Also in the "User disposal" mode, while
+    :py:class:`~stepseries.commands.SetProhibitMotionOnLimitSw` is enabled,
+    a motor running toward the switch is stopped (hard stop) when the switch
+    closes. A HiZ motor is left as it is.
+
     ``STEP400 Only``
 
     +-----------------+------+
@@ -2363,7 +2406,7 @@ class SetElPos(OSCSetCommand):
     (which the datasheet allows), and then ``CommandIgnored`` is sent.
 
     A full step outside 0-3 or a microstep outside 0-127 replies
-    ``CommandIgnored`` and nothing is applied.
+    ``ArgumentOutOfRange`` and nothing is applied.
 
     +-----------------+-------------------------+
     |Executable Timing|When the motor is stopped|
@@ -2988,9 +3031,14 @@ class SetBrakeTransitionDuration(OSCSetCommand):
     the motor axis until the brake movement is completed, due to the
     physical transition time for the brake mechanism.
 
-    A value outside 0-65535 replies ``CommandIgnored`` and the setting is
-    kept. The release after :py:class:`~stepseries.commands.Activate` comes
-    0-5 ms after the set time, because the brake is handled every 5 ms.
+    A value outside 0-65535 replies ``ArgumentOutOfRange`` and the setting
+    is kept. The release after :py:class:`~stepseries.commands.Activate`
+    comes 0-5 ms after the set time, because the brake is handled every 5
+    ms.
+
+    Before a restart (``/resetDevice``, ``R``, watchdog, CPU fault), the
+    board waits at most 1000 ms for the brake: with a longer duration, the
+    driver goes HiZ before the brake has had the set time.
 
     +-----------------+------+
     |Executable Timing|Always|
@@ -3068,6 +3116,11 @@ class EnableServoMode(OSCSetCommand):
     ``/enableServoMode 0`` does nothing while the brake is engaged or after
     :py:class:`~stepseries.commands.Free`.
 
+    ``/enableServoMode 0`` does nothing to a motor that is not in the servo
+    mode (also while it decelerates after
+    :py:class:`~stepseries.commands.SoftHiZ` or ``/activate 0``): a motion
+    or :py:class:`~stepseries.commands.Homing` keeps going.
+
     When the driver goes HiZ by itself (overcurrent shutdown, thermal
     shutdown, UVLO) in the servo mode, the servo mode is cancelled and
     ``ServoModeCancelledOnHiZ`` is sent (``BrakeEngagedOnHiZ`` too, with the
@@ -3089,8 +3142,8 @@ class EnableServoMode(OSCSetCommand):
 class SetServoParam(OSCSetCommand):
     """Adjusts the PID control gain.
 
-    A negative gain replies ``CommandIgnored`` and nothing is applied. The
-    update period of the servo mode is 5 ms; the integral and derivative
+    A negative gain replies ``ArgumentOutOfRange`` and nothing is applied.
+    The update period of the servo mode is 5 ms; the integral and derivative
     terms are scaled by the period.
 
     +-----------------+------+

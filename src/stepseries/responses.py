@@ -181,9 +181,9 @@ class ConfigName(OSCResponse):
     (e.g., ``/config.txt`` or ``/STEP400_venue-A.json``). When no file was
     read, it is ``/config.txt``, where
     :py:class:`~stepseries.commands.SaveConfig` saves. ``F<path>`` over USB
-    serial changes it. The path is at most 63 characters. This is the
-    on-disk path, distinct from ``configName`` which is the user-editable
-    label.
+    serial changes it (only to ``/config.txt`` or a ``*.json`` file in the
+    root folder). The path is at most 63 characters. This is the on-disk
+    path, distinct from ``configName`` which is the user-editable label.
     """
 
 
@@ -869,6 +869,9 @@ class ErrorOSC(OSCResponse, Exception):
     applied. Arguments beyond the ones a command needs are ignored. The
     message is not sent while error reports are disabled
     (:py:class:`~stepseries.commands.ReportError`).
+
+    ``WrongDataType`` is also sent for an integer argument given as a
+    float outside the range of a 32-bit integer.
     """
 
     address: str = field(default="/error/osc", init=False)
@@ -888,6 +891,14 @@ class ErrorCommand(OSCResponse, Exception):
     depend on the state of a motor (``MotorNotHiZ``, ``MotorNotStopped``):
     the motors in the required state are changed and the others reply the
     error.
+
+    ``errorText`` is the name of the error, for example
+    ``CommandIgnored`` (the state of the motor or the driver refuses the
+    command), ``MotorNotHiZ``, ``MotorNotStopped`` or
+    ``ArgumentOutOfRange`` (a value is outside the range of the command;
+    nothing is applied). With 255 (all motors), the error is sent once
+    for each motor; for ``/setPositionListReportInterval`` it is sent
+    once, with the motor ID 255.
     """
 
     address: str = field(default="/error/command", init=False)
