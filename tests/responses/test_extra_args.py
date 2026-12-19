@@ -14,7 +14,9 @@ them (``int``, ``float``, ``str``, ``True`` / ``False``). These tests check that
 """
 
 import ast
+import copy
 import dataclasses
+import pickle
 import re
 from pathlib import Path
 from typing import Any, List, Tuple, Type
@@ -269,3 +271,29 @@ def test_extra_args_is_not_a_field() -> None:
     for cls in RESPONSE_CLASSES.values():
         assert "extra_args" not in [f.name for f in dataclasses.fields(cls)]
     assert responses.Busy("/busy 1 0") == responses.Busy._from_osc_args((1, 0, 9))
+
+
+@pytest.mark.parametrize(
+    "address, osc_args",
+    [
+        ("/error/command", ("ArgumentOutOfRange", 255)),
+        ("/error/command", ("HomeSwActivating",)),
+        ("/error/osc", ("WrongDataType",)),
+        ("/error/saveConfig", ("No SD card",)),
+        ("/error/command", ("ArgumentOutOfRange", 1, 7)),
+    ],
+)
+def test_received_errors_keep_their_message(address: str, osc_args: Tuple[Any, ...]) -> None:
+    # The exception's message is the message as a string, as before 1.2.0
+    raw = address + " " + " ".join(str(x) for x in osc_args)
+    received = _Received()(address, *osc_args)
+    assert received.args == (raw,)
+    assert str(received) == raw
+    for copied in (
+        pickle.loads(pickle.dumps(received)),
+        copy.copy(received),
+        copy.deepcopy(received),
+    ):
+        assert type(copied) is type(received)
+        assert _values(copied) == _values(received)
+        assert str(copied) == raw

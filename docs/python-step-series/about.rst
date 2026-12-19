@@ -146,19 +146,25 @@ You can also bind all responses to a callback:
 The callback API of ``python-step-series`` allows you to be as simple or complex as you need. The
 possibilities are virtually endless.
 
+We hope this short tutorial has given you a nice overview of what the library offers. We recommend
+you check out the Modules page to see what commands and responses you have available to you.
+
 **********************
 Errors from the Device
 **********************
 
 The library does not check the values of a command before sending it: the ranges differ between
 the boards and the modes, and a newer firmware may accept more. A value out of range is refused by
-the device, which replies ``/error/command ArgumentOutOfRange`` with the motor ID. It arrives as a
+the device, which replies ``/error/command ArgumentOutOfRange`` with the motor ID when it reports
+errors (:py:class:`stepseries.commands.ReportError`, on by default). It arrives as a
 :py:class:`stepseries.responses.ErrorCommand`: to the callbacks registered for it (or for
 ``None``), and it is raised by ``get()`` when it arrives while ``get()`` waits for its response.
 
 .. code-block:: python
 
-    def error_handler(message: responses.ErrorCommand) -> None:
+    from typing import Union
+
+    def error_handler(message: Union[responses.ErrorCommand, responses.ErrorOSC]) -> None:
         print("Error:", message.errorText, "motor:", message.motorID)
 
     device.on(responses.ErrorCommand, error_handler)
@@ -166,6 +172,3 @@ the device, which replies ``/error/command ArgumentOutOfRange`` with the motor I
 
 A newer firmware may add arguments at the end of a message. The response is parsed as before and
 the added arguments are in its ``extra_args``.
-
-We hope this short tutorial has given you a nice overview of what the library offers. We recommend
-you check out the Modules page to see what commands and responses you have available to you.

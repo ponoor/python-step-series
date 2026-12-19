@@ -28,12 +28,14 @@ Existing class names, field names, the order of the fields and their defaults ar
   are not saved), the limit switch stopping a motor while ``SetProhibitMotionOnLimitSw`` is enabled,
   ``EnableServoMode`` 0, and the brake transition duration before a restart
 - A response is made from the arguments of the OSC message as they were received, not from a string joined with
-  spaces: a string argument with spaces stays in its field (``/configName`` with a name with spaces), and the fields
-  are otherwise the same as before. Arguments that a newer firmware adds after the last field no longer fail
+  spaces: a string argument with spaces or an empty string stays in its field (``/configName`` with such a name was
+  parsed into the wrong fields), and the fields are otherwise the same as before. Arguments that a newer firmware adds after the last field no longer fail
   (``ParseError``) or join the last string field: they are kept in the new attribute ``extra_args`` of the response
   (a tuple, ``()`` when there are none; it is not a dataclass field). A response made from a string
   (``Busy("/busy 1 0")``) also puts the words after the last field in ``extra_args``, except when the last field is
   a string: a string cannot tell them from the spaces of that field, so they are joined to it as before.
+  Positional arguments after the last field (``Booted("/booted", 3, 5, 7)``) also go to ``extra_args``
+  (``TypeError`` before).
 - The API documentation says that the library does not check the ranges of the values, and that the device refuses a
   value out of range with ``/error/command ArgumentOutOfRange``, received as ``ErrorCommand``
 - Add ``tests/responses/test_extra_args.py``
