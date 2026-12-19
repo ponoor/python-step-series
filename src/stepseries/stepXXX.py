@@ -111,7 +111,8 @@ class STEPXXX(object):
         for cls in OSCResponse.__subclasses__():
             if cls.address == message_address:
                 try:
-                    resp = cls(raw_resp)
+                    # The arguments as received: a string argument may contain spaces
+                    resp = cls._from_osc_args(osc_args)
                 except (IndexError, TypeError) as exc:
                     resp = ParseError("parsing failed to deconstruct response")
                     resp.response = raw_resp
