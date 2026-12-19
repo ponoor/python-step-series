@@ -565,8 +565,25 @@ DOCSTRINGS = {
         ],
     },
     "responses.OSCResponse": {
+        # OSCResponse is written in tools/python_templates/responses_header.py (step-series-support),
+        # not generated: its docstring there is the one shown. Keep this text the same.
         "class": [
             "An abstract class meant to be implemented by OSC resp objects.",
+            (
+                "A response is made from the arguments of the OSC message as they were received: the\n"
+                "arguments fill the fields in order. A string argument with spaces stays in its field\n"
+                "(``/configName``, ``/error/saveConfig``). A newer firmware may add arguments after the\n"
+                "last field; they are kept in :py:attr:`extra_args` and the fields are the same as without\n"
+                "them. A field with a default (``Booted.resetCause``) keeps it when the firmware sends fewer\n"
+                "arguments; when a field without a default is missing, the device reports a\n"
+                ":py:class:`stepseries.exceptions.ParseError`."
+            ),
+            (
+                "A response can also be made from a string, ``Busy(\"/busy 1 0\")``. A string cannot tell\n"
+                "the arguments apart from the spaces inside a string argument, so there the words after\n"
+                "the last field are joined to it when it is a string (``SaveConfig``, ``ConfigName``) and\n"
+                "go to :py:attr:`extra_args` otherwise."
+            ),
         ],
     },
     "responses.OverCurrent": {

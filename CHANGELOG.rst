@@ -27,6 +27,17 @@ Existing class names, field names, the order of the fields and their defaults ar
   configuration being a copy that ``SaveConfig`` writes (``SetDestIP`` and the values the firmware changes by itself
   are not saved), the limit switch stopping a motor while ``SetProhibitMotionOnLimitSw`` is enabled,
   ``EnableServoMode`` 0, and the brake transition duration before a restart
+- A response is made from the arguments of the OSC message as they were received, not from a string joined with
+  spaces: a string argument with spaces stays in its field (``/configName`` with a name with spaces), and the fields
+  are otherwise the same as before. Arguments that a newer firmware adds after the last field no longer fail
+  (``ParseError``) or join the last string field: they are kept in the new attribute ``extra_args`` of the response
+  (a tuple, ``()`` when there are none; it is not a dataclass field). A response made from a string
+  (``Busy("/busy 1 0")``) also puts the words after the last field in ``extra_args``, except when the last field is
+  a string: a string cannot tell them from the spaces of that field, so they are joined to it as before.
+- The API documentation says that the library does not check the ranges of the values, and that the device refuses a
+  value out of range with ``/error/command ArgumentOutOfRange``, received as ``ErrorCommand``
+- Add ``tests/responses/test_extra_args.py``
+- Add a GitHub Actions workflow that runs the tests that need no board on Python 3.8 to 3.14
 - Add ``tests/commands/test_v2_3_commands.py``
 - The links to the STEP series documentation point to the new site,
   https://ponoor.com/docs/step-series/en/ (English) and https://ponoor.com/docs/step-series/ (Japanese)
