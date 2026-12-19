@@ -1,0 +1,38 @@
+# The tests that need no board (the tests of a STEP400 / STEP800 are skipped when none answers),
+# on every Python version the library supports (python_requires >=3.8).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # ubuntu-24.04, not ubuntu-latest: actions/setup-python has Python 3.8 for 24.04 and before only
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # setuptools_scm takes the version from the git tags
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: setup.cfg
+      - name: Install
+        # The library with its install_requires (setup.cfg), and the pytest plugin the tests use
+        # (pytest-order). The "testing" extra also pins coverage and pytest-sugar of 2022, which the
+        # tests do not need.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest pytest-order
+      - name: Tests
+        run: python -m pytest -q
