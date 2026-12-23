@@ -3,8 +3,8 @@ Changelog
 =========
 
 
-Version 1.2.0 (unreleased)
-==========================
+Version 1.2.0, 2026-12-23
+=========================
 
 Matches the firmware version 2.3.0.
 
